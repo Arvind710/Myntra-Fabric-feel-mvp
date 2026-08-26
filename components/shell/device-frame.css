@@ -1,0 +1,45 @@
+/* Paired with components/shell/DeviceFrame.tsx. Metrics from tokens.css. */
+
+.device-ground {
+  min-height: 100dvh;
+  background: var(--surface);
+}
+
+.device-frame {
+  width: 100%;
+  min-height: 100dvh;
+  background: var(--surface);
+}
+
+.device-viewport {
+  height: 100%;
+}
+
+/* ≥ 640px — the phone on a neutral ground. */
+@media (min-width: 640px) {
+  .device-ground {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 32px 16px;
+    background: var(--background-alt);
+  }
+
+  .device-frame {
+    width: var(--frame-width);
+    min-height: 0;
+    height: var(--frame-height);
+    max-height: calc(100dvh - 64px);
+    border-radius: 28px;
+    box-shadow:
+      0 1px 2px var(--overlay-navy-faint),
+      0 24px 60px var(--overlay-grey-faint);
+    overflow: hidden;
+  }
+
+  .device-viewport {
+    height: 100%;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+}

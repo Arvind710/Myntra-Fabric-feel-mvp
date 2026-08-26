@@ -1,0 +1,4 @@
+# The artefact is a pitch prototype, not a product. Nothing here should be
+# indexed before, during or after the presentation (architectureplan.md §16).
+User-agent: *
+Disallow: /

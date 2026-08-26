@@ -1,0 +1,64 @@
+/* Placeholder home. Deleted when P4 builds the real feed. */
+
+.scaffold {
+  padding: 28px 20px 40px;
+  background: var(--surface);
+  min-height: 100%;
+}
+
+.scaffold-kicker {
+  margin: 0 0 6px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--violet);
+}
+
+.scaffold-title {
+  margin: 0 0 10px;
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--text-heading);
+}
+
+.scaffold-note {
+  margin: 0 0 24px;
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--text-secondary);
+}
+
+.scaffold-phases {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--border);
+}
+
+.scaffold-phase {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: var(--tap-target-min);
+  border-bottom: 1px solid var(--border);
+}
+
+.scaffold-phase-id {
+  flex: 0 0 auto;
+  width: 34px;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--text-muted);
+}
+
+.scaffold-phase-label {
+  font-size: 13px;
+  color: var(--text-primary);
+}
+
+.scaffold-phase[data-state="building"] .scaffold-phase-id,
+.scaffold-phase[data-state="building"] .scaffold-phase-label {
+  color: var(--violet-ink);
+  font-weight: 700;
+}

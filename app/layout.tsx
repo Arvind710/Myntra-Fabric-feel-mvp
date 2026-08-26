@@ -1,0 +1,44 @@
+import type { Metadata, Viewport } from "next";
+import { Figtree } from "next/font/google";
+import { DeviceFrame } from "@/components/shell/DeviceFrame";
+import "./globals.css";
+import "@/components/shell/device-frame.css";
+
+/**
+ * Figtree, Regular + Bold — verified from Myntra's own production CSS
+ * (`reference-capture.md` §2). Self-hosted by next/font at build time, so the
+ * artefact makes no runtime network call for type (`architectureplan.md` §13).
+ * The fallback stack is Myntra's own and lives in tokens.css.
+ */
+const figtree = Figtree({
+  subsets: ["latin"],
+  weight: ["400", "700"],
+  variable: "--font-figtree",
+  display: "swap",
+});
+
+export const metadata: Metadata = {
+  title: "Myntra",
+  description: "Fashion & Lifestyle",
+  // A public URL circulating before the presentation serves nobody
+  // (`architectureplan.md` §16).
+  robots: { index: false, follow: false, nocache: true },
+};
+
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  themeColor: "#ffffff",
+};
+
+export default function RootLayout({
+  children,
+}: Readonly<{ children: React.ReactNode }>) {
+  return (
+    <html lang="en" className={figtree.variable}>
+      <body>
+        <DeviceFrame>{children}</DeviceFrame>
+      </body>
+    </html>
+  );
+}

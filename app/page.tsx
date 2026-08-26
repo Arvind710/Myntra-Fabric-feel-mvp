@@ -1,0 +1,40 @@
+/**
+ * Home — placeholder until P4 builds the feed (`implementationplan.md` §7).
+ *
+ * P0 ends deployed, so `/` has to render something. It renders the scaffold's
+ * own status in Myntra's tokens rather than a splash, so anyone opening the
+ * production URL this week can see what is and is not built yet.
+ */
+import "./scaffold.css";
+
+const PHASES = [
+  { id: "P0", label: "Scaffold and deployment pipeline", state: "building" },
+  { id: "P1", label: "Data model and seed catalogue", state: "pending" },
+  { id: "P2", label: "The engine and the debug overlay", state: "pending" },
+  { id: "P3", label: "PDP · Tier 1 · Tier 2", state: "pending" },
+  { id: "P4", label: "The spine — home to checkout to orders", state: "pending" },
+  { id: "P5", label: "Breadth", state: "pending" },
+  { id: "P6", label: "Hardening", state: "pending" },
+  { id: "P7", label: "Rehearsal and release", state: "pending" },
+] as const;
+
+export default function HomePage() {
+  return (
+    <main className="scaffold">
+      <p className="scaffold-kicker">Feels Like</p>
+      <h1 className="scaffold-title">Scaffold is live.</h1>
+      <p className="scaffold-note">
+        The pipeline works: this page was built from <code>main</code> and
+        deployed without anyone touching it. Screens arrive from P3.
+      </p>
+      <ol className="scaffold-phases">
+        {PHASES.map((phase) => (
+          <li className="scaffold-phase" key={phase.id} data-state={phase.state}>
+            <span className="scaffold-phase-id">{phase.id}</span>
+            <span className="scaffold-phase-label">{phase.label}</span>
+          </li>
+        ))}
+      </ol>
+    </main>
+  );
+}

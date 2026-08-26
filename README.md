@@ -1,0 +1,63 @@
+# Feels Like
+
+A prototype of a fabric-feel prediction layer inside the Myntra app, built to be
+shown to leadership. The planning that governs it is in `Docs/` — read
+`Docs/implementationplan.md` first; everything here is executing that plan.
+
+Private repository. It uses Myntra's own catalogue imagery on the reasoning that
+this is an internal pitch of a Myntra feature to Myntra
+(`Docs/architectureplan.md` §16).
+
+## Running it
+
+```bash
+npm install
+npm run dev        # http://localhost:3000
+```
+
+| Command | What it does |
+|---|---|
+| `npm run dev` | Dev server |
+| `npm run build` | Production build — every route prerenders |
+| `npm test` | Typecheck, then the unit evals, then the E2E evals |
+| `npm run test:unit` | Vitest — engine and token evals |
+| `npm run test:e2e` | Playwright — builds, serves on :3100, runs against it |
+| `npm run lint` | ESLint |
+
+`npm run test:e2e` runs against a production build by default. To point it at a
+deployed URL instead: `EVAL_BASE_URL=https://… npm run test:e2e`.
+
+## Shape
+
+```
+app/            routes — the eleven screens
+  tokens.css    the palette. One file. Every colour goes through it
+  %5Fspecimen/  /_specimen — dev-only token proof surface, deleted at P7
+components/     shell/ (Myntra chrome) · feature/ (the engine's UI) · primitives/
+lib/engine/     the feature. Pure, no React import, unit-testable in isolation
+lib/store/      session state
+data/           the mock world — products, orders, user
+tests/unit/     Vitest
+tests/e2e/      Playwright
+```
+
+## How it ships
+
+Push to `main` → Vercel builds → the production URL updates. Branches get
+preview URLs. `main` is always demo-able; if it does not run, it does not merge.
+
+Each phase ends deployed, ends with its eval green, and is tagged — `p0-scaffold`,
+`p1-data`, and so on — so there is always a known-good commit to roll back to.
+
+## Phase status
+
+| Phase | State |
+|---|---|
+| P0 Scaffold and deployment pipeline | done — eval E0 green |
+| P1 Data model and seed catalogue | next |
+| P2 Engine and debug overlay | |
+| P3 PDP · Tier 1 · Tier 2 ★ | |
+| P4 The spine | |
+| P5 Breadth | |
+| P6 Hardening | |
+| P7 Rehearsal and release | |
