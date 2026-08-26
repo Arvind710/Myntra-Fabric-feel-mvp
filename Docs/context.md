@@ -268,4 +268,73 @@ Documents in sequence, per the owner's process. This file is the precursor to al
 
 Nothing is built until the sequence is complete.
 
+**Status: all five complete as of 27 Aug 2026.** Build starts at P0 of `implementationplan.md`.
+
 **Deadline: 4 September 2026, 3:59 PM IST.** PROJECT.md §17 also has the deck unbuilt, interviews not started and the discovery engine not built.
+
+
+---
+
+## 14. Repository and delivery
+
+**`github.com/Arvind710/Myntra-Fabric-feel-mvp` — private.**
+
+Private is not incidental. §7 uses Myntra's own catalogue imagery on the reasoning that this is an internal pitch of a Myntra feature to Myntra; a public repo would be redistribution well beyond that and would undercut the justification. Same logic drives `robots.txt` disallow and `noindex` on the deployment.
+
+**Continuous delivery, decided 27 Aug.** Push to `main` → Vercel builds → live URL. Never a big-bang integration on the last day. The production URL is stable from day one and goes into the deck once. Every phase exit is tagged, so there is always a known-good commit to roll back to.
+
+Toolchain present: Node v24, `gh` authenticated as `Arvind710`, Vercel CLI installed. Vercel linking waits for the P0 scaffold — an empty project would deploy nothing.
+
+**Documents, in order:** `problemstatement.md` → `architectureplan.md` → `edgecase.md` → `evals.md` → `implementationplan.md`. All five written and pushed. `reference-capture.md` holds the verified Myntra UI facts and supersedes any reconstructed value elsewhere.
+
+---
+
+## 15. What Myntra would actually have to build
+
+Asked and answered 27 Aug. Not currently in any other document, and it belongs on a solution-space slide.
+
+**The prototype is a frontend, but it is a mock, not a foundation.** Our shell is Next.js; Myntra's app is React Native assembling server-driven widgets. None of the component code would be reused.
+
+**What does transfer is the specification, not the React** — the anchor-selection rule, the gate conditions, the two-claim cap, the invite-or-silence table, the legibility thresholds, the copy constraints. Those are language-agnostic decision rules and they are the real output of this work. The components are disposable.
+
+**Attaching a backend would not get you close.** The missing piece is not plumbing — it is the attribute data. The engine consumes six axes with per-axis confidence; the live PDP carries `80% Premium Cotton, 17% Polyester & 3% Elastane` and nothing else. Fibre, not hand.
+
+| Piece | Owner | Exists today? |
+|---|---|---|
+| Tactile attribute prediction — six axes with confidence | ML / data | **Partly** — stretch coefficient already predicted for size-and-fit |
+| Anchor selection over order history | Backend | Reads data they already hold — orders, profiles, retained-vs-returned |
+| Verdict generation | Backend / LLM | **Yes** — the size explainer is visibly LLM-written prose |
+| The widget itself | Frontend | No — and it is small. One widget in an existing list |
+| Serving it into the PDP | Backend | **Yes** — widget assembly is how their PDP already works |
+
+**Three of five already exist in some form.** That is §8's "the prediction exists, only the expression is missing", stated as a build decomposition.
+
+### 15.1 How to say this in the room — and how not to
+
+**Do not say "it's basically a frontend job."**
+
+Two reasons. It is not true at the scale that matters: extending a stretch-coefficient predictor built for sizing into six calibrated tactile axes, with confidence good enough to gate on, is plausibly a quarter rather than a sprint. And leadership hears *"you haven't thought about the hard part."*
+
+**Name the prediction layer first, unprompted, then show that most of it already exists:**
+
+> **"The expensive half is built. What's missing is the sentence."**
+
+Far stronger than being caught calling a data problem a UI problem. It is also why the prototype earns its keep — the cheapest possible way to make leadership want the expensive half to exist.
+
+---
+
+## 16. Effort
+
+Estimated 27 Aug, for the artefact only.
+
+| | |
+|---|---|
+| Build time | 8–11 hours |
+| Owner review at phase gates | ~1.5 hours, mostly the L2 sweep |
+| Fidelity rework | 1–2 hours — **the main variable** |
+| **Elapsed, working straight through** | **11–14 hours** |
+| **Demo-able at P3** | **4–5 hours in** |
+
+Engine logic is well-specified enough to estimate confidently. **Fidelity is the unpredictable part** — matching spacing rhythm and type weight against the screenshots means run, screenshot, compare, adjust, and that loop can want three passes instead of one. If anything doubles it is P3 and P4.
+
+**Protect P6 and P7.** They are the last two hours and they are what guards the room — the six DEMO-CRITICAL items, the device matrix, the rehearsed run. If something must be rushed at hour thirteen, cut from the descope ladder in `implementationplan.md` §11 instead.
