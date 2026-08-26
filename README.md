@@ -28,7 +28,7 @@ npm run dev        # http://localhost:3000
 deployed URL instead:
 
 ```bash
-EVAL_BASE_URL=https://feels-like-six.vercel.app npm run test:e2e
+EVAL_BASE_URL=https://myntra-fabric-mvp.vercel.app npm run test:e2e
 ```
 
 ## Shape
@@ -47,7 +47,7 @@ tests/e2e/      Playwright
 
 ## How it ships
 
-**Production: https://feels-like-six.vercel.app** — stable from day one, goes
+**Production: https://myntra-fabric-mvp.vercel.app** — stable from day one, goes
 into the deck once, never changes (`Docs/architectureplan.md` §16).
 
 Push to `main` → Vercel builds → that URL updates. Branches get
