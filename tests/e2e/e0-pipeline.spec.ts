@@ -96,13 +96,21 @@ test.describe("E0 · tokens reach the browser", () => {
     expect(stack).toContain("-apple-system");
 
     // `document.fonts` is the only honest check that the faces actually loaded,
-    // rather than the family name merely being declared.
+    // rather than the family name merely being declared. Wait for the font set
+    // to settle first — checking mid-load reports a face as missing when it is
+    // merely still arriving, which is a flaky eval rather than a real one.
+    await page.evaluate(() => document.fonts.ready);
     for (const weight of [400, 700]) {
-      const loaded = await page.evaluate(
-        (w) => document.fonts.check(`${w} 16px Figtree`),
-        weight,
-      );
-      expect(loaded, `Figtree ${weight} did not load`).toBe(true);
+      await expect
+        .poll(
+          () =>
+            page.evaluate(
+              (w) => document.fonts.check(`${w} 16px Figtree`),
+              weight,
+            ),
+          { message: `Figtree ${weight} did not load` },
+        )
+        .toBe(true);
     }
 
     // Both weights must set at different widths, or the Bold face is being
