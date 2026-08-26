@@ -24,8 +24,12 @@ npm run dev        # http://localhost:3000
 | `npm run test:e2e` | Playwright — builds, serves on :3100, runs against it |
 | `npm run lint` | ESLint |
 
-`npm run test:e2e` runs against a production build by default. To point it at a
-deployed URL instead: `EVAL_BASE_URL=https://… npm run test:e2e`.
+`npm run test:e2e` runs against a production build by default. To point it at the
+deployed URL instead:
+
+```bash
+EVAL_BASE_URL=https://feels-like-six.vercel.app npm run test:e2e
+```
 
 ## Shape
 
@@ -43,7 +47,10 @@ tests/e2e/      Playwright
 
 ## How it ships
 
-Push to `main` → Vercel builds → the production URL updates. Branches get
+**Production: https://feels-like-six.vercel.app** — stable from day one, goes
+into the deck once, never changes (`Docs/architectureplan.md` §16).
+
+Push to `main` → Vercel builds → that URL updates. Branches get
 preview URLs. `main` is always demo-able; if it does not run, it does not merge.
 
 Each phase ends deployed, ends with its eval green, and is tagged — `p0-scaffold`,
