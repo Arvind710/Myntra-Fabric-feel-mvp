@@ -28,9 +28,8 @@ yarn-debug.log*
 yarn-error.log*
 .pnpm-debug.log*
 
-# Env
-.env
-.env*.local
+# Env — nothing is configured, but nothing leaks either
+.env*
 
 # Vercel
 .vercel
