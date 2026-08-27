@@ -37,7 +37,8 @@ tagged.
 | P3 PDP + Tier 1 + Tier 2 | done, tagged `p3-demoable`, deployed. Eval E3's automated half green — 120 unit, 56 browser, run against production. Its human half (sweep R3/R4 in situ, §6.2 line-by-line, §6.4 squint) is graded once, provisionally |
 | P4 spine | done, tagged `p4-spine`, deployed. Eval E4 green — 12 browser checks: route crawl, `fwd`/`LUXE` inert, the cold open end to end, the loop closing |
 | P5 breadth | done, tagged `p5-breadth`, deployed. Eval E5 green — 25 browser checks across wishlist, orders, profile, listing and search, plus 4 unit checks on the wishlist sentence. All eleven routes in `architectureplan.md` §5 now exist |
-| P6–P7 | not started — P6 hardening is next |
+| P6 hardening | done, tagged `p6-hardened`, deployed. Eval E6 green — 14 browser checks (the six DEMO-CRITICAL items one block each, the device matrix, the third route crawl) plus 5 static checks on the safe area, the image fallback and the clock ban |
+| P7 | not started — rehearsal and release is next |
 
 ## Stack and commands
 
@@ -497,6 +498,65 @@ bug is unrepresentable rather than merely tested for.
   `workers: 2`, not the timeout** — measured warm, a single optimised image
   comes back in ~0.2s and the home HTML in 0.04s. The suite was not slow; it was
   contending with itself. The 60s timeout stays as headroom.
+
+### From P6
+
+- **The two-line cap broke at 375px, and the fix is a wrap rather than a
+  rewrite.** E3 asserts `edgecase.md` §6.4's cap at 390px, the width the demo
+  runs at. E6 asked the same question on an SE and the answer was three lines
+  for the colour-only sentence — *"Same cloth as your HRX tee, in green rather
+  than navy blue."* — and, at 360px, for the invitation too. Nothing about the
+  words could give: `headline()` has already spent its collapse, and the verdict
+  clause is the half §6.4 says may never be touched. So **below 390px the
+  sentence takes the whole row and the control drops beneath it**
+  (`feels-like.css`, one media query). The breakpoint is a query rather than a
+  flex basis because 390 is a real device width *and* the desktop frame's width,
+  and a basis put the wrap point within two pixels of both. The E6 check runs
+  over **every garment** at 375, not the longest sentence: character count
+  turned out to be the wrong proxy — the invitation broke before four longer
+  verdicts did.
+- **`viewport-fit: cover` was missing, so every `env(safe-area-inset-*)` in the
+  project resolved to 0px.** Four rules already referenced the insets and none
+  of them did anything. It is set now, the PDP's CTA pair and Tier 2's dismiss
+  pad themselves like the tab bar and the checkout already did, and a **static
+  eval discovers every bottom-sticky rule and demands the inset** — so the next
+  sticky bar cannot forget it.
+- **A missing photograph is Myntra's grey, in two halves.** `img { background:
+  var(--grey-100) }` in `globals.css` paints the box; `ImageFallback` (a
+  document-level `error` listener in the capture phase, mounted in the root
+  layout) sets the element's CSS `content` to the same grey, which is what
+  leaves Chrome's own broken-image mark with nothing to draw. **Neither half
+  alone is enough**, and one of them was found by looking: the pseudo-element
+  trick that used to work for this now paints *over* loaded images in Chrome —
+  verified in the browser, not assumed.
+- **The clock ban now covers `app/` and `components/`.** E1 banned `Date.now()`
+  in `data/` and `lib/`, which is where the seeded history lives; a component
+  reading the wall clock drifts the artefact just as surely and nothing was
+  checking. Bare `new Date()` is banned with it; `new Date(iso)` and
+  `Date.parse` stay, because formatting a stored date is not asking what time it
+  is. E6 also proves the consequence in the browser: with the device clock moved
+  to November 2027, the PDP and the order list render **byte-identically**.
+- **Buying for another profile is now asserted end to end.** E4's rehearsed run
+  buys as the account holder, which is the case that cannot fail. E6 buys the
+  Roadster while shopping for Amma and then opens another pair of jeans as
+  Arvind: the Roadster is not in the switcher. That is the DEMO-CRITICAL
+  attribution bug reintroduced through the checkout rather than through the
+  engine, and nothing was covering it.
+- **`edgecase.md` §9's missing-product row was corrected, not implemented.** It
+  said the order card renders; the build drops it, because every field on that
+  card except the status comes from the product and what would render is a card
+  with no photograph, no title and no price. Absence is the answer the artefact
+  gives everywhere else it has nothing to say. `lib/engine/anchor.ts` carried
+  the same stale sentence in a comment and now agrees.
+- **E0's font check was flaky and is fixed.** The specimen writes the resolved
+  stack into the DOM from an effect, and reading `innerText` the instant `goto`
+  returned caught an empty span on roughly one run in three. It retries now.
+  A flaky eval is worse than no eval — it teaches you to re-run the suite.
+- **Rapid back-navigation is checked inside the app's own history.** Stepping
+  back past the first entry lands on `about:blank` and coming forward is a
+  document load, which resets the session to the baseline *by design* — so the
+  eval walks the entries the app itself pushed. Three round trips, then the
+  verdict is recomputed and the bag still holds what went into it.
 
 ## Open, unresolved
 

@@ -70,3 +70,15 @@ body {
   outline: 2px solid var(--violet);
   outline-offset: 2px;
 }
+
+/*
+ * A missing image is Myntra's grey, never a broken-image glyph (`edgecase.md`
+ * §9). Every product photo in this artefact is an opaque JPEG, so a loaded
+ * image covers this background completely and it is only ever seen when the
+ * file is not there — which is the whole point. One rule rather than a
+ * placeholder component: the fallback cannot be forgotten at a call site if no
+ * call site has to remember it.
+ */
+img {
+  background: var(--grey-100);
+}

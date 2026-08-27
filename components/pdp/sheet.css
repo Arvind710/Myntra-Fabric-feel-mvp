@@ -105,7 +105,9 @@
 
 .sheet-foot {
   flex: 0 0 auto;
-  padding: 10px 16px 12px;
+  /* The dismiss is the lowest thing on the screen when the sheet is open, so
+     it is the one the home indicator would sit on (`edgecase.md` §9). */
+  padding: 10px 16px calc(12px + env(safe-area-inset-bottom, 0px));
 }
 
 /* The opening pill and the switcher ------------------------------------- */

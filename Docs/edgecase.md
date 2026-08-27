@@ -225,7 +225,7 @@ The artefact is handled by executives who did not rehearse.
 | **Tap anything non-apparel** | Full working PDP, no feature. Never a broken block |
 | **Any engine exception** | `ErrorBoundary` renders absence. Never a broken card, never a stack trace (E5) |
 | **Missing image** | Neutral placeholder in Myntra's grey, never a broken-image glyph |
-| **Order references a missing product** | Order card renders; the garment is silently absent from the wardrobe |
+| **Order references a missing product** | The order is silently absent from the list and from the wardrobe. **Corrected 28 Aug at P6**: this row read *"order card renders"*, and the build does not render it — every field on an order card except the status comes from the product, so what would render is a card with no photograph, no title, no size and no price, which is the broken card this whole table exists to prevent. Absence is the same answer the feature gives everywhere else it has nothing to say. The wardrobe half is unchanged and is what mattered: `wardrobe()` drops the order rather than dereferencing it |
 | **Refresh mid-demo** | State resets to the rehearsed baseline. Deliberate — self-healing |
 | **Two people open the link at once** | Independent sessions. No shared state exists |
 | **Opened cold a week later** | Identical to opening it now. Nothing expires, no dates drift into nonsense — **relative dates in seeded orders are computed from a fixed epoch, never from `Date.now()`** |

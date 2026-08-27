@@ -35,8 +35,8 @@ export function wardrobe(
     if (!ELIGIBLE_STATUSES.has(order.status)) return false;
     if (order.purchasedFor !== profileId) return false;
     const product = catalogue.get(order.productId);
-    // An order pointing at nothing renders in Orders and is silently absent
-    // from the wardrobe (`edgecase.md` §9).
+    // An order pointing at nothing is silently absent from the wardrobe, and
+    // from the order list as well (`edgecase.md` §9).
     if (!product) return false;
     return APPAREL_TYPES.includes(product.garmentType);
   });

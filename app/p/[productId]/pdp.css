@@ -554,7 +554,9 @@
   grid-template-columns: 1fr 1fr;
   gap: 10px;
   margin-top: 20px;
-  padding: 10px 16px;
+  /* Clears the home indicator when the pair is floating rather than settled
+     (`edgecase.md` §9). Zero everywhere else. */
+  padding: 10px 16px calc(10px + env(safe-area-inset-bottom, 0px));
   background: var(--surface);
   border-top: 1px solid var(--border);
 }

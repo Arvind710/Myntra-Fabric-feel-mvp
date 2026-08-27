@@ -91,9 +91,13 @@ test.describe("E0 · tokens reach the browser", () => {
   }) => {
     await page.goto("/_specimen");
 
-    const stack = await page.getByTestId("resolved-font-family").innerText();
-    expect(stack).toContain("Figtree");
-    expect(stack).toContain("-apple-system");
+    // `toContainText` rather than a bare `innerText`, because the specimen
+    // writes the resolved stack into the DOM from an effect — reading it the
+    // instant `goto` returns caught an empty span on roughly one run in three.
+    // A flaky eval is worse than no eval: it teaches you to re-run the suite.
+    const stack = page.getByTestId("resolved-font-family");
+    await expect(stack).toContainText("Figtree");
+    await expect(stack).toContainText("-apple-system");
 
     // `document.fonts` is the only honest check that the faces actually loaded,
     // rather than the family name merely being declared. Wait for the font set

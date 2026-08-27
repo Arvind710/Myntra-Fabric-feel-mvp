@@ -119,6 +119,46 @@
   cursor: pointer;
 }
 
+/*
+ * **Narrower than the reference phone, the pill takes its own row.**
+ *
+ * `edgecase.md` §6.4 caps Tier 1 at two lines and `headline()` already spends
+ * the collapse it is allowed — the anchor is down to *"your HRX tee"* and the
+ * verdict clause is the half the rule says may never be touched. On a 390px
+ * phone that fits in two lines with room to spare. On a 375px one the pill
+ * takes 122px of the row and the longest sentence in the catalogue — the
+ * colour-only shape, *"Same cloth as your HRX tee, in green rather than navy
+ * blue."* — runs to three; at 360px the invitation does too. Measured, not
+ * guessed: `npm run test:e2e` asserts it on every garment at 375px.
+ *
+ * So below the reference width the sentence takes the whole row and the control
+ * drops beneath it, which is the only lever left once the words are fixed and
+ * the type size is Myntra's. The breakpoint is 389px rather than a flex basis
+ * because 390px is a real device and the desktop frame is exactly 390 — a
+ * basis would put the wrap point within a pixel or two of both.
+ */
+@media (max-width: 389px) {
+  .tier1-card,
+  .tier1-invite {
+    flex-wrap: wrap;
+  }
+
+  .tier1-sentence {
+    flex: 1 1 100%;
+  }
+
+  /* The invitation keeps its hanger beside the copy — a basis wide enough to
+     push the button onto its own row, not wide enough to push the icon off. */
+  .tier1-invite-copy {
+    flex: 1 1 60%;
+  }
+
+  .tier1-pill,
+  .tier1-invite-btn {
+    margin-left: auto;
+  }
+}
+
 /* Ours: the diverging bars ---------------------------------------------- */
 
 .sheet-chart {
