@@ -376,9 +376,19 @@ describe("E2 §4.3 · content rules", () => {
  * ------------------------------------------------------------------ */
 
 describe("E2 §4.4 · numbers", () => {
-  it("rounds percentages to the nearest 5", () => {
+  it("rounds percentages to the nearest 5, downward", () => {
+    // `evals.md` §4.4's own two cases, which the old nearest-5 rule also passed.
     expect(formatPercent(-20.8)).toBe("20%");
     expect(formatPercent(17.4)).toBe("15%");
+
+    // The cases that tell the two rules apart. Every printed figure is a floor,
+    // so the feature can never be caught overstating a difference in its own
+    // favour on a seller's own listing (`lib/engine/language.ts`, settled
+    // 28 Aug). 23.0% is the real Roadster-against-Flying-Machine number.
+    expect(formatPercent(23.0)).toBe("20%");
+    expect(formatPercent(24.9)).toBe("20%");
+    expect(formatPercent(-24.9)).toBe("20%");
+    expect(formatPercent(25.0)).toBe("25%");
   });
 
   it("renders whole multiples as words and awkward ones as numerals", () => {

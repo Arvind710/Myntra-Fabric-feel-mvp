@@ -63,8 +63,8 @@ See it: https://myntra-fabric-mvp.vercel.app/p/jeans-roadster-slim
 
 `VERDICT_CONTRAST` · shopping as **Arvind** · compared with **Flying Machine jeans** · anchor chosen by hand
 
-> **Tier 1** — on the page: 25% lighter than your Flying Machine jeans.
-> **Tier 2** — opening the sheet: 25% lighter than the Flying Machine jeans you bought in June 2024, with 2.5 times the stretch.
+> **Tier 1** — on the page: 20% lighter than your Flying Machine jeans.
+> **Tier 2** — opening the sheet: 20% lighter than the Flying Machine jeans you bought in June 2024, with 2.5 times the stretch.
 
 See it: https://myntra-fabric-mvp.vercel.app/p/jeans-roadster-slim?anchor=o-009
 
@@ -218,7 +218,7 @@ See it: https://myntra-fabric-mvp.vercel.app/p/tshirt-hrx-logo-green
 `VERDICT_CONTRAST` · shopping as **Arvind** · compared with **HRX sweatshirt** · the anchor the engine picked
 
 > **Tier 1** — on the page: 25% heavier than your HRX sweatshirt.
-> **Tier 2** — opening the sheet: 25% heavier than the HRX sweatshirt you bought in November 2025, and 25% thicker.
+> **Tier 2** — opening the sheet: 25% heavier than the HRX sweatshirt you bought in November 2025, and 20% thicker.
 
 See it: https://myntra-fabric-mvp.vercel.app/p/hoodie-puma
 

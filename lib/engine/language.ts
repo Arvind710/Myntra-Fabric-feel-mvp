@@ -94,13 +94,29 @@ export function shortName(product: Product): string {
  * ------------------------------------------------------------------ */
 
 /**
- * Percentages round to the nearest 5. "18.7% lighter" is spurious precision, and
- * spurious precision reads as a specification claim — the exact thing the
- * relative framing exists to avoid (`problemstatement.md` §12.2).
+ * Percentages round to the nearest 5, **downward** — settled by Arvind on
+ * 28 Aug.
+ *
+ * Two rules in one line. Rounding to 5 at all is because "18.7% lighter" is
+ * spurious precision, and spurious precision reads as a specification claim —
+ * the exact thing the relative framing exists to avoid (`problemstatement.md`
+ * §12.2).
+ *
+ * Rounding *down* rather than to the nearest is because this number appears on
+ * a seller's own listing. Every figure is then a floor — *at least* this much
+ * lighter — and the feature can never be caught overstating a difference in its
+ * own favour. The nearest-5 rule would have printed a true 23.0% as
+ * "25% lighter", which is a quarter more than the garment actually is. The cost
+ * is the other end: a genuine 24.9% understates as 20%. That is the right side
+ * to be wrong on, and *"that is a conservative floor"* answers a sceptical room
+ * better than *"that is the nearest five"* does.
+ *
+ * `evals.md` §4.4's worked example (20.8% → 20%) is satisfied either way, which
+ * is why the document never decided this and a person had to.
  */
 export function formatPercent(magnitude: number): string {
-  const rounded = Math.round(Math.abs(magnitude) / 5) * 5;
-  return `${rounded}%`;
+  const floored = Math.floor(Math.abs(magnitude) / 5) * 5;
+  return `${floored}%`;
 }
 
 const MULTIPLE_WORDS: Record<number, string> = {

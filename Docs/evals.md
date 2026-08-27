@@ -54,7 +54,7 @@ Golden cases, each asserting one rule from `edgecase.md` §4–5.
 | A3 | Wardrobe jeans were **cancelled** | Not eligible |
 | A4 | Wardrobe jeans still **in transit** | Not eligible |
 | A5 | Jeans bought for a **different profile** | Not eligible |
-| A6 | Wardrobe holds a trimmer, aloe gel, sneakers only | Invisible to the engine → `INVITE_NO_TYPE` |
+| A6 | Wardrobe holds a trimmer, aloe gel, sneakers only | Invisible to the engine → `INVITE_NO_HISTORY` |
 | A7 | Two equally similar jeans | Memory strength breaks the tie; **stable across reloads** |
 | A8 | Only one eligible garment | Chosen; **switcher suppressed** |
 | A9 | Same SKU already owned | `OWNED` |
