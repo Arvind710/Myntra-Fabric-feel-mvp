@@ -1,6 +1,6 @@
 import { expect, test, type Page } from "@playwright/test";
 import { PLATFORM_FEE } from "../../lib/store/pricing";
-import { getProduct, PRODUCTS } from "../../data/products";
+import { getProduct, SHOPPABLE } from "../../data/products";
 
 /**
  * Eval E4 — **the path holds** (`implementationplan.md` §7, `evals.md` §7.1
@@ -77,9 +77,13 @@ test.describe("E4 · every tappable element resolves", () => {
       }
     }
 
-    // A crawl that discovers nothing passes for the wrong reason.
-    expect(seen.size).toBeGreaterThan(PRODUCTS.length);
-    expect([...seen]).toContain(`/p/${HERO}`);
+    // A crawl that discovers nothing passes for the wrong reason: every garment
+    // in the catalogue must have been reachable by tapping.
+    for (const product of SHOPPABLE) {
+      expect([...seen], `/p/${product.id} was never linked to`).toContain(
+        `/p/${product.id}`,
+      );
+    }
     expect(errors).toEqual([]);
   });
 
@@ -103,6 +107,20 @@ test.describe("E4 · every tappable element resolves", () => {
     // And the two that are tabs really are.
     await expect(page.getByTestId("tab-home")).toHaveAttribute("href", "/");
     await expect(page.getByTestId("tab-bag")).toHaveAttribute("href", "/bag");
+  });
+
+  test("non-apparel has no product page and nothing links to one", async ({
+    page,
+  }) => {
+    // The beard trimmer is a real purchase and it stays in the order history,
+    // where it proves the engine cannot see it (`edgecase.md` §4.3). It is not
+    // a screen: a trimmer with `Select Size · Onesize` and a size
+    // recommendation above it is a page this artefact has no reason to draw.
+    await page.goto("/");
+    expect(await page.locator('a[href="/p/trimmer-philips"]').count()).toBe(0);
+
+    const response = await page.goto("/p/trimmer-philips");
+    expect(response?.status()).toBe(404);
   });
 
   test("the modules whose screens are P5 render as marks, not controls", async ({

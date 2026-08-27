@@ -352,6 +352,19 @@ bug is unrepresentable rather than merely tested for.
   on the PDP that did nothing — its bag icon now links to `/bag` with a live
   count, its heart became a mark. **P5 turns these back into controls as it
   builds their screens.**
+- **Non-apparel is not shoppable — decided 28 Aug.** `SHOPPABLE` in
+  `data/products.ts` is the browsable catalogue, and `/p/trimmer-philips`
+  returns 404. The trimmer stays in the order history, where it earns its place:
+  coverage rows `non-apparel` and `non-apparel-invisible` still pass, and A6
+  still holds. What it lost is a product page — Arvind called it, and he was
+  right: the PDP rendered *`Select Size · Onesize`* with **"We Suggest Size
+  Onesize"** above it, which is a screen that makes the room ask the wrong
+  question about an argument concerning cloth. It also surfaced in `Buy It
+  Again`, because that reads the history; you cannot buy again what has no page.
+  The rule is one line rather than a special case for one SKU: **the storefront
+  sells apparel, and the history remembers everything.** Four components were
+  each writing that condition out and now share it. E2 iterates `SHOPPABLE`; E4
+  asserts nothing links to the trimmer and that its route 404s.
 - **One invented micro-state: `Please select a size`.** Myntra opens a size sheet
   when you tap Add to Bag with no chip selected. Inventing that sheet would be
   inventing a screen, so the smallest honest stand-in is a line pointing at the

@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import Image from "next/image";
-import { PRODUCTS } from "@/data/products";
+import { SHOPPABLE } from "@/data/products";
 import { shortBrand } from "@/lib/engine/language";
 import type { Product } from "@/data/types";
 
@@ -115,10 +115,8 @@ export function StyleThisLook({ product }: { product: Product }) {
  * makes a room stop believing the rest of the screen.
  */
 export function looksFor(product: Product): Product[] {
-  return PRODUCTS.filter(
+  return SHOPPABLE.filter(
     (other) =>
-      other.garmentType !== "non-apparel" &&
-      other.garmentType !== product.garmentType &&
-      other.id !== product.id,
+      other.garmentType !== product.garmentType && other.id !== product.id,
   ).slice(0, 3);
 }

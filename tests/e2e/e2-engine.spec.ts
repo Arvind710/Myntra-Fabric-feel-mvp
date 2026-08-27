@@ -2,7 +2,7 @@ import { expect, test } from "@playwright/test";
 import { evaluate } from "../../lib/engine";
 import { headline } from "../../lib/tier2";
 import { ORDERS } from "../../data/orders";
-import { PRODUCTS } from "../../data/products";
+import { PRODUCTS, SHOPPABLE } from "../../data/products";
 import { shortName } from "../../lib/engine";
 import { DEFAULT_PROFILE_ID } from "../../data/user";
 
@@ -23,7 +23,7 @@ import { DEFAULT_PROFILE_ID } from "../../data/user";
  */
 
 test.describe("E2 · every garment resolves, and says what the engine says", () => {
-  for (const product of PRODUCTS) {
+  for (const product of SHOPPABLE) {
     test(`${product.id}`, async ({ page }) => {
       const errors: string[] = [];
       page.on("console", (message) => {

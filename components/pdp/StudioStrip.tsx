@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { PRODUCTS } from "@/data/products";
+import { SHOPPABLE } from "@/data/products";
 import type { Product } from "@/data/types";
 import { Bag, MyntraMark, Star } from "./icons";
 
@@ -96,9 +96,7 @@ export function StudioStrip({ product }: { product: Product }) {
 const LOOK_TITLES = ["Everyday Indigo", "Weekend Layering", "Clean Monochrome"];
 
 export function postsFor(product: Product) {
-  return PRODUCTS.filter(
-    (other) => other.garmentType !== "non-apparel" && other.id !== product.id,
-  )
+  return SHOPPABLE.filter((other) => other.id !== product.id)
     .slice(0, LOOK_TITLES.length)
     .map((item, index) => ({
       item,

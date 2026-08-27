@@ -7,7 +7,7 @@ import { AudienceTabs, TopBar } from "@/components/shell/TopBar";
 import { BottomNav } from "@/components/shell/BottomNav";
 import { GridCard, OverlayCard } from "@/components/shell/ProductCard";
 import { useStore } from "@/lib/store/AppStore";
-import { getProduct, PRODUCTS } from "@/data/products";
+import { getProduct, isShoppable, SHOPPABLE } from "@/data/products";
 import { ELIGIBLE_STATUSES } from "@/data/types";
 import { DEFAULT_PROFILE_ID } from "@/data/user";
 import type { Product } from "@/data/types";
@@ -180,10 +180,7 @@ const CATEGORY_LABEL: Record<string, string> = {
 };
 
 function ContinueBrowsing() {
-  const brands = PRODUCTS.filter((product) => product.garmentType !== "non-apparel").slice(
-    0,
-    6,
-  );
+  const brands = SHOPPABLE.slice(0, 6);
   return (
     <section className="module" data-testid="continue-browsing">
       <h2 className="module-title">Continue Browsing These Brands</h2>
@@ -226,15 +223,17 @@ function MyntraRecommends() {
           ELIGIBLE_STATUSES.has(order.status),
       )
       .map((order) => getProduct(order.productId))
-      .filter((product): product is Product => Boolean(product));
+      // The history remembers the beard trimmer; the storefront does not sell
+      // it. You cannot buy again what has no page (`data/products.ts`).
+      .filter((product): product is Product => Boolean(product) && isShoppable(product!));
     const seen = new Set<string>();
     const again = bought.filter((product) =>
       seen.has(product.id) ? false : (seen.add(product.id), true),
     );
     return {
       "Buy It Again": again,
-      "Styles You've Viewed": PRODUCTS.slice(0, 6),
-      "Similar Styles": PRODUCTS.slice(6, 12),
+      "Styles You've Viewed": SHOPPABLE.slice(0, 6),
+      "Similar Styles": SHOPPABLE.slice(6, 12),
     };
   }, [orders]);
 
@@ -270,7 +269,7 @@ function MyntraRecommends() {
 /* ── 21 · Shop By Category ───────────────────────────────────────────── */
 
 function ShopByCategory() {
-  const tiles = PRODUCTS.filter(
+  const tiles = SHOPPABLE.filter(
     (product, index, all) =>
       all.findIndex((other) => other.category === product.category) === index,
   );
@@ -365,7 +364,7 @@ function InfiniteGrid() {
     <>
       <section className="grid-feed" data-testid="grid-feed">
         {Array.from({ length: pages }, (_, page) =>
-          PRODUCTS.slice(page).concat(PRODUCTS.slice(0, page)).map((product) => (
+          SHOPPABLE.slice(page).concat(SHOPPABLE.slice(0, page)).map((product) => (
             <GridCard product={product} key={`${page}-${product.id}`} />
           )),
         )}

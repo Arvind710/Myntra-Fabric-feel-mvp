@@ -146,6 +146,30 @@ export function colourwaysOf(product: Product): Product[] {
   );
 }
 
+/**
+ * The browsable catalogue — **apparel only**.
+ *
+ * The beard trimmer is a real Myntra purchase and it belongs in the order
+ * history, where it does a job: it proves that non-apparel is absent from the
+ * wardrobe selector *by construction* rather than filtered out at the last step
+ * (`edgecase.md` §4.3, coverage row `non-apparel-invisible`). What it does not
+ * need is a product page. Myntra sells trimmers, but this artefact is an
+ * argument about cloth, and a beard trimmer with `Select Size · Onesize` and a
+ * size recommendation card above it is a screen that makes the room ask the
+ * wrong question.
+ *
+ * So the rule is one line rather than a special case for one SKU: **you can buy
+ * apparel here, and the history remembers everything.** Four components were
+ * each writing this condition out; they now share it.
+ */
+export const SHOPPABLE: Product[] = PRODUCTS.filter(
+  (product) => product.garmentType !== "non-apparel",
+);
+
+export function isShoppable(product: Product): boolean {
+  return product.garmentType !== "non-apparel";
+}
+
 export function productsInCategory(category: CategoryId): Product[] {
   return PRODUCTS.filter((product) => product.category === category);
 }

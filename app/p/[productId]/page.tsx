@@ -1,6 +1,6 @@
 import { notFound } from "next/navigation";
 import { Pdp } from "@/components/pdp/Pdp";
-import { getProduct } from "@/data/products";
+import { getProduct, isShoppable } from "@/data/products";
 import { DEFAULT_PROFILE_ID, getProfile } from "@/data/user";
 import "@/components/feature/debug-overlay.css";
 import "@/components/pdp/sheet.css";
@@ -38,7 +38,14 @@ export default async function ProductPage({
   const { productId } = await params;
   const query = await searchParams;
   const product = getProduct(productId);
-  if (!product) notFound();
+  /*
+   * Non-apparel has no product page. The beard trimmer exists so the order
+   * history can prove the engine cannot see it (`data/products.ts`, SHOPPABLE);
+   * giving it a PDP would put `Select Size · Onesize` and a size recommendation
+   * on a beard trimmer, which is a screen this artefact has no reason to draw.
+   * Nothing links here, so this is a backstop rather than a route anyone meets.
+   */
+  if (!product || !isShoppable(product)) notFound();
 
   const asked = single(query.profile) ?? DEFAULT_PROFILE_ID;
   const profileId = getProfile(asked) ? asked : DEFAULT_PROFILE_ID;

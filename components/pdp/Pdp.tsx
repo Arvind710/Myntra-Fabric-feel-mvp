@@ -5,7 +5,7 @@ import { useRouter } from "next/navigation";
 import Image from "next/image";
 import Link from "next/link";
 import { FeelsLike } from "@/components/feature/FeelsLike";
-import { colourwaysOf, PRODUCTS } from "@/data/products";
+import { colourwaysOf, PRODUCTS, SHOPPABLE } from "@/data/products";
 import { listingName } from "@/lib/listing";
 import { suggestSize } from "@/lib/size";
 import { useStore } from "@/lib/store/AppStore";
@@ -115,9 +115,7 @@ export function Pdp({
   const similar = PRODUCTS.filter(
     (other) => other.category === product.category && other.id !== product.id,
   ).slice(0, 6);
-  const alsoLike = PRODUCTS.filter(
-    (other) => other.garmentType !== "non-apparel" && other.id !== product.id,
-  ).slice(0, 4);
+  const alsoLike = SHOPPABLE.filter((other) => other.id !== product.id).slice(0, 4);
 
   return (
     <div className="pdp">
