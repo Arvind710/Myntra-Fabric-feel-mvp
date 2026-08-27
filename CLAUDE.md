@@ -535,6 +535,24 @@ bug is unrepresentable rather than merely tested for.
   machine; completing a real address with invented digits reads worse than
   showing less of it. **If Arvind wants the full card, he supplies the missing
   lines.** Raised 28 Aug.
+- **The four dead pills on the listing bar.** A category screen
+  (`/c/jeans`, reached from home's `Shop By Category`) carries a row of pills:
+  `Sort` works and opens Myntra's six sort options; `Filters`, `Size`, `Brand`
+  and `Colour` beside it are drawn and not wired — tapping them does nothing and
+  nothing highlights. They are there because the bar is unrecognisable without
+  them, and they are dead because a size or brand filter over fifteen garments
+  empties the grid on the second tap. **Arvind saw them on 28 Aug and left them
+  as they are for now** — the alternative is removing the four pills, which is a
+  one-line change in `components/listing/parts.tsx`.
+- **The profile pills on an order card are display-only.** Every order in
+  `/profile/orders` ends with *"Who is this purchased for?"* and a violet
+  `Arvind` pill next to `Add Profile` — real Myntra copy
+  (`reference-capture.md` §18), and the visible proof that the attribution
+  filter reads a field Myntra already populates. Tapping them does nothing.
+  Making them live would let the room reassign an order to another person and
+  watch a comparison change two screens away, which is a good demo moment with
+  no undo and no confirmation step. **Raised 28 Aug; Arvind left it as a
+  display.**
 - **Reach is unquantified.** The feature needs a kept, same-garment-type,
   same-profile order within 18 months, and no document says what share of PDP
   views that covers. `problemstatement.md` quantifies reach everywhere else
