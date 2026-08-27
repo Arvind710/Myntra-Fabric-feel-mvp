@@ -1,0 +1,135 @@
+/*
+ * The developer overlay. Paired with DebugOverlay.tsx.
+ *
+ * Not a Myntra surface and not styled as one — monospace on near-black, so it
+ * can never be mistaken for the product (`architectureplan.md` §14). It is
+ * `position: fixed`, which escapes the device frame because the frame sets no
+ * transform, so the instrument sits beside the phone rather than inside it.
+ */
+
+.debug {
+  position: fixed;
+  right: 0;
+  bottom: 0;
+  z-index: 9999;
+  max-width: min(520px, 100vw);
+  max-height: 70dvh;
+  overflow: auto;
+  padding: 10px 12px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 11px;
+  line-height: 1.45;
+  color: #e6e6ea;
+  background: #14131a;
+  border-top: 1px solid #2c2a38;
+  border-left: 1px solid #2c2a38;
+}
+
+.debug summary {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  cursor: pointer;
+  list-style: none;
+}
+
+.debug h3 {
+  margin: 12px 0 4px;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #8b88a0;
+}
+
+.debug p {
+  margin: 4px 0;
+}
+
+.debug-flag {
+  padding: 1px 5px;
+  color: #14131a;
+  background: #c9c6ff;
+  border-radius: 3px;
+}
+
+.debug-state {
+  padding: 1px 5px;
+  border-radius: 3px;
+}
+.debug-state-verdict { background: #1f6f4f; }
+.debug-state-invite { background: #6b4f1f; }
+.debug-state-owned { background: #3a3a72; }
+.debug-state-silent { background: #4a2732; }
+
+.debug-product { color: #8b88a0; }
+
+.debug-sentence {
+  padding: 6px 8px;
+  color: #ffffff;
+  background: #22202c;
+  border-left: 2px solid #c9c6ff;
+}
+
+.debug-reason { color: #8b88a0; }
+
+.debug-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.debug-table th {
+  font-weight: 400;
+  text-align: left;
+  color: #8b88a0;
+  border-bottom: 1px solid #2c2a38;
+}
+
+.debug-table td,
+.debug-table th {
+  padding: 2px 6px 2px 0;
+  white-space: nowrap;
+}
+
+.debug-row-on td { color: #a8f0c6; }
+
+.debug-gate,
+.debug-warnings {
+  margin: 0;
+  padding-left: 14px;
+}
+
+.debug-warnings { color: #f0c27a; }
+
+.debug-gate em {
+  color: #8b88a0;
+  font-style: normal;
+}
+
+.debug-colour {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+}
+
+.debug-swatch {
+  width: 14px;
+  height: 14px;
+  border: 1px solid #4a4860;
+  border-radius: 2px;
+}
+
+.debug-profiles {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+.debug-link {
+  color: #c9c6ff;
+  text-decoration: underline;
+}
+
+.debug-link-on {
+  color: #a8f0c6;
+}

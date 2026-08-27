@@ -78,3 +78,107 @@ export const CAUTION_THRESHOLDS = {
   opacityDropPoints: 15,
   thicknessDropPercent: 20,
 } as const;
+
+/* ------------------------------------------------------------------ *
+ * P2 — the knobs the engine turns
+ * ------------------------------------------------------------------ */
+
+import type { AxisId, Confidence, GarmentType } from "@/data/types";
+
+/**
+ * `confidenceWeight` in the ranking score (`architectureplan.md` §7.4).
+ *
+ * `low` and `none` are zero rather than small on purpose: no axis below
+ * `medium` may appear in a sentence (`edgecase.md` §6.1), so an axis that
+ * cannot be spoken must not be able to win the ranking either.
+ */
+export const CONFIDENCE_WEIGHT: Record<Confidence, number> = {
+  high: 1,
+  medium: 0.7,
+  low: 0,
+  none: 0,
+};
+
+/**
+ * Axis salience per garment type — **decided at P2**, the open item
+ * `architectureplan.md` §20 and `implementationplan.md` §12 both defer to here.
+ *
+ * `architectureplan.md` §7.4 states the shape of the answer: *"weight and
+ * stretch dominate for denim; opacity and structure for knitwear; structure and
+ * surface for shirting. It encodes what a shopper in that category actually
+ * wonders about."* These numbers are that sentence, made arithmetic.
+ *
+ * The scale is not arbitrary. A delta is normalised as a multiple of its own
+ * legibility floor, so a 20% weight change on denim scores 2.5 before salience,
+ * while a one-step change on an ordinal axis scores exactly 1.0 — ordinals
+ * cannot run away the way percentages can. Salience above 1 therefore reads as
+ * *"this axis is what the category is about, and a single step of it outranks a
+ * large percentage change elsewhere"*, which is precisely the shirting case:
+ * a full step stiffer is the thing about a textured weave, not the 15% of extra
+ * weight that comes with it.
+ *
+ * Tuned against the L2 sweep, which is the method `evals.md` §5.3 prescribes.
+ */
+export const AXIS_SALIENCE: Record<GarmentType, Partial<Record<AxisId, number>>> = {
+  // Denim: how heavy it hangs and how much it gives. Nobody wonders whether
+  // jeans are opaque.
+  jeans: { weight: 1.0, stretch: 1.0, thickness: 0.6, structure: 0.5, surface: 0.4, opacity: 0.2 },
+  // Knitwear: sheerness first — it is the one tactile surprise a tee can hold.
+  tshirt: { opacity: 1.0, weight: 0.9, thickness: 0.8, structure: 0.6, surface: 0.5, stretch: 0.5 },
+  sweatshirt: { weight: 1.0, thickness: 0.9, structure: 0.5, surface: 0.5, stretch: 0.4, opacity: 0.3 },
+  hoodie: { weight: 1.0, thickness: 0.9, structure: 0.5, surface: 0.5, stretch: 0.4, opacity: 0.3 },
+  // Shirting turns on hand, not on mass: crisp or fluid, smooth or textured.
+  shirt: { structure: 2.2, surface: 2.0, opacity: 0.8, weight: 0.6, thickness: 0.5, stretch: 0.3 },
+  trackpants: { stretch: 1.2, weight: 0.8, surface: 0.6, thickness: 0.5, structure: 0.4, opacity: 0.4 },
+  kurta: { opacity: 1.2, structure: 1.0, weight: 0.8, thickness: 0.6, surface: 0.5, stretch: 0.3 },
+  // Never reached: non-apparel is absent from the wardrobe by construction
+  // (`edgecase.md` §4.3) and fails eligibility besides.
+  "non-apparel": {},
+};
+
+/** Used when a garment type carries no entry for an axis. */
+export const DEFAULT_SALIENCE = 0.5;
+
+/**
+ * Memory strength (`context.md` §3 step 3): recency · kept · repeat · reviewed.
+ *
+ * *Kept* is not scored because it is not a variable — the wardrobe selector only
+ * ever contains kept garments (`architectureplan.md` §6.4). Recency dominates,
+ * and a repeat purchase is worth roughly six months of it: buying the same
+ * garment twice is the strongest statement a shopper makes about remembering it.
+ */
+export const MEMORY_WEIGHTS = {
+  recency: 50,
+  repeat: 30,
+  reviewed: 10,
+} as const;
+
+/**
+ * Colour is the one axis where Myntra's payload is not thin: every record
+ * carries a colour label and a swatch hex (`data/types.ts`, `CatalogueRecord`).
+ * So a colour delta is `catalogue` provenance at `high` confidence, unlike the
+ * six predicted fabric axes.
+ */
+export const COLOUR_CONFIDENCE: Confidence = "high";
+
+/**
+ * Colour's weight in the ranking, and the point past which a bigger ΔE stops
+ * buying more attention.
+ *
+ * Both exist because colour is the one axis the shopper can already see. A photo
+ * lies about *tone* — "a touch deeper and cooler than the pair you own" is
+ * information — but nobody needs to be told that a green tee is not a navy one.
+ * So the useful range is narrow: ΔE is capped at twice its floor before scoring,
+ * and salience sits below the fabric axes the photo cannot show. Without the cap
+ * a 26-point ΔE outranked a 25% weight difference, and the sentence spent one of
+ * its two claims saying "in grey rather than black".
+ */
+export const COLOUR_SALIENCE = 0.6;
+export const COLOUR_NORMALISED_CAP = 2;
+
+/**
+ * Above this ΔE the two colours are not the same colour in different tones,
+ * they are different colours — and the sentence should name them rather than
+ * describe a shift ("in green rather than navy blue", not "much paler").
+ */
+export const COLOUR_FAMILY_DELTA_E = 25;

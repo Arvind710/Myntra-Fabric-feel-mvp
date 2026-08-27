@@ -5,13 +5,18 @@
  * own status in Myntra's tokens rather than a splash, so anyone opening the
  * production URL this week can see what is and is not built yet.
  */
+import Link from "next/link";
+import { evaluate } from "@/lib/engine";
+import { ORDERS } from "@/data/orders";
+import { PRODUCTS } from "@/data/products";
+import { DEFAULT_PROFILE_ID } from "@/data/user";
 import "./scaffold.css";
 
 const PHASES = [
   { id: "P0", label: "Scaffold and deployment pipeline", state: "done" },
   { id: "P1", label: "Data model and seed catalogue", state: "done" },
-  { id: "P2", label: "The engine and the debug overlay", state: "building" },
-  { id: "P3", label: "PDP · Tier 1 · Tier 2", state: "pending" },
+  { id: "P2", label: "The engine and the debug overlay", state: "done" },
+  { id: "P3", label: "PDP · Tier 1 · Tier 2", state: "building" },
   { id: "P4", label: "The spine — home to checkout to orders", state: "pending" },
   { id: "P5", label: "Breadth", state: "pending" },
   { id: "P6", label: "Hardening", state: "pending" },
@@ -24,10 +29,41 @@ export default function HomePage() {
       <p className="scaffold-kicker">Feels Like</p>
       <h1 className="scaffold-title">Scaffold is live.</h1>
       <p className="scaffold-note">
-        The pipeline works and the mock world exists — 15 real Myntra garments,
-        a wardrobe that straddles the memory horizon, and every render state
-        provably reachable. Screens arrive from P3.
+        The pipeline works, the mock world exists — 15 real Myntra garments and a
+        wardrobe that straddles the memory horizon — and the engine now answers
+        for every one of them. The screens themselves arrive at P3.
       </p>
+
+      <h2 className="scaffold-subhead">The engine, garment by garment</h2>
+      <p className="scaffold-note">
+        Every product below is live. Nothing here links to the overlay — type
+        <code>?debug=1</code> onto any of these URLs to see the anchor it chose,
+        every axis with its delta and confidence, and the gate&rsquo;s reason.
+      </p>
+      <ul className="scaffold-catalogue">
+        {PRODUCTS.map((product) => {
+          const result = evaluate({
+            viewed: product,
+            orders: ORDERS,
+            profileId: DEFAULT_PROFILE_ID,
+          });
+          return (
+            <li className="scaffold-item" key={product.id}>
+              <Link href={`/p/${product.id}`} className="scaffold-item-link">
+                <span className="scaffold-item-name">
+                  {product.brand} {product.colourLabel.toLowerCase()} {product.category}
+                </span>
+                <span className="scaffold-item-state" data-state={result.state}>
+                  {result.state}
+                </span>
+              </Link>
+              <span className="scaffold-item-sentence">
+                {result.sentence ?? "— nothing renders —"}
+              </span>
+            </li>
+          );
+        })}
+      </ul>
       <ol className="scaffold-phases">
         {PHASES.map((phase) => (
           <li className="scaffold-phase" key={phase.id} data-state={phase.state}>

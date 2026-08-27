@@ -33,16 +33,21 @@ tagged.
 |---|---|
 | P0 scaffold + pipeline | done, tagged `p0-scaffold`, eval E0 green |
 | P1 data + catalogue | done, tagged `p1-data`, eval E1 green, coverage 23/23 |
-| P2 engine + `?debug=1` overlay | not started — next up |
-| P3–P7 | not started |
+| P2 engine + `?debug=1` overlay | done, tagged `p2-engine`, eval E2 green, sweep 47/47 clean |
+| P3 PDP + Tier 1 + Tier 2 | not started — next up, and the phase that makes it demo-able |
+| P4–P7 | not started |
 
 ## Stack and commands
 
 Next.js 16 App Router, TypeScript, Tailwind v4, Vitest + Playwright.
 `app/tokens.css` is the single palette file. Figtree throughout.
 
-- `npm test` — typecheck → coverage → unit → e2e
+- `npm test` — typecheck → coverage → sweep → unit → e2e
 - `npm run coverage` — prints the reachability report
+- `npm run sweep` — regenerates `evals/sweep.md`, the L2 report: every product
+  against every anchor the switcher offers, across all three profiles. Committed
+  on purpose — a diff on it shows what a threshold change did to every sentence
+  in the catalogue at once
 - `npm run fetch:catalogue` — the only thing that touches the network, run by hand
 
 Live at **https://myntra-fabric-mvp.vercel.app** (Vercel project
@@ -60,6 +65,19 @@ kept separate from `data/fabric.ts` (what the feature predicts, authored).
 
 **That seam is the pitch.** Everything above it is Myntra's existing
 infrastructure; everything below it is the proposal. Do not blur them.
+
+## The engine, once over
+
+`lib/engine` is pure, imports no React and never calls `Date.now()` or
+`Math.random()` — that is what makes the eval layer cheap, and E2 asserts all
+three statically. `evaluate({viewed, orders, profileId, anchorOverride?,
+catalogue?})` returns one of the seven render states with its sentence, the
+anchor and every candidate, all deltas, and a trace the overlay prints.
+
+Read it as a pipeline: `eligibility` → `anchor` → `deltas` → `verdict` → `gate`,
+with `language.ts` holding the naming and number rules and `lib/config.ts`
+holding every tunable. The PDP at `/p/[productId]` is a **stub** — it exists so
+the overlay has a host, and P3 replaces it wholesale.
 
 ## Decisions made during the build, beyond the planning docs
 
@@ -81,12 +99,46 @@ infrastructure; everything below it is the proposal. Do not blur them.
   data rather than staged. Do not swap in a different jeans SKU without checking
   the replacement also lacks a composition.
 
+### From P2
+
+- **Axis salience is decided** — the open item in `architectureplan.md` §20 and
+  `implementationplan.md` §12. Weights per garment type live in `lib/config.ts`
+  and were tuned against the sweep. The one that looks odd is shirting:
+  `structure` and `surface` sit above 2.0 while `weight` sits at 0.6, because a
+  delta is normalised against its own legibility floor and an ordinal axis can
+  never exceed a few multiples of one step. Without that, "15% heavier" beat "a
+  full step stiffer" on a textured weave, which is the wrong sentence about a
+  shirt.
+- **Colour is capped and de-weighted** (`COLOUR_SALIENCE`, `COLOUR_NORMALISED_CAP`).
+  It is the one axis the shopper can already see. Tone is worth saying — a photo
+  lies about it — but "in grey rather than black" is not, and uncapped ΔE was
+  winning a claim slot outright. Colour also has two modes: **tonal** below
+  ΔE 25 ("a touch deeper and cooler"), **family** above it, which only ever
+  renders as the colour-only shape *"Same cloth as …, in green rather than navy
+  blue."*
+- **`OWNED` resolves before eligibility.** Owning a garment needs no fabric data,
+  and `edgecase.md` §8.3 requires it: buy the abstention product during the demo,
+  view it again, and the answer is `OWNED`. The truth table governs the
+  comparison path below that.
+- **Caution is scoped by salience, not by a second list of garment types.** An
+  axis the category does not turn on cannot raise a caution about it, so jeans
+  (opacity salience 0.2) can never be called see-through while a tee (1.0) can.
+- **The colour axis is dropped for stripes and checks, not for prints.** A logo
+  printed on a solid ground still has a ground colour and Myntra names it; a
+  striped shirt is two colours wearing one swatch. Derived from the listing title,
+  because the payload carries no pattern flag — which is what a real pipeline
+  would have to do too.
+- **A6 is settled as `INVITE_NO_HISTORY`** and implemented: a wardrobe of only
+  non-apparel has no history at all, because non-apparel is absent from the
+  selector rather than filtered from it. `evals.md` A6 says `INVITE_NO_TYPE`; the
+  truth table is normative. One test carries the reasoning if it needs reversing.
+- **`evals.md` §4.3's ban on the bare word "you" cannot be read literally** — the
+  document's own model sentences are *"the Levi's 501 you bought in March"*. What
+  is banned is the body, so `lib/content-rules.ts` checks the phrases (`your
+  size`, `fits you`, `your shape`) and the "name the anchor" rule stands.
+
 ## Open, unresolved
 
-- `evals.md` A6 says a wardrobe of only non-apparel → `INVITE_NO_TYPE`;
-  `edgecase.md` §3 row 3 implies `INVITE_NO_HISTORY`. Going with
-  `INVITE_NO_HISTORY` — the truth table is normative — unless Arvind says
-  otherwise.
 - **Reach is unquantified.** The feature needs a kept, same-garment-type,
   same-profile order within 18 months, and no document says what share of PDP
   views that covers. `problemstatement.md` quantifies reach everywhere else

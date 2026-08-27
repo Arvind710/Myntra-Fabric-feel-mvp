@@ -8,11 +8,12 @@
     "start": "next start",
     "lint": "eslint",
     "typecheck": "tsc --noEmit",
-    "test": "npm run typecheck && npm run coverage && npm run test:unit && npm run test:e2e",
+    "test": "npm run typecheck && npm run coverage && npm run sweep && npm run test:unit && npm run test:e2e",
     "test:unit": "vitest run",
     "test:e2e": "playwright test",
     "coverage": "tsx scripts/coverage.ts",
-    "fetch:catalogue": "node scripts/fetch-catalogue.mjs"
+    "fetch:catalogue": "node scripts/fetch-catalogue.mjs",
+    "sweep": "tsx scripts/sweep.ts"
   },
   "dependencies": {
     "next": "16.3.3",
