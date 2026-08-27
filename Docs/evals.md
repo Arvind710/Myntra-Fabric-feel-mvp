@@ -227,7 +227,8 @@ Fresh browser, no storage, airplane mode after first load. Full narrative path: 
 | iPhone SE class | Tier 1 at two lines must not push the CTA below the fold |
 | iPhone Pro class | Baseline — matches the capture device |
 | Desktop ≥ 640px | Device frame, ≥ 44px targets |
-| Landscape | No horizontal body scroll |
+| Landscape on a phone | **The rotate prompt renders and the frame does not.** Refusal, not reflow (`edgecase.md` §9). Asserting "no horizontal scroll" alone passed while the app was visibly broken |
+| Landscape on a tablet | Frame still renders — the prompt is scoped to phones by height |
 | iOS text scaled up | Tier 1 wraps, never clips |
 
 ### 7.5 Projector

@@ -230,7 +230,7 @@ The artefact is handled by executives who did not rehearse.
 | **Two people open the link at once** | Independent sessions. No shared state exists |
 | **Opened cold a week later** | Identical to opening it now. Nothing expires, no dates drift into nonsense — **relative dates in seeded orders are computed from a fixed epoch, never from `Date.now()`** |
 | **Airplane mode / conference wifi fails** | Everything is local; nothing to fetch (`architectureplan.md` §13) |
-| **Landscape rotation** | Layout holds. Never a horizontally scrolling body |
+| **Landscape rotation** | **Refused, not reflowed.** Myntra's app is portrait-locked, as every shopping app is, so a landscape layout would be a screen Myntra does not have. A web page cannot lock orientation — `screen.orientation.lock()` is unsupported in Safari on iOS and requires fullscreen on Android — so a phone held sideways shows *"Rotate your device · Myntra is designed for portrait"*. Scoped to phones by pointer, orientation and height: a laptop is landscape by definition and a tablet on its side has room for the frame, so neither is affected. **Corrected 27 Aug**: this row previously read *"Layout holds"*, which implied a landscape layout existed and which the build satisfied while still looking broken |
 | **Small device (SE-class)** | Two-line Tier 1 must not push the CTA below the fold |
 | **Desktop projection** | Device frame at ≥ 640px; ≥ 44px tap targets for trackpad-at-distance |
 | **Text scaled up in iOS settings** | Tier 1 wraps rather than clipping |

@@ -225,7 +225,9 @@ P0 scaffold ──▶ P1 data ──▶ P2 engine ──▶ P3 PDP + feature ★
 5. Colour swatch never alone — tone words always
 6. No `Date.now()` in seeded dates
 
-Plus: missing-image placeholder in Myntra grey · order referencing a missing product · refresh resets to baseline · rapid back-navigation · landscape · iOS text scaling · SE-class layout.
+Plus: missing-image placeholder in Myntra grey · order referencing a missing product · refresh resets to baseline · rapid back-navigation · iOS text scaling · SE-class layout · **safe-area insets** (`viewport-fit=cover` plus `env(safe-area-inset-*)`, so the bottom bar clears the home indicator on a notched iPhone).
+
+**Landscape was brought forward and is already done** — fixed on 27 Aug during P1, because the width-only frame rule mistook a sideways phone for a desktop. See `edgecase.md` §9.
 
 > ### ✅ Eval E6 — demo integrity, all pass/fail
 > - **`evals.md` §7.2** — error injection renders absence, never a broken card

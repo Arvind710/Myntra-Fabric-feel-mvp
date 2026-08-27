@@ -15,6 +15,11 @@
   height: 100%;
 }
 
+/* Hidden unless a phone is held sideways — see the query at the bottom. */
+.rotate-prompt {
+  display: none;
+}
+
 /* ≥ 640px — the phone on a neutral ground. */
 @media (min-width: 640px) {
   .device-ground {
@@ -41,5 +46,59 @@
     height: 100%;
     overflow-y: auto;
     overscroll-behavior: contain;
+  }
+}
+
+/*
+ * A phone held sideways. `edgecase.md` §9 — rotation is refused, not reflowed.
+ *
+ * All three conditions are load-bearing:
+ *   pointer: coarse    a laptop is landscape by definition and must keep the frame
+ *   orientation        only when actually turned
+ *   max-height: 600px  a phone on its side is 390–430px tall; a tablet on its
+ *                      side is ~750px+ and has room for the frame, so it is
+ *                      deliberately excluded
+ *
+ * Without this the 844px landscape width lands above the 640px breakpoint and
+ * the app draws a phone frame inside the phone, cropped — which reads as a bug
+ * rather than as a design decision.
+ */
+@media (pointer: coarse) and (orientation: landscape) and (max-height: 600px) {
+  .device-ground {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 100dvh;
+    padding: 24px;
+    background: var(--surface);
+  }
+
+  .device-frame {
+    display: none;
+  }
+
+  .rotate-prompt {
+    display: block;
+    text-align: center;
+    color: var(--text-secondary);
+  }
+
+  .rotate-prompt-icon {
+    width: 32px;
+    height: 32px;
+    color: var(--text-muted);
+  }
+
+  .rotate-prompt-title {
+    margin: 12px 0 4px;
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--text-heading);
+  }
+
+  .rotate-prompt-body {
+    margin: 0;
+    font-size: 13px;
+    color: var(--text-muted);
   }
 }

@@ -183,6 +183,75 @@ test.describe("E0 · device frame", () => {
   }
 });
 
+test.describe("E0 · rotation is refused, not reflowed", () => {
+  // `edgecase.md` §9. Myntra's app is portrait-locked, as every shopping app is,
+  // so there is no landscape layout to hold — there is a refusal to render one.
+  // A web page cannot lock orientation, so this is the honest equivalent.
+
+  /** Emulates a touch device: coarse pointer, no hover. */
+  const phone = { hasTouch: true, isMobile: true };
+
+  test("a phone held sideways asks to be rotated back", async ({ browser }) => {
+    const context = await browser.newContext({
+      viewport: { width: 844, height: 390 },
+      ...phone,
+    });
+    const page = await context.newPage();
+    await page.goto("/");
+
+    await expect(page.getByTestId("rotate-prompt")).toBeVisible();
+    await expect(page.getByTestId("device-frame")).toBeHidden();
+
+    // The failure this replaces: a 390×844 frame crammed into 390px of height.
+    const overflows = await page.evaluate(
+      () => document.documentElement.scrollWidth > window.innerWidth + 1,
+    );
+    expect(overflows).toBe(false);
+    await context.close();
+  });
+
+  test("the same phone upright shows the app, not the prompt", async ({
+    browser,
+  }) => {
+    const context = await browser.newContext({
+      viewport: { width: 390, height: 844 },
+      ...phone,
+    });
+    const page = await context.newPage();
+    await page.goto("/");
+
+    await expect(page.getByTestId("device-frame")).toBeVisible();
+    await expect(page.getByTestId("rotate-prompt")).toBeHidden();
+    await context.close();
+  });
+
+  test("a tablet on its side keeps the frame — it has the height for it", async ({
+    browser,
+  }) => {
+    // The prompt is scoped to phones, not to landscape generally. A coarse
+    // pointer alone would wrongly catch this.
+    const context = await browser.newContext({
+      viewport: { width: 1024, height: 768 },
+      ...phone,
+    });
+    const page = await context.newPage();
+    await page.goto("/");
+
+    await expect(page.getByTestId("device-frame")).toBeVisible();
+    await expect(page.getByTestId("rotate-prompt")).toBeHidden();
+    await context.close();
+  });
+
+  test("a laptop is unaffected — landscape is its normal state", async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await page.goto("/");
+    await expect(page.getByTestId("device-frame")).toBeVisible();
+    await expect(page.getByTestId("rotate-prompt")).toBeHidden();
+  });
+});
+
 test.describe("E0 · the guards", () => {
   test("robots.txt disallows everything", async ({ request }) => {
     const response = await request.get("/robots.txt");
