@@ -13,7 +13,7 @@
  * can produce, but the real guarantee is that they were never written down.
  */
 
-import { CAUTION_THRESHOLDS } from "@/lib/config";
+import { CAUTION_THRESHOLDS, SHADE_STEP_DELTA_E } from "@/lib/config";
 import type { Confidence, Provenance } from "@/data/types";
 import { atLeastMedium, minConfidence } from "./eligibility";
 import {
@@ -118,7 +118,24 @@ export function axisClaim(delta: AxisDelta): Claim | null {
   };
 }
 
-/** "a touch deeper and cooler", or "in green rather than navy blue". */
+const SHADE_COUNT: Record<number, string> = {
+  1: "a shade",
+  2: "two shades",
+  3: "three shades",
+};
+
+/**
+ * "two shades deeper and cooler", or "in green rather than navy blue".
+ *
+ * The tonal half is quantised into **shades** rather than left as bare tone
+ * words. "Deeper" is a direction; "two shades deeper" is a distance, and a
+ * distance is the only form of this that beats looking at the photograph.
+ * `SHADE_STEP_DELTA_E` sets the rung.
+ *
+ * A near-miss keeps its hedge — 5–10 ΔE is still "a touch deeper", because one
+ * rung is the smallest honest unit and anything under it should not pretend to
+ * be countable.
+ */
 export function colourPhrase(colour: ColourDelta): string {
   if (colour.mode === "family") {
     return `in ${colour.viewedLabel.toLowerCase()} rather than ${colour.anchorLabel.toLowerCase()}`;
@@ -126,7 +143,9 @@ export function colourPhrase(colour: ColourDelta): string {
   const words = [...colour.toneWords];
   const hedge = words[0] === "a touch" ? words.shift() : null;
   const phrase = words.join(" and ");
-  return hedge ? `${hedge} ${phrase}` : phrase;
+  if (hedge) return `${hedge} ${phrase}`;
+  const shades = SHADE_COUNT[Math.round(colour.deltaE / SHADE_STEP_DELTA_E)];
+  return shades ? `${shades} ${phrase}` : phrase;
 }
 
 function colourClaim(colour: ColourDelta): Claim {

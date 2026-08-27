@@ -196,3 +196,20 @@ export const COLOUR_FAMILY_DELTA_E = 25;
  * genuinely at the top of the range rather than merely the biggest one here.
  */
 export const BAR_FULL_SCALE = 4;
+
+/**
+ * How much ΔE counts as one *shade*.
+ *
+ * "In green rather than navy blue" tells a shopper looking at a photograph
+ * nothing they did not already know. **"Two shades deeper than the pair you
+ * own" does** — wash depth is the thing product photography most reliably gets
+ * wrong, and the shopper has a reference garment in the wardrobe to hold it
+ * against. Quantising the difference into shades is what turns a colour from
+ * something you can see into something you can compare.
+ *
+ * 10 is one rung of the denim ladder in `data/fabric.ts`, which is itself read
+ * off Myntra's own dark/medium/light listing copy. So "one shade" means the step
+ * between two washes Myntra describes differently — not a number we invented and
+ * then wrote garments to fit.
+ */
+export const SHADE_STEP_DELTA_E = 10;

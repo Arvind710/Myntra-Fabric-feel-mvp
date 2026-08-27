@@ -17,7 +17,7 @@
  */
 
 import { BAR_FULL_SCALE, MEMORY_HORIZON_MONTHS } from "@/lib/config";
-import { axisClaim, claimsPhrase } from "@/lib/engine/verdict";
+import { axisClaim, claimsPhrase, colourPhrase } from "@/lib/engine/verdict";
 import { capitalise, shortName, TYPE_NOUN } from "@/lib/engine/language";
 import type {
   AxisDelta,
@@ -260,7 +260,20 @@ export function evidenceRows(result: EngineResult, viewed: Product): EvidenceRow
     rows.push({
       source: "colour",
       title: "Colour",
-      body: `${capitalise(colourSentence(colour))} — from the listing's own swatch.`,
+      /*
+       * A tonal row names the garment it is measured against, like every other
+       * row does — "A shade deeper than your Levis 511 jeans."
+       *
+       * A family row cannot: its phrase is already a complete clause naming both
+       * colours ("in green rather than navy blue"), and hanging "than your HRX
+       * tee" off the end of it produces nonsense. It states the two colours and
+       * stops — which is all it has ever had to say, and is exactly the row
+       * Arvind flagged as uninformative. Left as it was, pending his call.
+       */
+      body:
+        colour.mode === "tonal" && anchor
+          ? `${capitalise(colourSentence(colour))} than your ${shortName(anchor)}.`
+          : `${capitalise(colour.viewedLabel)} against ${colour.anchorLabel.toLowerCase()} — from the listing's own swatch.`,
     });
   }
 
@@ -309,13 +322,8 @@ export function liveColour(result: EngineResult): ColourDelta | null {
  * are left with.
  */
 export function colourSentence(colour: ColourDelta): string {
-  if (colour.mode === "family") {
-    return `${colour.viewedLabel.toLowerCase()} against ${colour.anchorLabel.toLowerCase()}`;
-  }
-  const words = [...colour.toneWords];
-  const hedge = words[0] === "a touch" ? words.shift() : null;
-  const phrase = words.join(" and ");
-  return hedge ? `${hedge} ${phrase}` : phrase;
+  // One wording, one place. The sheet and the sentence cannot drift apart.
+  return colourPhrase(colour);
 }
 
 /* ------------------------------------------------------------------ *

@@ -23,7 +23,7 @@ this project exists to avoid (`evals.md` §5.2).
 | ✅ | INVITE_NO_HISTORY | `jeans-roadster-slim` as Ananya |
 | ✅ | INVITE_NO_TYPE | `trackpants-adidas` as Arvind |
 | ✅ | SILENT from thin catalogue data — the abstention product | `jeans-wrangler-relaxed` as Arvind |
-| ✅ | A colour-only verdict | `tshirt-hrx-logo-green` as Arvind |
+| ✅ | A colour-only verdict | `jeans-hrx-skinny` as Arvind, switched |
 | ✅ | A cross-type verdict (hoodie ↔ sweatshirt) | `hoodie-puma` as Arvind |
 | ✅ | A repeat-purchase anchor | `jeans-roadster-slim` as Arvind |
 | ✅ | An anchor past the memory horizon, reached by switching | `jeans-roadster-slim` as Arvind, switched |
@@ -42,7 +42,7 @@ Wardrobe: Arrow shirt (December 2025) · Flying Machine jeans (June 2024) · HRX
 | `jeans-roadster-slim` | Flying Machine jeans · June 2024 | switched | `VERDICT_CONTRAST` | 25% lighter than your Flying Machine jeans. | 25% lighter than the Flying Machine jeans you bought in June 2024, with 2.5 times the stretch. | weight, stretch | high | contrast: gate: all four conditions hold | ✅ |
 | `jeans-levis-511` | — | default | `OWNED` | You already own this in 32, bought in April. | You already own this in 32, bought in April. | — | — | owned: order o-002 | ✅ |
 | `jeans-hrx-skinny` | Levis 511 jeans · April | default | `VERDICT_SIMILAR` | Almost exactly like your Levis 511 jeans. | Almost exactly like the Levis 511 jeans you've bought twice. | — | — | similar: gate: all four conditions hold | ✅ |
-| `jeans-hrx-skinny` | Flying Machine jeans · June 2024 | switched | `VERDICT_SIMILAR` | Almost exactly like your Flying Machine jeans. | Almost exactly like the Flying Machine jeans you bought in June 2024. | — | — | similar: gate: all four conditions hold | ✅ |
+| `jeans-hrx-skinny` | Flying Machine jeans · June 2024 | switched | `VERDICT_CONTRAST` | Same cloth as your Flying Machine jeans, a shade paler. | Same cloth as the Flying Machine jeans you bought in June 2024, a shade paler. | colour | high | colour-only: gate: all four conditions hold | ✅ |
 | `jeans-flying-machine` | — | default | `OWNED` | You already own this in 32, bought in June 2024. | You already own this in 32, bought in June 2024. | — | — | owned: order o-009 | ✅ |
 | `jeans-wrangler-relaxed` | — | default | `SILENT` | — | — | — | — | silent: 1 axis at medium or better, needs 2 | ✅ |
 | `tshirt-hrx-oversized` | HRX tee · February | default | `VERDICT_CAUTION` | Noticeably thinner than your HRX tee. | Noticeably thinner and more see-through than the HRX tee you bought in February. | thickness, opacity | high | caution: gate: all four conditions hold | ✅ |

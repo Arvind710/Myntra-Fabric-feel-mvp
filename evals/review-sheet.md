@@ -53,7 +53,7 @@ See it: https://myntra-fabric-mvp.vercel.app/p/jeans-roadster-slim
 | structure | 3 | 4 | -1.0 | clears the floor, outranked |
 | opacity | 98 | 99 | -1.0 | below the floor (10) |
 | surface | 3 | 3 | 0.0 | below the floor (1) |
-| colour | Blue | Blue | ΔE 0.0 · — | below the floor (5) |
+| colour | Blue | Blue | ΔE 21.6 · deeper | clears the floor, outranked |
 
 `R1 true?` · `R3 clear?` · `R4 useful?`
 
@@ -76,7 +76,7 @@ See it: https://myntra-fabric-mvp.vercel.app/p/jeans-roadster-slim?anchor=o-009
 | structure | 3 | 4 | -1.0 | clears the floor, outranked |
 | opacity | 98 | 99 | -1.0 | below the floor (10) |
 | surface | 3 | 3 | 0.0 | below the floor (1) |
-| colour | Blue | Blue | ΔE 0.0 · — | below the floor (5) |
+| colour | Blue | Blue | ΔE 11.2 · deeper | clears the floor, outranked |
 
 `R1 true?` · `R3 clear?` · `R4 useful?`
 
@@ -120,10 +120,10 @@ See it: https://myntra-fabric-mvp.vercel.app/p/jeans-hrx-skinny
 
 ## 5. HRX by Hrithik Roshan — blue jeans
 
-`VERDICT_SIMILAR` · shopping as **Arvind** · compared with **Flying Machine jeans** · anchor chosen by hand
+`VERDICT_CONTRAST` · shopping as **Arvind** · compared with **Flying Machine jeans** · anchor chosen by hand
 
-> **Tier 1** — on the page: Almost exactly like your Flying Machine jeans.
-> **Tier 2** — opening the sheet: Almost exactly like the Flying Machine jeans you bought in June 2024.
+> **Tier 1** — on the page: Same cloth as your Flying Machine jeans, a shade paler.
+> **Tier 2** — opening the sheet: Same cloth as the Flying Machine jeans you bought in June 2024, a shade paler.
 
 See it: https://myntra-fabric-mvp.vercel.app/p/jeans-hrx-skinny?anchor=o-009
 
@@ -135,7 +135,7 @@ See it: https://myntra-fabric-mvp.vercel.app/p/jeans-hrx-skinny?anchor=o-009
 | opacity | 99 | 99 | 0.0 | below the floor (10) |
 | structure | 4 | 4 | 0.0 | below the floor (1) |
 | surface | 3 | 3 | 0.0 | below the floor (1) |
-| colour | Blue | Blue | ΔE 0.0 · — | below the floor (5) |
+| colour | Blue | Blue | ΔE 10.9 · paler | **spoken** |
 
 `R1 true?` · `R3 clear?` · `R4 useful?`
 

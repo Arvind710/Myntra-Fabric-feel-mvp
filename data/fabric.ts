@@ -44,7 +44,57 @@ const p = (value: number, confidence: Confidence): AxisValue => ({
  * to work on a projector, in greyscale, for a colour-blind viewer.
  */
 const COLOURS = {
-  denimBlue: {
+  /*
+   * **Three denims, not one.** Every pair of jeans in the seed catalogue used to
+   * carry one identical blue, which was less accurate than Myntra's own listing
+   * copy about those exact garments:
+   *
+   *   Roadster        "Dark shade,  light fade blue jeans"
+   *   Levi's 511      "Medium shade,  heavy fade blue jeans"
+   *   HRX skinny      "Blue dark wash 5-pocket mid-rise jeans"
+   *   Flying Machine  "Medium shade,  light fade blue jeans"
+   *   Wrangler        "Medium shade, light fade blue jeans"
+   *
+   * The shade words come from those listings; the *rung* each garment sits on is
+   * chosen so the demo shows the case worth showing. This is mock data and it is
+   * allowed to be — the question the feature answers is **"I am not sure what
+   * shade this is; how does it compare to the one I already own?"**, and the
+   * catalogue has to contain a pair that asks it.
+   *
+   * So the Roadster sits two rungs below the Levi's the shopper owns, and the
+   * PDP says *two shades deeper than your Levis 511 jeans*. The HRX skinny sits
+   * on the same rung as the Levi's, so a genuinely identical wash still reads
+   * *almost exactly like* rather than inventing a difference.
+   *
+   * The step is ~11 ΔE, which keeps every denim pair
+   * inside `COLOUR_DELTA_E_FLOOR`..`COLOUR_FAMILY_DELTA_E`: a difference of
+   * *shade* rather than of colour. That is the only band where colour is worth
+   * a sentence. Wash depth is exactly what a product photograph gets wrong, and
+   * the shopper has a reference pair in the wardrobe to hold it against — which
+   * is the whole premise of the feature, applied to the one axis they thought
+   * they could already see. A green tee against a navy one needs no sentence;
+   * the picture already told you.
+   *
+   * LAB is precomputed with `hexToLab` so the engine never converts at runtime.
+   */
+  denimDark: {
+    hex: "#24405e",
+    lab: [26.3, -0.38, -21.0],
+    toneWords: ["deeper", "darker"],
+  },
+  denimMedium: {
+    hex: "#33587f",
+    lab: [36.39, -0.64, -25.94],
+    toneWords: ["mid-depth", "cooler"],
+  },
+  denimFaded: {
+    hex: "#4a739c",
+    lab: [47.13, -2.18, -26.54],
+    toneWords: ["paler", "more faded"],
+  },
+  /* A blue shirt is not a wash. Kept on its own value so the denim ladder
+     cannot drag shirting around with it. */
+  shirtBlue: {
     hex: "#0074D9",
     lab: [48.88, 11.48, -59.11],
     toneWords: ["cooler", "more indigo", "brighter"],
@@ -91,7 +141,7 @@ export const FABRIC: Record<ProductId, AuthoredFabric> = {
       surface: p(3, "medium"),
     },
     construction: "reinforced",
-    colour: COLOURS.denimBlue,
+    colour: COLOURS.denimFaded,
     reasoning:
       "70/29/1 cotton-poly-elastane, heavy fade, slim. 1% elastane plus 'Stretchable' reads as comfort stretch, not performance stretch.",
   },
@@ -108,7 +158,7 @@ export const FABRIC: Record<ProductId, AuthoredFabric> = {
       surface: p(3, "medium"),
     },
     construction: "standard",
-    colour: COLOURS.denimBlue,
+    colour: COLOURS.denimDark,
     reasoning:
       "79/19/2 with spandex, light fade, ₹729. Double the elastane of the Levi's and a lighter hand — the contrast case.",
   },
@@ -125,7 +175,7 @@ export const FABRIC: Record<ProductId, AuthoredFabric> = {
       surface: p(3, "medium"),
     },
     construction: "reinforced",
-    colour: COLOURS.denimBlue,
+    colour: COLOURS.denimFaded,
     reasoning:
       "69/29.4/1.6 — within a rounding error of the Levi's on every axis. Every delta lands below its legibility floor.",
   },
@@ -141,7 +191,7 @@ export const FABRIC: Record<ProductId, AuthoredFabric> = {
       surface: p(3, "medium"),
     },
     construction: "reinforced",
-    colour: COLOURS.denimBlue,
+    colour: COLOURS.denimMedium,
     reasoning: "98.8/1.2 cotton-spandex, straight fit. Rigid, heavy, classic.",
   },
 
@@ -160,7 +210,7 @@ export const FABRIC: Record<ProductId, AuthoredFabric> = {
       surface: p(3, "low"),
     },
     construction: "standard",
-    colour: COLOURS.denimBlue,
+    colour: COLOURS.denimMedium,
     reasoning:
       "No composition published. Only the category supports any value, so nothing rises above 'low' except opacity — every pair of jeans is opaque.",
   },
@@ -265,7 +315,7 @@ export const FABRIC: Record<ProductId, AuthoredFabric> = {
       surface: p(2, "medium"),
     },
     construction: "standard",
-    colour: COLOURS.denimBlue,
+    colour: COLOURS.shirtBlue,
     reasoning:
       "100% cotton, opaque striped poplin, slim fit. Myntra's own copy says 'Opaque', which is a rare direct tactile claim.",
   },
