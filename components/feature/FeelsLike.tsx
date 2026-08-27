@@ -40,17 +40,30 @@ export function FeelsLike({
   product,
   profileId,
   anchorOverride,
+  onProfile,
   debug = false,
   forceError = false,
 }: {
   product: Product;
+  /** Controlled by the PDP, because Myntra's size card switches it too. */
   profileId: ProfileId;
   anchorOverride?: string;
+  onProfile: (id: ProfileId) => void;
   debug?: boolean;
   forceError?: boolean;
 }) {
-  const [profile, setProfile] = useState<ProfileId>(profileId);
-  const [anchorId, setAnchorId] = useState<string | undefined>(anchorOverride);
+  /*
+   * The anchor pick is stored **with the profile it was made under**, so it
+   * cannot survive a profile switch. An order id from one person's wardrobe
+   * means nothing in another's, and carrying it across is exactly the
+   * cross-profile leak the attribution filter exists to prevent
+   * (`edgecase.md` §4.2). Keeping the two in one value makes that structural
+   * rather than a reset someone could forget to write.
+   */
+  const [pick, setPick] = useState<{ profile: ProfileId; id: string } | null>(
+    anchorOverride ? { profile: profileId, id: anchorOverride } : null,
+  );
+  const anchorId = pick?.profile === profileId ? pick.id : undefined;
   const [open, setOpen] = useState(false);
 
   /*
@@ -67,18 +80,15 @@ export function FeelsLike({
     <FeatureBoundary>
       <Feature
         product={product}
-        profile={profile}
+        profile={profileId}
         anchorId={anchorId}
         open={open}
         debug={debug}
         forceError={forceError && live}
         onOpen={() => setOpen(true)}
         onClose={() => setOpen(false)}
-        onProfile={(id) => {
-          setProfile(id);
-          setAnchorId(undefined);
-        }}
-        onAnchor={setAnchorId}
+        onProfile={onProfile}
+        onAnchor={(id) => setPick({ profile: profileId, id })}
       />
     </FeatureBoundary>
   );

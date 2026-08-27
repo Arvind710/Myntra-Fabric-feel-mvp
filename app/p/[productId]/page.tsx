@@ -3,6 +3,7 @@ import { Pdp } from "@/components/pdp/Pdp";
 import { getProduct } from "@/data/products";
 import { DEFAULT_PROFILE_ID, getProfile } from "@/data/user";
 import "@/components/feature/debug-overlay.css";
+import "@/components/pdp/sheet.css";
 import "@/components/feature/feels-like.css";
 import "./pdp.css";
 

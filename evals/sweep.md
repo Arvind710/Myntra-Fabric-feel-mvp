@@ -23,7 +23,7 @@ this project exists to avoid (`evals.md` §5.2).
 | ✅ | INVITE_NO_HISTORY | `jeans-roadster-slim` as Ananya |
 | ✅ | INVITE_NO_TYPE | `trackpants-adidas` as Arvind |
 | ✅ | SILENT from thin catalogue data — the abstention product | `jeans-wrangler-relaxed` as Arvind |
-| ✅ | A colour-only verdict | `tshirt-hrx-logo-green` as Arvind |
+| ✅ | A colour-only verdict — retired, colour is tonal-only | `jeans-roadster-slim` as Arvind |
 | ✅ | A cross-type verdict (hoodie ↔ sweatshirt) | `hoodie-puma` as Arvind |
 | ✅ | A repeat-purchase anchor | `jeans-roadster-slim` as Arvind |
 | ✅ | An anchor past the memory horizon, reached by switching | `jeans-roadster-slim` as Arvind, switched |
@@ -47,7 +47,7 @@ Wardrobe: Arrow shirt (December 2025) · Flying Machine jeans (June 2024) · HRX
 | `jeans-wrangler-relaxed` | — | default | `SILENT` | — | — | — | — | silent: 1 axis at medium or better, needs 2 | ✅ |
 | `tshirt-hrx-oversized` | HRX tee · February | default | `VERDICT_CAUTION` | Noticeably thinner than your HRX tee. | Noticeably thinner and more see-through than the HRX tee you bought in February. | thickness, opacity | high | caution: gate: all four conditions hold | ✅ |
 | `tshirt-hrx-logo-navy` | — | default | `OWNED` | You already own this in M, bought in February. | You already own this in M, bought in February. | — | — | owned: order o-003 | ✅ |
-| `tshirt-hrx-logo-green` | HRX tee · February | default | `VERDICT_CONTRAST` | Same cloth as your HRX tee, in green rather than navy blue. | Same cloth as the HRX tee you bought in February, in green rather than navy blue. | colour | high | colour-only: gate: all four conditions hold | ✅ |
+| `tshirt-hrx-logo-green` | HRX tee · February | default | `VERDICT_SIMILAR` | Almost exactly like your HRX tee. | Almost exactly like the HRX tee you bought in February. | — | — | similar: gate: all four conditions hold | ✅ |
 | `hoodie-puma` | HRX sweatshirt · November 2025 | default | `VERDICT_CONTRAST` | 25% heavier than your HRX sweatshirt. | 25% heavier than the HRX sweatshirt you bought in November 2025, and 25% thicker. | weight, thickness | medium | contrast: gate: all four conditions hold | ✅ |
 | `sweatshirt-hrx-hooded` | — | default | `OWNED` | You already own this in L, bought in November 2025. | You already own this in L, bought in November 2025. | — | — | owned: order o-004 | ✅ |
 | `shirt-arrow-manhattan` | — | default | `OWNED` | You already own this in 40, bought in December 2025. | You already own this in 40, bought in December 2025. | — | — | owned: order o-005 | ✅ |

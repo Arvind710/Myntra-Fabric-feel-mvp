@@ -227,13 +227,33 @@ describe("E2 §4.1 · anchor selection", () => {
     expect(result.sentence).toContain("in 36");
   });
 
-  it("A11 · the same product in another colourway compares on colour alone", () => {
+  it("A11 · the same product in another colourway reads as near-identical", () => {
+    /*
+     * **Amended 27 Aug**, and the amendment is the interesting part.
+     *
+     * A11 was written as *"colour axis only"* — the sibling colourway produces a
+     * sentence about colour and nothing else. That held until colour stopped
+     * being allowed to name a *hue*: "in green rather than navy blue" is the one
+     * difference the photograph already shows, so it is an R4 fragment
+     * (`evals.md` §5.2), and the claim was retired.
+     *
+     * What A11 exists to prove survives intact and is arguably better proved
+     * now: a sibling colourway is **the same cloth**, it anchors to its sibling,
+     * and no fabric axis clears its floor. The engine says exactly that. The
+     * colour has not been lost — it renders as a swatch pair in Tier 2, where it
+     * costs no claim slot.
+     */
     const result = seeded("tshirt-hrx-logo-green");
-    expect(result.state).toBe("VERDICT_CONTRAST");
-    expect(result.axesUsed).toEqual(["colour"]);
+    expect(result.anchor?.product.id).toBe("tshirt-hrx-logo-navy");
+    expect(result.state).toBe("VERDICT_SIMILAR");
+    expect(result.axesUsed).toEqual([]);
     expect(result.sentence).toBe(
-      "Same cloth as the HRX tee you bought in February, in green rather than navy blue.",
+      "Almost exactly like the HRX tee you bought in February.",
     );
+    // Same cloth is a claim about the fabric, so it has to be true of it.
+    expect(result.deltas.every((delta) => !delta.clearsFloor)).toBe(true);
+    // And the colour is still there to be looked at, just not to be said.
+    expect(result.colour?.clearsFloor).toBe(true);
   });
 
   it("A12 · a garment past the memory horizon is never default, always offered", () => {

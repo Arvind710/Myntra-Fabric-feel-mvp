@@ -14,6 +14,7 @@ import {
   sentenceParts,
 } from "@/lib/tier2";
 import { distribution } from "@/components/pdp/Reviews";
+import { suggestSize } from "@/lib/size";
 import { ORDERS } from "@/data/orders";
 import { PRODUCTS } from "@/data/products";
 import { PROFILES } from "@/data/user";
@@ -235,6 +236,78 @@ describe("E3 · the listing title", () => {
     for (const product of PRODUCTS) {
       expect(listingName(product).length, product.id).toBeGreaterThan(0);
     }
+  });
+});
+
+describe("E3 · colour speaks only about shade, never about hue", () => {
+  it("never spends a claim on a colour the photograph already shows", () => {
+    /*
+     * Settled 27 Aug. "In green rather than navy blue" is true, legible and
+     * useless — the shopper is looking at the photograph. A claim slot spent
+     * there is spent on nothing, which is an R4 fragment by `evals.md` §5.2's
+     * own rubric.
+     *
+     * Tone is the exception and the reason the axis survives at all: a photo
+     * lies about "a touch deeper and cooler", so that one is worth saying.
+     */
+    for (const { product, result } of everyResult()) {
+      const spoken = result.claims.find((claim) => claim.source === "colour");
+      if (!spoken) continue;
+      expect(result.colour?.mode, `${product.id}: "${result.sentence}"`).toBe("tonal");
+    }
+  });
+
+  it("still shows the swatch and the tone words in the sheet", () => {
+    // The claim is what was retired, not the axis. A swatch pair costs no claim
+    // slot, and it confirms what the eye already suspects (`edgecase.md` §11).
+    const green = PRODUCTS.find((p) => p.id === "tshirt-hrx-logo-green")!;
+    const result = evaluate({ viewed: green, orders: ORDERS, profileId: "arvind" });
+    expect(result.state).toBe("VERDICT_SIMILAR");
+    expect(result.sentence).not.toContain("rather than");
+    expect(liveColour(result)).not.toBeNull();
+    expect(
+      evidenceRows(result, green).some((row) => row.source === "colour"),
+    ).toBe(true);
+  });
+});
+
+describe("E3 · Myntra's own size recommendation", () => {
+  it("reads the size the shopper actually kept, per garment type", () => {
+    const jeans = PRODUCTS.find((p) => p.id === "jeans-roadster-slim")!;
+    // Arvind bought the Levi's 511 in 32, twice, and kept both.
+    expect(suggestSize(jeans, ORDERS, "arvind", PRODUCTS)).toEqual({
+      size: "32",
+      fromHistory: true,
+    });
+  });
+
+  it("falls back to the middle of what is in stock, never the first size", () => {
+    // `Docs/ss/123.png` — Myntra recommends without rich history, so absence of
+    // a wardrobe is not a reason to render nothing. Ananya owns nothing at all.
+    const jeans = PRODUCTS.find((p) => p.id === "jeans-roadster-slim")!;
+    const guess = suggestSize(jeans, ORDERS, "ananya", PRODUCTS)!;
+    expect(guess.fromHistory).toBe(false);
+    const available = jeans.sizes.filter((s) => s.available).map((s) => s.label);
+    expect(guess.size).not.toBe(available[0]);
+    expect(available).toContain(guess.size);
+  });
+
+  it("never suggests a size that is sold out", () => {
+    for (const profile of PROFILES) {
+      for (const product of PRODUCTS) {
+        const guess = suggestSize(product, ORDERS, profile.id, PRODUCTS);
+        if (!guess) continue;
+        const option = product.sizes.find((s) => s.label === guess.size);
+        expect(option?.available, `${product.id}/${profile.id}`).toBe(true);
+      }
+    }
+  });
+
+  it("is deterministic", () => {
+    const tee = PRODUCTS.find((p) => p.id === "tshirt-hrx-oversized")!;
+    expect(suggestSize(tee, ORDERS, "arvind", PRODUCTS)).toEqual(
+      suggestSize(tee, ORDERS, "arvind", PRODUCTS),
+    );
   });
 });
 

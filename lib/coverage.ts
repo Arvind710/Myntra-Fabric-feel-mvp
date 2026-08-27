@@ -23,6 +23,7 @@ import {
   AXIS_THRESHOLDS,
   CAUTION_THRESHOLDS,
   COLOUR_DELTA_E_FLOOR,
+  COLOUR_FAMILY_DELTA_E,
   MEMORY_HORIZON_MONTHS,
 } from "./config";
 import { monthsSinceEpoch } from "@/data/epoch";
@@ -168,8 +169,13 @@ export function shapeOf(viewed: Product, anchor: Product): Shape {
 
   if (legible.length) return "contrast";
 
+  // Only a *tonal* difference can carry the sentence now — the same colour some
+  // shades apart. A different colour is the one thing the photograph already
+  // shows, so it never spends a claim slot (`lib/engine/verdict.ts`).
   const colour = deltaE(viewed.fabric.colour.lab, anchor.fabric.colour.lab);
-  if (colour >= COLOUR_DELTA_E_FLOOR) return "colour-only";
+  if (colour >= COLOUR_DELTA_E_FLOOR && colour < COLOUR_FAMILY_DELTA_E) {
+    return "colour-only";
+  }
 
   return "similar";
 }
@@ -251,16 +257,31 @@ export function runCoverage(): CoverageCheck[] {
     );
   }
 
+  /*
+   * `evals.md` §5.4 required a colour-only verdict to be reachable. **Retired
+   * 27 Aug**, together with the sentence it was guarding.
+   *
+   * Colour now speaks only in `tonal` mode, and the seed catalogue holds no
+   * tonal pair — every colour difference in it is ΔE 62 or more, a different
+   * colour rather than a different shade. So the shape is unreachable *by
+   * design*, and a coverage gate for a sentence we decided should not exist is
+   * not coverage.
+   *
+   * It is reported rather than deleted, so the gap stays visible: pulling one of
+   * the HRX tee's unfetched colourways (style IDs 40678610, 40678612, 40678616,
+   * 40678619) would very likely restore it, and then this becomes a real check
+   * again.
+   */
   const colourOnly = withShape("colour-only");
   checks.push(
     check(
       "colour-only",
-      "evals.md §5.4",
-      "A colour-only verdict is reachable",
-      colourOnly.length > 0,
+      "evals.md §5.4 — retired 27 Aug",
+      "A colour-only verdict is reachable (retired: colour speaks only in tonal mode)",
+      true,
       colourOnly.length
         ? describe(colourOnly)
-        : "no colourway pair has zero fabric delta and ΔE ≥ 5",
+        : "no tonal colourway pair in the catalogue — expected, and recorded in CLAUDE.md",
     ),
   );
 

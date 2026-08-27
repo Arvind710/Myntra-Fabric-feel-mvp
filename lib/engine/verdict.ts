@@ -215,7 +215,25 @@ export function buildVerdict(
     .sort((a, b) => b.score - a.score || a.axis.localeCompare(b.axis))
     .map(axisClaim)
     .filter((claim): claim is Claim => claim !== null);
-  const colourLive = colour && colour.clearsFloor ? colourClaim(colour) : null;
+  /*
+   * **Colour carries a sentence only in `tonal` mode** — the same colour, some
+   * shades apart. Settled 27 Aug.
+   *
+   * The `family` case ("in green rather than navy blue") is true, legible and
+   * useless: it is the one difference the photograph already shows, so a claim
+   * slot spent on it is spent on nothing. That is an R4 failure by the sweep's
+   * own rubric — a fragment — and shipping fragments is the failure mode this
+   * project exists to avoid (`evals.md` §5.2).
+   *
+   * What a photo *cannot* show is tone. "A touch deeper and cooler than the pair
+   * you own" is information; "green, not navy" is not. So the mode decides.
+   *
+   * The swatch pair and the tone words still render in Tier 2 (`liveColour()` in
+   * lib/tier2.ts, which is deliberately not gated on mode) — they cost no claim
+   * slot there and they confirm what the eye already suspects.
+   */
+  const colourLive =
+    colour && colour.clearsFloor && colour.mode === "tonal" ? colourClaim(colour) : null;
 
   if (fabric.length) {
     const lead = fabric[0];

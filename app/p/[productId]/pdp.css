@@ -1379,3 +1379,57 @@
 .studio-item-rating svg {
   color: var(--success);
 }
+
+/* The size recommendation — Myntra's own card (`reference-capture.md` §22) ---- */
+
+/*
+ * Indigo bold on a bordered white card with a lavender pill, sitting under the
+ * chips. Feels Like's card copies this anatomy exactly and sits directly beneath
+ * it, which is the whole argument of the pitch rendered as two stacked cards:
+ * the paradigm is not new, only the attribute is (§23).
+ */
+.size-rec {
+  margin-top: 16px;
+}
+
+.size-rec-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 11px 10px 11px 14px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--surface);
+}
+
+.size-rec-line {
+  margin: 0;
+  font-size: 15px;
+  font-weight: var(--weight-bold);
+  color: var(--violet-ink);
+}
+
+.size-rec-pill {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 5px;
+  padding: 9px 12px;
+  border: 0;
+  border-radius: 8px;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: var(--weight-bold);
+  color: var(--violet-ink);
+  background: var(--violet-pill);
+  cursor: pointer;
+}
+
+/* Their standing prompt, verbatim. */
+.size-rec-sub {
+  margin: 8px 2px 0;
+  font-size: 13px;
+  line-height: 1.4;
+  color: var(--text-muted);
+}

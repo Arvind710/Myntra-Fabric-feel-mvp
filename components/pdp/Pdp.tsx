@@ -6,9 +6,12 @@ import Link from "next/link";
 import { FeelsLike } from "@/components/feature/FeelsLike";
 import { colourwaysOf, PRODUCTS } from "@/data/products";
 import { listingName } from "@/lib/listing";
+import { suggestSize } from "@/lib/size";
+import { ORDERS } from "@/data/orders";
 import type { Product, ProfileId } from "@/data/types";
 import { MiniCard } from "./MiniCard";
 import { Reviews } from "./Reviews";
+import { SizeRecommendation } from "./SizeRecommendation";
 import { StudioStrip } from "./StudioStrip";
 import { StyleThisLook } from "./StyleThisLook";
 import {
@@ -71,6 +74,14 @@ export function Pdp({
   const [size, setSize] = useState<string | null>(null);
   const [slide, setSlide] = useState(0);
   const [wishlisted, setWishlisted] = useState(true);
+  /*
+   * The profile lives here rather than inside either card, because **both**
+   * cards switch it — Myntra's size sheet and our Feels Like sheet each carry
+   * the control. Two copies of "who is this for" on one screen is precisely the
+   * cross-profile bug `edgecase.md` §4.2 calls DEMO-CRITICAL, so there is one.
+   */
+  const [profile, setProfile] = useState<ProfileId>(profileId);
+  const suggested = suggestSize(product, ORDERS, profile, PRODUCTS);
 
   const colourways = [product, ...colourwaysOf(product)];
   const bank = bankOffer(product.price);
@@ -270,10 +281,25 @@ export function Pdp({
          * placement departs from the capture, where the lower card only ever
          * appears beside a chosen chip.
          */}
+        {/*
+         * Myntra's card first, ours directly beneath it — the argument
+         * `reference-capture.md` §23 asks the artefact to make on one screen.
+         * Same slot, same shape, same wardrobe behind both; only the attribute
+         * differs.
+         */}
+        {suggested && (
+          <SizeRecommendation
+            size={suggested.size}
+            profileId={profile}
+            onProfile={setProfile}
+          />
+        )}
+
         <FeelsLike
           product={product}
-          profileId={profileId}
+          profileId={profile}
           anchorOverride={anchorOverride}
+          onProfile={setProfile}
           debug={debug}
           forceError={forceError}
         />

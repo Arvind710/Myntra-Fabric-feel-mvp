@@ -13,7 +13,8 @@
     "test:e2e": "playwright test",
     "coverage": "tsx scripts/coverage.ts",
     "fetch:catalogue": "node scripts/fetch-catalogue.mjs",
-    "sweep": "tsx scripts/sweep.ts"
+    "sweep": "tsx scripts/sweep.ts",
+    "review-sheet": "tsx scripts/review-sheet.ts"
   },
   "dependencies": {
     "next": "16.3.3",
