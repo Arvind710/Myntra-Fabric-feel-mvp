@@ -1,13 +1,14 @@
 "use client";
 
 import { useState } from "react";
+import { useRouter } from "next/navigation";
 import Image from "next/image";
 import Link from "next/link";
 import { FeelsLike } from "@/components/feature/FeelsLike";
 import { colourwaysOf, PRODUCTS } from "@/data/products";
 import { listingName } from "@/lib/listing";
 import { suggestSize } from "@/lib/size";
-import { ORDERS } from "@/data/orders";
+import { useStore } from "@/lib/store/AppStore";
 import type { Product, ProfileId } from "@/data/types";
 import { MiniCard } from "./MiniCard";
 import { Reviews } from "./Reviews";
@@ -81,7 +82,33 @@ export function Pdp({
    * cross-profile bug `edgecase.md` §4.2 calls DEMO-CRITICAL, so there is one.
    */
   const [profile, setProfile] = useState<ProfileId>(profileId);
-  const suggested = suggestSize(product, ORDERS, profile, PRODUCTS);
+  /*
+   * The wardrobe comes from the session, so Myntra's size card and ours are fed
+   * by the same live order list — buy a pair of jeans during the demo and both
+   * cards know about it on the next PDP (`edgecase.md` §8.3).
+   */
+  const { orders, bagCount, inBag, addToBag } = useStore();
+  const suggested = suggestSize(product, orders, profile, PRODUCTS);
+  const router = useRouter();
+  /*
+   * The one micro-state this screen invents. Myntra opens a size sheet when you
+   * tap Add to Bag without a chip selected; inventing that sheet would be
+   * inventing a screen, and this artefact does not do that (`CLAUDE.md`). A line
+   * asking for the size is the smallest honest stand-in, and it points at the
+   * chips that are already on screen.
+   */
+  const [needSize, setNeedSize] = useState(false);
+  const bagged = inBag(product.id);
+
+  /** Puts the viewed garment in the bag, attributed to the profile on screen. */
+  const addCurrent = (): boolean => {
+    if (!size) {
+      setNeedSize(true);
+      return false;
+    }
+    addToBag({ productId: product.id, size, qty: 1, profileId: profile });
+    return true;
+  };
 
   const colourways = [product, ...colourwaysOf(product)];
   const bank = bankOffer(product.price);
@@ -104,13 +131,19 @@ export function Pdp({
           <span className="pdp-search-placeholder">Search in Myntra</span>
           <Search size={19} />
         </div>
-        <button type="button" className="pdp-top-icon" aria-label="Wishlist">
+        {/* A mark, not a control — the wishlist is P5, and an inert-but-tappable
+            icon is exactly what `evals.md` §7.1 crawls for. */}
+        <span className="pdp-top-icon">
           <Heart size={22} />
-        </button>
-        <button type="button" className="pdp-top-icon" aria-label="Bag">
+        </span>
+        <Link href="/bag" className="pdp-top-icon" aria-label="Bag">
           <Bag size={22} />
-          <span className="pdp-bag-count">6</span>
-        </button>
+          {bagCount > 0 && (
+            <span className="pdp-bag-count" data-testid="pdp-bag-count">
+              {bagCount}
+            </span>
+          )}
+        </Link>
       </header>
 
       {/* ── image gallery ──────────────────────────────────────────────── */}
@@ -251,7 +284,10 @@ export function Pdp({
                 }
                 disabled={!option.available}
                 aria-pressed={option.label === size}
-                onClick={() => setSize(option.label === size ? null : option.label)}
+                onClick={() => {
+                  setSize(option.label === size ? null : option.label);
+                  setNeedSize(false);
+                }}
               >
                 {option.label}
               </button>
@@ -306,13 +342,36 @@ export function Pdp({
       </section>
 
       {/* ── the CTA pair · sticky until its own place in the page ───────── */}
+      {needSize && (
+        <p className="size-required" data-testid="size-required">
+          Please select a size
+        </p>
+      )}
       <div className="cta">
-        <button type="button" className="cta-buy">
+        <button
+          type="button"
+          className="cta-buy"
+          data-testid="buy-now"
+          onClick={() => {
+            if (addCurrent()) router.push("/checkout/address");
+          }}
+        >
           <Bag size={18} /> Buy Now
         </button>
-        <button type="button" className="cta-add">
-          <Bag size={18} /> Add to Bag
-        </button>
+        {bagged ? (
+          <Link href="/bag" className="cta-add" data-testid="go-to-bag">
+            <Bag size={18} /> Go to Bag
+          </Link>
+        ) : (
+          <button
+            type="button"
+            className="cta-add"
+            data-testid="add-to-bag"
+            onClick={addCurrent}
+          >
+            <Bag size={18} /> Add to Bag
+          </button>
+        )}
       </div>
 
       {/* ── delivery & services ────────────────────────────────────────── */}

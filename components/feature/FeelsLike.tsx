@@ -6,7 +6,8 @@ import { FeatureBoundary } from "./ErrorBoundary";
 import { TierOne } from "./TierOne";
 import { TierTwo } from "./TierTwo";
 import { evaluate } from "@/lib/engine";
-import { ORDERS } from "@/data/orders";
+import { useOrders } from "@/lib/store/AppStore";
+import type { Order } from "@/data/types";
 import type { Product, ProfileId } from "@/data/types";
 
 /**
@@ -94,13 +95,23 @@ export function FeelsLike({
   );
 }
 
+/**
+ * The wardrobe is read from the session, not from `data/orders.ts` directly.
+ *
+ * That one word is the whole of `edgecase.md` §8.3: a garment bought during the
+ * demo is in `orders` on the next PDP, so it is an anchor on the next PDP, and
+ * nothing here had to know that a purchase happened. Outside a provider the
+ * hook returns the seeded wardrobe unchanged, which is what the server's first
+ * paint and every unit test see.
+ */
 function safeEvaluate(
   product: Product,
+  orders: Order[],
   profileId: ProfileId,
   anchorOverride?: string,
 ) {
   try {
-    return evaluate({ viewed: product, orders: ORDERS, profileId, anchorOverride });
+    return evaluate({ viewed: product, orders, profileId, anchorOverride });
   } catch (error) {
     console.warn("[feels-like] the engine declined to answer", error);
     return null;
@@ -130,11 +141,14 @@ function Feature({
   onProfile: (id: ProfileId) => void;
   onAnchor: (orderId: string) => void;
 }) {
+  const orders = useOrders();
+
   // `evals.md` §7.2 — error injection, exercising the real boundary on the real
-  // page rather than a harness.
+  // page rather than a harness. Below the hook, never above it: a throw that
+  // skips a hook is a second bug riding along with the injected one.
   if (forceError) throw new Error("injected: the feature failed to render");
 
-  const result = safeEvaluate(product, profile, anchorId);
+  const result = safeEvaluate(product, orders, profile, anchorId);
   // Belt as well as braces. The boundary above catches a component that throws
   // while rendering; this catches the engine itself, on the server pass too,
   // where a boundary would not save the route from a 500. Both roads end in the

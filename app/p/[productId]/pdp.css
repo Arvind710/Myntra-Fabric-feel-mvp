@@ -556,6 +556,7 @@
 .cta-buy,
 .cta-add {
   display: flex;
+  text-decoration: none;
   align-items: center;
   justify-content: center;
   gap: 8px;
@@ -577,6 +578,17 @@
   border: 1px solid var(--myntra-pink);
   color: var(--surface);
   background: var(--myntra-pink);
+}
+
+/*
+ * `Please select a size`. The one micro-state this screen invents, and it is
+ * deliberately a line rather than a sheet — see the note in Pdp.tsx.
+ */
+.size-required {
+  margin: 14px 16px -6px;
+  font-size: 13px;
+  font-weight: var(--weight-bold);
+  color: var(--myntra-pink);
 }
 
 /* Delivery --------------------------------------------------------------- */

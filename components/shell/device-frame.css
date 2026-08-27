@@ -11,8 +11,16 @@
   background: var(--surface);
 }
 
+/*
+ * A flex column with a floor, so a short screen's sticky bottom bar sits on the
+ * bottom of the phone rather than halfway up it. `min-height: 100%` on the page
+ * cannot do this under 640px: the frame's own height is a `min-height`, and a
+ * percentage height resolves against nothing.
+ */
 .device-viewport {
-  height: 100%;
+  display: flex;
+  flex-direction: column;
+  min-height: 100dvh;
 }
 
 /* Hidden unless a phone is held sideways — see the query at the bottom. */
@@ -43,6 +51,9 @@
   }
 
   .device-viewport {
+    /* Inside the frame the height *is* definite, so the floor above would
+       overshoot it and push the bottom bar past the phone. */
+    min-height: 0;
     height: 100%;
     overflow-y: auto;
     overscroll-behavior: contain;

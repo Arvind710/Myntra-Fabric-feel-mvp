@@ -1,0 +1,313 @@
+import { expect, test, type Page } from "@playwright/test";
+import { PLATFORM_FEE } from "../../lib/store/pricing";
+import { getProduct, PRODUCTS } from "../../data/products";
+
+/**
+ * Eval E4 — **the path holds** (`implementationplan.md` §7, `evals.md` §7.1
+ * and §7.3).
+ *
+ * E3 asked whether the feature is right. This asks whether an executive can
+ * walk the app without finding a dead end — a different and, on the day,
+ * louder failure. *"An executive finding a dead tap costs more than any bug in
+ * the engine."*
+ *
+ * Three claims, in order of how much they would cost to be wrong about:
+ *
+ * 1. **Every tappable element resolves**, and the two that must not be tappable
+ *    provably are not.
+ * 2. **The cold open runs end to end** — home → PDP → verdict → sheet → switch
+ *    anchor → bag → checkout → order — in one session, with no console error.
+ * 3. **The loop closes.** The garment bought in step 2 is an anchor on the next
+ *    PDP. That is the compounding argument, and it is the one thing in this
+ *    phase that is an argument rather than a screen.
+ */
+
+const HERO = "jeans-roadster-slim";
+/** A second pair of jeans, so the bought Roadster can turn up in its switcher. */
+const OTHER_JEANS = "jeans-hrx-skinny";
+const ORANGE = "rgb(240, 96, 35)";
+
+/** Console errors are a failure, not noise — `evals.md` §7.1 says so outright. */
+function watchConsole(page: Page): string[] {
+  const errors: string[] = [];
+  page.on("console", (message) => {
+    if (message.type() === "error") errors.push(message.text());
+  });
+  page.on("pageerror", (error) => errors.push(String(error)));
+  return errors;
+}
+
+/* ------------------------------------------------------------------ *
+ * §7.1 — route coverage
+ * ------------------------------------------------------------------ */
+
+test.describe("E4 · every tappable element resolves", () => {
+  test("crawls every link reachable from home and finds no dead route", async ({
+    page,
+  }) => {
+    const errors = watchConsole(page);
+    const seen = new Set<string>();
+    const queue = ["/", "/bag", `/p/${HERO}`];
+
+    while (queue.length > 0) {
+      const route = queue.shift()!;
+      if (seen.has(route)) continue;
+      seen.add(route);
+
+      const response = await page.goto(route);
+      expect(response?.status(), `${route} did not return 200`).toBe(200);
+
+      // Not a blank render: something is on the page, and it is not Next's 404.
+      const body = await page.locator("body").innerText();
+      expect(body.length, `${route} rendered blank`).toBeGreaterThan(40);
+      expect(body).not.toContain("This page could not be found");
+
+      // No horizontal scroll — the commonest fidelity tell, and a new route is
+      // where it reappears.
+      const overflows = await page.evaluate(
+        () => document.documentElement.scrollWidth > window.innerWidth + 1,
+      );
+      expect(overflows, `${route} scrolls sideways`).toBe(false);
+
+      for (const href of await page.locator("a[href^='/']").evaluateAll((links) =>
+        links.map((link) => link.getAttribute("href")!),
+      )) {
+        // `?debug=1` and friends are dev flags, unreachable by tapping.
+        if (!seen.has(href) && !href.includes("?")) queue.push(href);
+      }
+    }
+
+    // A crawl that discovers nothing passes for the wrong reason.
+    expect(seen.size).toBeGreaterThan(PRODUCTS.length);
+    expect([...seen]).toContain(`/p/${HERO}`);
+    expect(errors).toEqual([]);
+  });
+
+  test("`fwd` and `LUXE` are provably non-tappable, not merely unhandled", async ({
+    page,
+  }) => {
+    // `architectureplan.md` §5 — *there is no such thing as an inert-but-
+    // clickable control in this build*. Three separate claims, because markup
+    // alone is not proof: not a link, not a button, and inert to the pointer.
+    await page.goto("/");
+    for (const id of ["tab-fwd", "tab-luxe"]) {
+      const tab = page.getByTestId(id);
+      await expect(tab).toBeVisible();
+      expect(await tab.evaluate((el) => el.tagName)).toBe("SPAN");
+      expect(await tab.getAttribute("href")).toBeNull();
+      expect(await tab.evaluate((el) => getComputedStyle(el).pointerEvents)).toBe(
+        "none",
+      );
+      await expect(tab).toHaveAttribute("aria-disabled", "true");
+    }
+    // And the two that are tabs really are.
+    await expect(page.getByTestId("tab-home")).toHaveAttribute("href", "/");
+    await expect(page.getByTestId("tab-bag")).toHaveAttribute("href", "/bag");
+  });
+
+  test("the modules whose screens are P5 render as marks, not controls", async ({
+    page,
+  }) => {
+    // The category circles, Shop By Category, the quick-action tiles and the
+    // filter bar all lead to screens that do not exist yet. They render — the
+    // home feed is unrecognisable without them — and they contain nothing
+    // clickable, which is what keeps the crawl above honest.
+    await page.goto("/");
+    for (const id of [
+      "category-circles",
+      "shop-by-category",
+      "quick-actions",
+      "filter-bar",
+      "audience-tabs",
+    ]) {
+      await expect(page.getByTestId(id)).toBeVisible();
+      expect(
+        await page.getByTestId(id).locator("a, button").count(),
+        `${id} contains a control with nowhere to go`,
+      ).toBe(0);
+    }
+  });
+});
+
+/* ------------------------------------------------------------------ *
+ * The home feed itself
+ * ------------------------------------------------------------------ */
+
+test.describe("E4 · home is the app, in the captured order", () => {
+  test("carries the modules `reference-capture.md` §13 leads with", async ({
+    page,
+  }) => {
+    await page.goto("/");
+    for (const id of [
+      "topbar",
+      "audience-tabs",
+      "category-circles",
+      "banners",
+      "continue-browsing",
+      "myntra-recommends",
+      "shop-by-category",
+      "quick-actions",
+      "filter-bar",
+      "grid-feed",
+      "tabbar",
+    ]) {
+      await expect(page.getByTestId(id), `${id} is missing from home`).toBeVisible();
+    }
+
+    // `Buy It Again` is a real Myntra chip, and ours is read off the wardrobe:
+    // Arvind's Levi's are in it because he bought them.
+    await expect(
+      page.getByTestId("myntra-recommends").getByText("Buy It Again"),
+    ).toBeVisible();
+    await expect(page.getByTestId("myntra-recommends")).toContainText("Levis");
+  });
+
+  test("the discount renders orange on the grid", async ({ page }) => {
+    // `reference-capture.md` §16 — orange on grids, green in the wishlist. The
+    // inconsistency is the real app's and reproducing it is the point.
+    await page.goto("/");
+    const discount = page.locator(".card-price em").first();
+    await expect(discount).toBeVisible();
+    expect(await discount.evaluate((el) => getComputedStyle(el).color)).toBe(ORANGE);
+  });
+
+  test("the search placeholder rotates", async ({ page }) => {
+    // The single most recognisable motion on Myntra's home screen. A still
+    // search field reads as a screenshot rather than as the app.
+    await page.goto("/");
+    const field = page.getByTestId("search-placeholder");
+    const first = await field.innerText();
+    await expect(field).not.toHaveText(first, { timeout: 8000 });
+  });
+});
+
+/* ------------------------------------------------------------------ *
+ * §7.3 — the cold open, and §8.3 — the loop
+ * ------------------------------------------------------------------ */
+
+test.describe("E4 · the rehearsed run", () => {
+  test("home → PDP → verdict → sheet → switch anchor → bag → checkout → order", async ({
+    page,
+  }) => {
+    const errors = watchConsole(page);
+
+    // Home, and into the hero garment from the grid — a tap, not a URL.
+    await page.goto("/");
+    await page.locator(`a[href="/p/${HERO}"]`).first().click();
+    await expect(page.getByTestId("tier1")).toBeVisible();
+
+    // The verdict, and the sheet behind it.
+    const sentence = await page.getByTestId("engine-sentence").innerText();
+    await page.getByTestId("why-this-feel").click();
+    await expect(page.getByTestId("tier2")).toBeVisible();
+
+    // Switch the anchor with the sheet open — the stale-sentence bug, checked
+    // once more here because this is the run that happens in the room.
+    await page.getByTestId("anchor-switcher").click();
+    await page.getByTestId("switcher-menu").getByText("Flying Machine").first().click();
+    await expect(page.getByTestId("engine-sentence")).not.toHaveText(sentence);
+    await page.getByRole("button", { name: /Okay, Got it|Close/ }).first().click();
+
+    // Size, bag, and the count on two bars at once.
+    await page.getByRole("button", { name: "32", exact: true }).click();
+    await page.getByTestId("add-to-bag").click();
+    await expect(page.getByTestId("pdp-bag-count")).toHaveText("1");
+
+    await page.getByTestId("go-to-bag").click();
+    await expect(page.getByTestId("bag")).toBeVisible();
+
+    // The total is the catalogue's arithmetic, not an authored number.
+    const hero = getProduct(HERO)!;
+    await expect(page.getByTestId("total-amount")).toHaveText(
+      `₹${(hero.price + PLATFORM_FEE).toLocaleString("en-IN")}`,
+    );
+
+    await page.getByTestId("place-order").click();
+    await expect(page.getByTestId("address")).toBeVisible();
+    await page.getByTestId("continue-to-payment").click();
+    await expect(page.getByTestId("payment")).toBeVisible();
+    await page.getByTestId("pay").click();
+
+    await expect(page.getByTestId("order")).toBeVisible();
+    await expect(page.getByTestId("order-id")).toHaveText("o-live-1");
+    // Myntra's own field, and the one the whole attribution filter turns on.
+    await expect(page.getByTestId("purchased-for")).toContainText("Arvind");
+
+    expect(errors).toEqual([]);
+  });
+
+  test("the loop closes — the garment just bought is an anchor on the next PDP", async ({
+    page,
+  }) => {
+    // `edgecase.md` §8.3, and the compounding argument the pitch rests on.
+    // Every navigation below is a tap: the wardrobe lives in the session, and a
+    // reload would reset it to the seeded baseline on purpose.
+    await page.goto(`/p/${HERO}`);
+    await page.getByRole("button", { name: "32", exact: true }).click();
+    await page.getByTestId("add-to-bag").click();
+    await page.getByTestId("go-to-bag").click();
+    await page.getByTestId("place-order").click();
+    await page.getByTestId("continue-to-payment").click();
+    await page.getByTestId("pay").click();
+    await expect(page.getByTestId("order")).toBeVisible();
+
+    await page.getByTestId("continue-shopping").click();
+    await page.locator(`a[href="/p/${OTHER_JEANS}"]`).first().click();
+    await expect(page.getByTestId("tier1")).toBeVisible();
+
+    await page.getByTestId("why-this-feel").click();
+    await page.getByTestId("anchor-switcher").click();
+    await expect(page.getByTestId("switcher-menu")).toContainText("Roadster");
+  });
+
+  test("buying a garment and viewing it again gives OWNED", async ({ page }) => {
+    // `edgecase.md` §8.3, third row. `OWNED` resolves before eligibility, so it
+    // holds for a garment bought thirty seconds ago as surely as for one bought
+    // last year.
+    await page.goto(`/p/${HERO}`);
+    await page.getByRole("button", { name: "32", exact: true }).click();
+    await page.getByTestId("add-to-bag").click();
+    await page.getByTestId("go-to-bag").click();
+    await page.getByTestId("place-order").click();
+    await page.getByTestId("continue-to-payment").click();
+    await page.getByTestId("pay").click();
+    await page.getByTestId("continue-shopping").click();
+
+    await page.locator(`a[href="/p/${HERO}"]`).first().click();
+    await expect(page.getByTestId("tier1")).toHaveAttribute("data-state", "OWNED");
+  });
+
+  test("a refresh resets the session to the seeded baseline", async ({ page }) => {
+    // State is in memory on purpose (`lib/store/AppStore.tsx`): the rehearsed
+    // path starts from the same world every time, and a stray purchase from an
+    // earlier run cannot change a sentence in the room.
+    await page.goto(`/p/${HERO}`);
+    await page.getByRole("button", { name: "32", exact: true }).click();
+    await page.getByTestId("add-to-bag").click();
+    await expect(page.getByTestId("pdp-bag-count")).toHaveText("1");
+
+    await page.reload();
+    await expect(page.getByTestId("pdp-bag-count")).toHaveCount(0);
+    await expect(page.getByTestId("tier1")).not.toHaveAttribute("data-state", "OWNED");
+  });
+
+  test("Add to Bag without a size asks for one rather than guessing", async ({
+    page,
+  }) => {
+    await page.goto(`/p/${HERO}`);
+    await page.getByTestId("add-to-bag").click();
+    await expect(page.getByTestId("size-required")).toBeVisible();
+    await expect(page.getByTestId("pdp-bag-count")).toHaveCount(0);
+
+    await page.getByRole("button", { name: "32", exact: true }).click();
+    await expect(page.getByTestId("size-required")).toHaveCount(0);
+  });
+
+  test("the bag is empty on a cold open, and says so in Myntra's words", async ({
+    page,
+  }) => {
+    await page.goto("/bag");
+    await expect(page.getByTestId("bag-empty")).toContainText("Hey, it feels so light!");
+    await expect(page.getByTestId("tabbar")).toBeVisible();
+  });
+});

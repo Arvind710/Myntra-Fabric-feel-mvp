@@ -334,3 +334,133 @@ export const AXIS_ICON = {
   surface: AxisSurface,
   colour: AxisColour,
 } as const;
+
+/* ------------------------------------------------------------------ *
+ * P4 — the spine. Top bar, bottom bar, grid card, bag and checkout.
+ * Same family: 24×24, 1.6 stroke, currentColor.
+ * ------------------------------------------------------------------ */
+
+export const Mic = (p: IconProps) => (
+  <Icon {...p}>
+    <rect x="9" y="2.5" width="6" height="11" rx="3" />
+    <path d="M5.5 11a6.5 6.5 0 0 0 13 0" />
+    <path d="M12 17.5V21" />
+  </Icon>
+);
+
+export const Camera = (p: IconProps) => (
+  <Icon {...p}>
+    <path d="M3 8.5h3l1.5-2.5h9L18 8.5h3v11H3z" />
+    <circle cx="12" cy="13.5" r="3.4" />
+  </Icon>
+);
+
+export const Bell = (p: IconProps) => (
+  <Icon {...p}>
+    <path d="M18 9a6 6 0 1 0-12 0c0 5-2 6-2 6h16s-2-1-2-6" />
+    <path d="M13.7 20a2 2 0 0 1-3.4 0" />
+  </Icon>
+);
+
+export const Person = (p: IconProps) => (
+  <Icon {...p}>
+    <circle cx="12" cy="8" r="3.6" />
+    <path d="M4.5 20a7.5 7.5 0 0 1 15 0" />
+  </Icon>
+);
+
+export const Grid = (p: IconProps) => (
+  <Icon {...p}>
+    <rect x="3.5" y="3.5" width="7" height="7" rx="1.4" />
+    <rect x="13.5" y="3.5" width="7" height="7" rx="1.4" />
+    <rect x="3.5" y="13.5" width="7" height="7" rx="1.4" />
+    <rect x="13.5" y="13.5" width="7" height="7" rx="1.4" />
+  </Icon>
+);
+
+export const Sort = (p: IconProps) => (
+  <Icon {...p}>
+    <path d="M4 7h10M4 12h7M4 17h4" />
+    <path d="M17 7v10M17 17l3-3M17 17l-3-3" />
+  </Icon>
+);
+
+export const Trash = (p: IconProps) => (
+  <Icon {...p}>
+    <path d="M4 6.5h16" />
+    <path d="M9.5 6.5V4.5h5v2" />
+    <path d="M6.5 6.5 7.5 20h9l1-13.5" />
+  </Icon>
+);
+
+export const Plus = (p: IconProps) => (
+  <Icon {...p}>
+    <path d="M12 5v14M5 12h14" />
+  </Icon>
+);
+
+export const Minus = (p: IconProps) => (
+  <Icon {...p}>
+    <path d="M5 12h14" />
+  </Icon>
+);
+
+export const Check = (p: IconProps) => (
+  <Icon {...p}>
+    <path d="M4.5 12.5 9.5 17.5 19.5 6.5" />
+  </Icon>
+);
+
+export const Coin = (p: IconProps) => (
+  <Icon {...p}>
+    <circle cx="12" cy="12" r="8.5" />
+    <path d="M13.6 9.2a2.6 2.6 0 0 0-3.6.6c-.8 1.2-.2 2.4 1.4 2.9 1.6.5 2.2 1.7 1.4 2.9a2.6 2.6 0 0 1-3.6.6" />
+    <path d="M12 7.4v9.2" />
+  </Icon>
+);
+
+export const Truck = (p: IconProps) => (
+  <Icon {...p}>
+    <path d="M2.5 6.5h11v10h-11z" />
+    <path d="M13.5 10h4l4 3.4v3.1h-8z" />
+    <circle cx="7" cy="18.5" r="1.8" />
+    <circle cx="17" cy="18.5" r="1.8" />
+  </Icon>
+);
+
+/*
+ * The six home-screen category circles (`reference-capture.md` §13).
+ *
+ * Myntra draws these as illustrations. We hold Myntra's product photography but
+ * none of its marketing artwork, and a circle labelled `Footwear` showing a pair
+ * of jeans is a worse lie than a line glyph is a simplification — so the circles
+ * are drawn in the same family as every other icon here.
+ */
+
+export const House = (p: IconProps) => (
+  <Icon {...p}>
+    <path d="M4 10.5 12 4l8 6.5V20H4z" />
+    <path d="M9.5 20v-5.5h5V20" />
+  </Icon>
+);
+
+export const Shoe = (p: IconProps) => (
+  <Icon {...p}>
+    <path d="M2.5 16.5h19v3h-19z" />
+    <path d="M2.5 16.5v-5l4-1 2.5 2.5h4l4.5 2.5a3 3 0 0 1 2 1z" />
+  </Icon>
+);
+
+export const Watch = (p: IconProps) => (
+  <Icon {...p}>
+    <circle cx="12" cy="12" r="4.8" />
+    <path d="M9 7.2 9.5 3h5l.5 4.2M9 16.8l.5 4.2h5l.5-4.2" />
+  </Icon>
+);
+
+export const Tag = (p: IconProps) => (
+  <Icon {...p}>
+    <path d="M11.5 3H3v8.5L12.5 21 21 12.5z" />
+    <path d="M7 7h.01" />
+  </Icon>
+);

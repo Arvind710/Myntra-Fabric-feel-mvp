@@ -28,3 +28,19 @@ export const DEFAULT_PROFILE_ID: ProfileId = "arvind";
 export function getProfile(id: ProfileId): Profile | undefined {
   return PROFILES.find((profile) => profile.id === id);
 }
+
+/**
+ * The delivery address, in one place.
+ *
+ * It is on the PDP, on the home top bar and on the checkout, and three copies
+ * of a person's address in three components is how one of them ends up
+ * different. Only what the artefact already carried is here: a name and a
+ * street line, truncated exactly as the app truncates it. Pincode and phone are
+ * **deliberately absent** — the reference screenshots hold real account data
+ * that never leaves this machine (`CLAUDE.md`), and completing a real address
+ * with invented digits is worse than showing less of it.
+ */
+export const SHIPPING_ADDRESS = {
+  name: "Arvind Chaudhary",
+  line: "3/736 Kala Kuan,…",
+} as const;

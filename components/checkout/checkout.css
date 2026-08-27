@@ -1,0 +1,566 @@
+/*
+ * Bag → address → payment → confirmation (`architectureplan.md` §5).
+ *
+ * One stylesheet for the whole flow, because it is one flow: the same header,
+ * the same white cards on the grey gutter, the same full-width pink button at
+ * the foot of every screen. Colour goes through a token, as everywhere.
+ */
+
+.flow {
+  display: flex;
+  flex-direction: column;
+  flex: 1 0 auto;
+  background: var(--background);
+}
+
+/* ── header and step rail ────────────────────────────────────────────── */
+
+.flow-head {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+}
+
+.flow-head-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: 52px;
+  padding: 0 12px;
+}
+
+.flow-back {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: none;
+  background: none;
+  color: var(--text-heading);
+  cursor: pointer;
+}
+
+.flow-title {
+  margin: 0;
+  font-size: 16px;
+  font-weight: var(--weight-bold);
+  color: var(--text-heading);
+}
+
+.steps {
+  display: flex;
+  gap: 8px;
+  padding: 0 14px 10px;
+}
+
+.step {
+  flex: 1;
+  padding-top: 8px;
+  border-top: 2px solid var(--grey-200);
+  font-size: 10px;
+  letter-spacing: 0.6px;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.step[data-on="true"] {
+  border-top-color: var(--myntra-pink);
+  color: var(--myntra-pink);
+  font-weight: var(--weight-bold);
+}
+
+/* ── delivery line ───────────────────────────────────────────────────── */
+
+.flow-address {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin-bottom: 8px;
+  padding: 12px 14px;
+  background: var(--surface);
+  font-size: 12px;
+  color: var(--text-secondary);
+}
+
+.flow-address b {
+  font-weight: var(--weight-bold);
+  color: var(--text-heading);
+}
+
+/* ── bag lines ───────────────────────────────────────────────────────── */
+
+.lines {
+  background: var(--surface);
+  margin-bottom: 8px;
+}
+
+.line {
+  display: flex;
+  gap: 12px;
+  padding: 14px;
+  border-bottom: 1px solid var(--border);
+}
+
+.line:last-child {
+  border-bottom: none;
+}
+
+.line-shot img {
+  width: 84px;
+  height: 112px;
+  object-fit: cover;
+  border-radius: 3px;
+  background: var(--grey-100);
+  display: block;
+}
+
+.line-body {
+  flex: 1;
+  min-width: 0;
+}
+
+.line-brand {
+  margin: 0;
+  font-size: 13px;
+  font-weight: var(--weight-bold);
+  color: var(--text-heading);
+}
+
+.line-name {
+  margin: 2px 0 0;
+  font-size: 12px;
+  color: var(--text-muted);
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.line-meta {
+  display: flex;
+  gap: 6px;
+  margin: 8px 0 0;
+}
+
+.line-pill {
+  display: inline-flex;
+  align-items: center;
+  height: 22px;
+  padding: 0 8px;
+  border-radius: 3px;
+  background: var(--grey-100);
+  font-size: 11px;
+  color: var(--text-secondary);
+}
+
+.line-price {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  margin: 8px 0 0;
+  font-size: 12px;
+}
+
+.line-price b {
+  font-size: 14px;
+  font-weight: var(--weight-bold);
+  color: var(--text-heading);
+}
+
+.line-price s {
+  color: var(--text-muted);
+}
+
+.line-price em {
+  font-style: normal;
+  font-weight: var(--weight-bold);
+  color: var(--discount-grid);
+}
+
+.line-eta {
+  margin: 6px 0 0;
+  font-size: 11px;
+  color: var(--success);
+}
+
+.line-actions {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+
+.line-step,
+.line-remove {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  padding: 0;
+  border: 1px solid var(--grey-300);
+  border-radius: 50%;
+  background: var(--surface);
+  color: var(--text-secondary);
+  cursor: pointer;
+}
+
+.line-remove {
+  margin-top: 4px;
+  border-color: transparent;
+  color: var(--text-muted);
+}
+
+.line-qty {
+  font-size: 12px;
+  font-weight: var(--weight-bold);
+  color: var(--text-heading);
+}
+
+/* ── price details ───────────────────────────────────────────────────── */
+
+.prices {
+  padding: 16px 14px;
+  background: var(--surface);
+  margin-bottom: 8px;
+}
+
+.prices-title {
+  margin: 0 0 12px;
+  font-size: 12px;
+  font-weight: var(--weight-bold);
+  letter-spacing: 0.6px;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.prices-list {
+  margin: 0;
+}
+
+.prices-row {
+  display: flex;
+  justify-content: space-between;
+  padding: 5px 0;
+  font-size: 13px;
+  color: var(--text-primary);
+}
+
+.prices-row dt,
+.prices-row dd {
+  margin: 0;
+}
+
+.prices-off {
+  color: var(--success);
+}
+
+.prices-free {
+  color: var(--success);
+  font-weight: var(--weight-bold);
+}
+
+.prices-total {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px solid var(--border);
+  font-size: 14px;
+  font-weight: var(--weight-bold);
+  color: var(--text-heading);
+}
+
+/* ── the foot button ─────────────────────────────────────────────────── */
+
+/*
+ * The bag is a tab, so it carries the bottom bar as well as the flow's own
+ * button — and both stick to `bottom: 0`, which put PLACE ORDER underneath the
+ * tab bar. The flow's foot sits on top of the bar rather than behind it. Address
+ * and payment are a flow rather than a tab and keep the bare `bottom: 0`.
+ */
+.flow-tabbed .flow-foot {
+  bottom: calc(56px + env(safe-area-inset-bottom, 0px));
+}
+
+.flow-foot {
+  position: sticky;
+  bottom: 0;
+  z-index: 15;
+  margin-top: auto;
+  padding: 10px 14px calc(10px + env(safe-area-inset-bottom, 0px));
+  background: var(--surface);
+  border-top: 1px solid var(--border);
+}
+
+.flow-cta {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: 100%;
+  height: 46px;
+  border: none;
+  border-radius: 4px;
+  background: var(--myntra-pink);
+  color: var(--surface);
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: var(--weight-bold);
+  letter-spacing: 0.4px;
+  text-transform: uppercase;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.flow-cta-amount {
+  font-size: 15px;
+}
+
+/* ── empty bag ───────────────────────────────────────────────────────── */
+
+.empty {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 64px 32px;
+  text-align: center;
+  background: var(--surface);
+}
+
+.empty-title {
+  margin: 0;
+  font-size: 16px;
+  font-weight: var(--weight-bold);
+  color: var(--text-heading);
+}
+
+.empty-body {
+  margin: 0;
+  font-size: 13px;
+  color: var(--text-secondary);
+}
+
+.empty-cta {
+  margin-top: 14px;
+  padding: 11px 26px;
+  border: 1px solid var(--myntra-pink);
+  border-radius: 4px;
+  color: var(--myntra-pink);
+  font-size: 13px;
+  font-weight: var(--weight-bold);
+  letter-spacing: 0.4px;
+  text-transform: uppercase;
+  text-decoration: none;
+}
+
+/* ── address ─────────────────────────────────────────────────────────── */
+
+.addr {
+  padding: 14px;
+  background: var(--surface);
+  margin-bottom: 8px;
+}
+
+.addr-card {
+  padding: 14px;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+}
+
+.addr-card[data-on="true"] {
+  border-color: var(--myntra-pink);
+  background: color-mix(in srgb, var(--myntra-pink) 4%, var(--surface));
+}
+
+.addr-tag {
+  display: inline-flex;
+  align-items: center;
+  height: 20px;
+  padding: 0 8px;
+  border-radius: 2px;
+  background: var(--grey-100);
+  font-size: 10px;
+  font-weight: var(--weight-bold);
+  letter-spacing: 0.6px;
+  color: var(--text-secondary);
+}
+
+.addr-name {
+  margin: 10px 0 0;
+  font-size: 14px;
+  font-weight: var(--weight-bold);
+  color: var(--text-heading);
+}
+
+.addr-line {
+  margin: 4px 0 0;
+  font-size: 13px;
+  color: var(--text-secondary);
+}
+
+.addr-note {
+  margin: 8px 0 0;
+  font-size: 12px;
+  color: var(--success);
+}
+
+.addr-actions {
+  display: flex;
+  gap: 18px;
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px solid var(--border);
+}
+
+.addr-action {
+  font-size: 12px;
+  font-weight: var(--weight-bold);
+  letter-spacing: 0.4px;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.addr-add {
+  margin: 14px 0 0;
+  font-size: 13px;
+  font-weight: var(--weight-bold);
+  color: var(--myntra-pink);
+}
+
+/* ── payment ─────────────────────────────────────────────────────────── */
+
+.pay {
+  padding: 14px;
+  background: var(--surface);
+  margin-bottom: 8px;
+}
+
+.pay-title {
+  margin: 0 0 12px;
+  font-size: 13px;
+  font-weight: var(--weight-bold);
+  color: var(--text-heading);
+}
+
+.pay-method {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  padding: 14px 12px;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  margin-bottom: 10px;
+  background: var(--surface);
+  color: var(--text-secondary);
+  font-family: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.pay-method[data-on="true"] {
+  border-color: var(--myntra-pink);
+}
+
+.pay-radio {
+  flex: none;
+  width: 16px;
+  height: 16px;
+  border: 1px solid var(--grey-300);
+  border-radius: 50%;
+}
+
+.pay-method[data-on="true"] .pay-radio {
+  border-color: var(--myntra-pink);
+  border-width: 5px;
+}
+
+.pay-body {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.pay-body b {
+  font-size: 13px;
+  font-weight: var(--weight-bold);
+  color: var(--text-heading);
+}
+
+.pay-body i {
+  font-style: normal;
+  font-size: 11px;
+  color: var(--text-muted);
+}
+
+.pay-safe {
+  margin: 0 0 8px;
+  padding: 0 14px 14px;
+  font-size: 11px;
+  color: var(--text-muted);
+  text-align: center;
+}
+
+/* ── confirmation ────────────────────────────────────────────────────── */
+
+.placed {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 34px 24px 28px;
+  background: var(--surface);
+  margin-bottom: 8px;
+  text-align: center;
+}
+
+.placed-tick {
+  color: var(--success);
+}
+
+.placed-title {
+  margin: 6px 0 0;
+  font-size: 18px;
+  font-weight: var(--weight-bold);
+  color: var(--text-heading);
+}
+
+.placed-note {
+  margin: 0;
+  font-size: 12px;
+  color: var(--text-secondary);
+}
+
+.placed-note b {
+  font-weight: var(--weight-bold);
+  color: var(--text-heading);
+}
+
+.placed-for {
+  margin: 0 0 8px;
+  padding: 14px;
+  background: var(--surface);
+  font-size: 13px;
+  color: var(--text-secondary);
+}
+
+.placed-for b {
+  font-weight: var(--weight-bold);
+  color: var(--text-heading);
+}
+
+.placed-total {
+  margin: 0 0 8px;
+  padding: 14px;
+  background: var(--surface);
+  font-size: 13px;
+  font-weight: var(--weight-bold);
+  color: var(--text-heading);
+}
