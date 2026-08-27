@@ -139,6 +139,24 @@ the overlay has a host, and P3 replaces it wholesale.
 
 ## Open, unresolved
 
+- **Percentages round to the nearest 5, which can overstate by up to 2.5
+  points.** The Roadster against the Flying Machine computes to 23.0% and renders
+  as *"25% lighter"*. Rounding **toward zero** instead would render 20% — every
+  number becomes a floor, "at least this much lighter", which never overstates on
+  a seller's listing; the cost is that a genuine 24.9% understates as 20%.
+  `evals.md` §4.4's worked example (20.8% → 20%) is satisfied either way, so the
+  document does not decide it. Recommended: round toward zero, because *"that is
+  a conservative floor"* answers the room better than *"that is the nearest
+  five"*. One line in `lib/engine/language.ts`, then re-run the sweep. **Raised
+  27 Aug, awaiting Arvind.**
+- **Two readings of the planning docs are implemented but unconfirmed.** Both are
+  one-line reversals, and both are listed under the P2 decisions above: A6 as
+  `INVITE_NO_HISTORY` rather than `INVITE_NO_TYPE`, and the bare word *"you"*
+  treated as permitted while body phrases are banned.
+- **The L2 sweep's R1 pass has not been done by a human.** R2 is automated and
+  green on all 41 sentences; R1 — *is each sentence true given the mock data* —
+  is a read of `evals/sweep.md` that only Arvind can sign off, and `evals.md` §9
+  makes it a gate before the artefact is shown to anyone.
 - **Reach is unquantified.** The feature needs a kept, same-garment-type,
   same-profile order within 18 months, and no document says what share of PDP
   views that covers. `problemstatement.md` quantifies reach everywhere else
