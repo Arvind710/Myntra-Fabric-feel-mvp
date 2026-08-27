@@ -100,11 +100,8 @@ function coverage(rows: SweepRow[]): CoverageRow[] {
       ),
     },
         {
-      // Retired 27 Aug with the sentence it guarded — colour speaks only in
-      // tonal mode now, and the catalogue holds no tonal pair. See
-      // lib/coverage.ts for the full reasoning and the way back.
-      requirement: "A colour-only verdict — retired, colour is tonal-only",
-      hit: rows[0],
+      requirement: "A colour-only verdict",
+      hit: rows.find((r) => r.result.axesUsed.length === 1 && r.result.axesUsed[0] === "colour"),
     },
     {
       requirement: "A cross-type verdict (hoodie ↔ sweatshirt)",

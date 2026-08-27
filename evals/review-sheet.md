@@ -192,10 +192,10 @@ See it: https://myntra-fabric-mvp.vercel.app/p/tshirt-hrx-logo-navy
 
 ## 9. HRX by Hrithik Roshan — green tshirt
 
-`VERDICT_SIMILAR` · shopping as **Arvind** · compared with **HRX tee** · the anchor the engine picked
+`VERDICT_CONTRAST` · shopping as **Arvind** · compared with **HRX tee** · the anchor the engine picked
 
-> **Tier 1** — on the page: Almost exactly like your HRX tee.
-> **Tier 2** — opening the sheet: Almost exactly like the HRX tee you bought in February.
+> **Tier 1** — on the page: Same cloth as your HRX tee, in green rather than navy blue.
+> **Tier 2** — opening the sheet: Same cloth as the HRX tee you bought in February, in green rather than navy blue.
 
 See it: https://myntra-fabric-mvp.vercel.app/p/tshirt-hrx-logo-green
 
@@ -207,7 +207,7 @@ See it: https://myntra-fabric-mvp.vercel.app/p/tshirt-hrx-logo-green
 | surface | 4 | 4 | 0.0 | below the floor (1) |
 | thickness | 0.55 | 0.55 | 0.0% | below the floor (10) |
 | weight | 180 | 180 | 0.0% | below the floor (8) |
-| colour | Green | Navy Blue | ΔE 90.8 · warmer greener | clears the floor, outranked |
+| colour | Green | Navy Blue | ΔE 90.8 · warmer greener | **spoken** |
 
 `R1 true?` · `R3 clear?` · `R4 useful?`
 

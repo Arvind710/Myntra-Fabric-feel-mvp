@@ -239,38 +239,6 @@ describe("E3 · the listing title", () => {
   });
 });
 
-describe("E3 · colour speaks only about shade, never about hue", () => {
-  it("never spends a claim on a colour the photograph already shows", () => {
-    /*
-     * Settled 27 Aug. "In green rather than navy blue" is true, legible and
-     * useless — the shopper is looking at the photograph. A claim slot spent
-     * there is spent on nothing, which is an R4 fragment by `evals.md` §5.2's
-     * own rubric.
-     *
-     * Tone is the exception and the reason the axis survives at all: a photo
-     * lies about "a touch deeper and cooler", so that one is worth saying.
-     */
-    for (const { product, result } of everyResult()) {
-      const spoken = result.claims.find((claim) => claim.source === "colour");
-      if (!spoken) continue;
-      expect(result.colour?.mode, `${product.id}: "${result.sentence}"`).toBe("tonal");
-    }
-  });
-
-  it("still shows the swatch and the tone words in the sheet", () => {
-    // The claim is what was retired, not the axis. A swatch pair costs no claim
-    // slot, and it confirms what the eye already suspects (`edgecase.md` §11).
-    const green = PRODUCTS.find((p) => p.id === "tshirt-hrx-logo-green")!;
-    const result = evaluate({ viewed: green, orders: ORDERS, profileId: "arvind" });
-    expect(result.state).toBe("VERDICT_SIMILAR");
-    expect(result.sentence).not.toContain("rather than");
-    expect(liveColour(result)).not.toBeNull();
-    expect(
-      evidenceRows(result, green).some((row) => row.source === "colour"),
-    ).toBe(true);
-  });
-});
-
 describe("E3 · Myntra's own size recommendation", () => {
   it("reads the size the shopper actually kept, per garment type", () => {
     const jeans = PRODUCTS.find((p) => p.id === "jeans-roadster-slim")!;

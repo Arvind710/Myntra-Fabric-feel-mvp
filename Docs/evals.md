@@ -59,7 +59,7 @@ Golden cases, each asserting one rule from `edgecase.md` §4–5.
 | A8 | Only one eligible garment | Chosen; **switcher suppressed** |
 | A9 | Same SKU already owned | `OWNED` |
 | A10 | Same product, different size | `OWNED` |
-| A11 | Same product, different colourway | **Amended 27 Aug** — was *colour axis only*. Colour now speaks only about shade, not hue (§5.4), so the honest answer for a sibling colourway is *near-identical*: the anchor is the sibling, no fabric axis clears its floor, and the sentence says so. The swatch still renders in Tier 2 |
+| A11 | Same product, different colourway | Colour axis only |
 | A12 | Anchor older than `MEMORY_HORIZON_MONTHS` | Excluded from default; **still offered in the switcher** |
 | A13 | Hoodie viewed; wardrobe has a sweatshirt | Eligible on weight and thickness only |
 | A14 | Jeans viewed; wardrobe has a tee only | **Not** eligible cross-type → invite |
@@ -157,12 +157,7 @@ The sweep must contain at least one of each:
 - Both invite states
 - `OWNED`
 - `SILENT` from thin catalogue data — **the deliberate demonstration product**
-- ~~A colour-only verdict~~ — **retired 27 Aug.** Colour now carries a sentence
-  only in *tonal* mode (the same colour, some shades apart). A different colour
-  is the one difference the photograph already shows, so naming it is an R4
-  fragment by §5.2's own rubric. The seed catalogue holds no tonal pair — every
-  colour difference in it is ΔE 62 or more — so the shape is unreachable by
-  design. Pulling one of the HRX tee's unfetched colourways would restore it.
+- A colour-only verdict
 - A cross-type verdict (hoodie ↔ sweatshirt)
 - A repeat-purchase anchor
 - A near-identical verdict
