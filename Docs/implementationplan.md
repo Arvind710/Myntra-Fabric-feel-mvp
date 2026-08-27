@@ -289,7 +289,7 @@ The last row is the point. Everything protecting the room stays, whatever else g
 | Legibility floors and sanity ceilings | `evals.md` §5.3 | **P2**, tuned during the sweep |
 | Axis salience weights per garment type | `architectureplan.md` §20 | **P2** |
 | `INVITE_NO_TYPE` on first view or on return | `edgecase.md` §13 | **P3** |
-| Listing filters functional or visual-only | `architectureplan.md` §20 | **P5** |
+| ~~Listing filters functional or visual-only~~ | `architectureplan.md` §20 | **Settled at P5** — sort is functional, filter chips are marks. Sorting fifteen garments is honest; filtering them empties the grid on the second tap, and an empty listing reads as a broken app |
 | QR beside the desktop frame | `architectureplan.md` §12 | **P7** |
 | Segment name — "Unresolved Intenders" | `problemstatement.md` §19 | The deck, not the build |
 

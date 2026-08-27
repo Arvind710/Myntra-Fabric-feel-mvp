@@ -1,0 +1,508 @@
+/*
+ * The wishlist (`reference-capture.md` §15).
+ *
+ * Everything here is Myntra's card anatomy with one band added: `.wl-feel`,
+ * between the price row and the delivery promise, which is the only horizontal
+ * strip in the captured card not already carrying commerce information
+ * (`architectureplan.md` §8.3).
+ *
+ * **`.wl-price em` is green.** The same element on a grid card is orange
+ * (`shell.css`, `.card-price em`). §16 records that as the real app's own
+ * surface-dependent inconsistency, and reproducing it is deliberate — the two
+ * values are separate tokens so a future correction to one cannot silently
+ * change the other.
+ */
+
+/*
+ * A flex column that grows, matching `.home` and `.flow`. The tab bar is
+ * `position: sticky; bottom: 0`, so it only reaches the bottom of a short
+ * screen if the screen above it is allowed to grow into the viewport.
+ */
+.wl {
+  display: flex;
+  flex-direction: column;
+  flex: 1 0 auto;
+  background: var(--surface);
+}
+
+/* ── header ──────────────────────────────────────────────────────────── */
+
+.wl-head {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 14px;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+}
+
+.wl-back {
+  display: inline-flex;
+  border: none;
+  background: none;
+  padding: 0;
+  color: var(--text-heading);
+  cursor: pointer;
+}
+
+.wl-title {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  line-height: 1.25;
+}
+
+.wl-title b {
+  font-size: 16px;
+  font-weight: var(--weight-bold);
+  color: var(--text-heading);
+}
+
+.wl-title i {
+  font-style: normal;
+  font-size: 11px;
+  color: var(--text-muted);
+}
+
+.wl-head-icon {
+  display: inline-flex;
+  color: var(--text-heading);
+}
+
+/* ── address pill ────────────────────────────────────────────────────── */
+
+.wl-address {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin: 10px 14px 0;
+  padding: 9px 11px;
+  border-radius: 4px;
+  background: var(--violet-card);
+  font-size: 11px;
+  color: var(--text-secondary);
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+.wl-address svg {
+  flex: none;
+  color: var(--violet);
+}
+
+.wl-address b {
+  font-weight: var(--weight-bold);
+  color: var(--text-heading);
+}
+
+/* ── Collections · Out of Stock ──────────────────────────────────────── */
+
+.wl-modes {
+  display: flex;
+  gap: 10px;
+  padding: 12px 14px 0;
+}
+
+.wl-mode {
+  display: inline-flex;
+  align-items: center;
+  height: 32px;
+  padding: 0 16px;
+  border: 1px solid var(--grey-300);
+  border-radius: 16px;
+  background: var(--surface);
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: var(--weight-bold);
+  color: var(--text-secondary);
+}
+
+.wl-mode-live {
+  cursor: pointer;
+}
+
+.wl-mode[data-on="true"] {
+  border-color: var(--myntra-pink);
+  color: var(--myntra-pink);
+}
+
+/* ── category circle filters ─────────────────────────────────────────── */
+
+.wl-circles {
+  display: flex;
+  gap: 16px;
+  padding: 14px 14px 10px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.wl-circles::-webkit-scrollbar {
+  display: none;
+}
+
+.wl-circle {
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  width: 58px;
+  border: none;
+  background: none;
+  padding: 0;
+  font-family: inherit;
+  cursor: pointer;
+}
+
+.wl-circle-disc {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  border: 1px solid var(--border);
+  background: var(--grey-100);
+  color: var(--text-secondary);
+  font-size: 12px;
+  font-weight: var(--weight-bold);
+}
+
+.wl-circle[data-on="true"] .wl-circle-disc {
+  border-color: var(--myntra-pink);
+  background: var(--surface);
+  color: var(--myntra-pink);
+}
+
+.wl-circle-label {
+  font-size: 10px;
+  color: var(--text-secondary);
+  text-align: center;
+  line-height: 1.2;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  max-width: 100%;
+}
+
+.wl-circle[data-on="true"] .wl-circle-label {
+  font-weight: var(--weight-bold);
+  color: var(--text-heading);
+}
+
+/* ── cashback strip ──────────────────────────────────────────────────── */
+
+.wl-cashback {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0 14px 12px;
+  padding: 11px 12px;
+  border-radius: 6px;
+  background: linear-gradient(
+    90deg,
+    color-mix(in srgb, var(--accent-amber) 14%, var(--surface)),
+    var(--surface)
+  );
+  border: 1px solid var(--border);
+}
+
+.wl-cashback svg {
+  flex: none;
+  color: var(--accent-amber);
+}
+
+.wl-cashback-text {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  line-height: 1.35;
+}
+
+.wl-cashback b {
+  font-size: 12px;
+  font-weight: var(--weight-bold);
+  color: var(--text-heading);
+}
+
+.wl-cashback i {
+  font-style: normal;
+  font-size: 10px;
+  color: var(--text-muted);
+}
+
+.wl-cashback-dots {
+  display: inline-flex;
+  gap: 4px;
+}
+
+.wl-cashback-dots em {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--grey-300);
+}
+
+.wl-cashback-dots em[data-on="true"] {
+  background: var(--text-secondary);
+}
+
+/* ── the grid ────────────────────────────────────────────────────────── */
+
+.wl-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1px;
+  background: var(--border);
+  border-top: 1px solid var(--border);
+}
+
+.wl-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  background: var(--surface);
+  padding-bottom: 4px;
+}
+
+.wl-shot-wrap {
+  position: relative;
+}
+
+.wl-shot {
+  position: relative;
+  display: block;
+  aspect-ratio: 3 / 4;
+  overflow: hidden;
+  background: var(--grey-100);
+}
+
+.wl-shot img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/*
+ * Out of stock, in one place. The image desaturates, the band crosses it, the
+ * trash turns red and the discount goes — six visual consequences of one fact
+ * about the sizes array.
+ */
+.wl-card[data-gone="true"] .wl-shot img {
+  filter: grayscale(1);
+  opacity: 0.65;
+}
+
+.wl-gone {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  padding: 6px 0;
+  text-align: center;
+  background: color-mix(in srgb, var(--grey-700) 78%, transparent);
+  color: var(--surface);
+  font-size: 11px;
+  font-weight: var(--weight-bold);
+  letter-spacing: 0.6px;
+}
+
+.wl-rating {
+  position: absolute;
+  left: 8px;
+  bottom: 8px;
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  height: 22px;
+  padding: 0 6px;
+  border-radius: 2px;
+  background: var(--surface);
+  box-shadow: 0 1px 3px var(--overlay-navy-faint);
+  font-size: 11px;
+  font-weight: var(--weight-bold);
+  color: var(--text-heading);
+}
+
+.wl-rating svg {
+  color: var(--success);
+  fill: var(--success);
+}
+
+.wl-add {
+  position: absolute;
+  right: 8px;
+  bottom: 8px;
+  display: inline-flex;
+  align-items: center;
+  height: 22px;
+  padding: 0 10px;
+  border-radius: 2px;
+  border: 1px solid var(--myntra-pink);
+  background: var(--surface);
+  color: var(--myntra-pink);
+  font-family: inherit;
+  font-size: 11px;
+  font-weight: var(--weight-bold);
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.wl-add[data-on="true"] {
+  border-color: var(--grey-300);
+  color: var(--text-secondary);
+  cursor: default;
+}
+
+.wl-card[data-gone="true"] .wl-add {
+  border-color: var(--grey-500);
+  color: var(--text-secondary);
+}
+
+.wl-body {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 10px 8px 0;
+  text-decoration: none;
+}
+
+.wl-brand {
+  font-size: 13px;
+  font-weight: var(--weight-bold);
+  color: var(--text-heading);
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.wl-name {
+  font-size: 12px;
+  color: var(--text-muted);
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.wl-price {
+  display: flex;
+  align-items: baseline;
+  gap: 5px;
+  margin-top: 4px;
+  font-size: 11px;
+}
+
+.wl-price b {
+  font-size: 13px;
+  font-weight: var(--weight-bold);
+  color: var(--text-heading);
+}
+
+.wl-price s {
+  color: var(--text-muted);
+}
+
+/* Green here, orange on every grid. §16 — the app's own inconsistency. */
+.wl-price em {
+  font-style: normal;
+  font-weight: var(--weight-bold);
+  color: var(--discount-wishlist);
+}
+
+/* ── ★ the comparison line · ours · §8.3 ─────────────────────────────── */
+
+.wl-feel {
+  display: flex;
+  align-items: flex-start;
+  gap: 4px;
+  margin: 6px 8px 0;
+  padding: 5px 6px;
+  border-radius: 3px;
+  background: var(--violet-card);
+  font-size: 10px;
+  line-height: 1.35;
+  color: var(--violet-ink);
+}
+
+.wl-feel svg {
+  flex: none;
+  margin-top: 1px;
+  color: var(--violet);
+}
+
+.wl-feel span {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* ── delivery promise ────────────────────────────────────────────────── */
+
+.wl-eta {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin: 7px 8px 0;
+  font-size: 10px;
+  color: var(--text-secondary);
+}
+
+.wl-express {
+  display: inline-flex;
+  align-items: center;
+  gap: 1px;
+  font-weight: var(--weight-bold);
+  color: var(--violet-ink);
+}
+
+.wl-express svg {
+  color: var(--accent-amber);
+  fill: var(--accent-amber);
+}
+
+/* ── the three-icon action row ───────────────────────────────────────── */
+
+.wl-actions {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  /* Pushed to the foot of the card. Two cards in a row are the same height and
+     their comparison lines are not, so without this the action rows sit at
+     different heights and the grid reads as misaligned. */
+  margin-top: auto;
+  padding-top: 8px;
+  border-top: 1px solid var(--border);
+}
+
+.wl-action {
+  flex: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 30px;
+  border: none;
+  background: none;
+  padding: 0;
+  color: var(--text-secondary);
+  cursor: pointer;
+}
+
+.wl-action[data-danger="true"] {
+  color: var(--myntra-pink);
+}
+
+.wl-action:disabled {
+  color: var(--disabled);
+  cursor: default;
+}
+
+.wl-action-mark {
+  cursor: default;
+}

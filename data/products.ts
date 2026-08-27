@@ -30,6 +30,23 @@ interface Assignment {
   /** Sizes to render as sold out, and one to render as `1 left` in orange. */
   soldOut?: Size[];
   lastOne?: Size;
+  /**
+   * Every size gone. **One product in the catalogue is out of stock on purpose**
+   * — `reference-capture.md` §15 captures a distinct wishlist treatment for it
+   * (desaturated image, `OUT OF STOCK` band, `Similar` in place of `Add`, a red
+   * trash icon, no discount line) and `edgecase.md` §8.2 makes it the case that
+   * suppresses the comparison line. Neither can be built without a garment that
+   * is genuinely unavailable.
+   *
+   * It is the Flying Machine, which is also the 26-month-old order beyond
+   * `MEMORY_HORIZON_MONTHS`. That pairing is not a coincidence dressed up: a
+   * pair of jeans bought two years ago being no longer stocked is the most
+   * ordinary story in the whole catalogue, and it means the same fact reads
+   * correctly on all three surfaces it reaches — no `Add` on the grid card, the
+   * out-of-stock card in the wishlist, struck chips and an `OUT OF STOCK` bar
+   * in place of the CTA pair on its PDP.
+   */
+  outOfStock?: true;
 }
 
 /**
@@ -46,7 +63,11 @@ const ASSIGNMENTS: Record<ProductId, Assignment> = {
   },
   "jeans-levis-511": { category: "jeans", garmentType: "jeans", demoRole: "hero" },
   "jeans-hrx-skinny": { category: "jeans", garmentType: "jeans", soldOut: ["38"] },
-  "jeans-flying-machine": { category: "jeans", garmentType: "jeans" },
+  "jeans-flying-machine": {
+    category: "jeans",
+    garmentType: "jeans",
+    outOfStock: true,
+  },
   "jeans-wrangler-relaxed": {
     category: "jeans",
     garmentType: "jeans",
@@ -108,7 +129,10 @@ function assemble(id: ProductId): Product {
     rating: { value: record.rating, count: record.ratingCount },
     sizes: record.sizes.map((size) => ({
       label: size.label,
-      available: size.available && !assignment.soldOut?.includes(size.label),
+      available:
+        size.available &&
+        !assignment.outOfStock &&
+        !assignment.soldOut?.includes(size.label),
       // Stock counts are not in Myntra's payload. `1 left` is a demo state,
       // authored here rather than invented inside a component.
       inventory: size.label === assignment.lastOne ? 1 : size.available ? 25 : 0,
@@ -168,6 +192,17 @@ export const SHOPPABLE: Product[] = PRODUCTS.filter(
 
 export function isShoppable(product: Product): boolean {
   return product.garmentType !== "non-apparel";
+}
+
+/**
+ * Nothing left to sell.
+ *
+ * Derived from the sizes rather than carried as a second flag, so a card, a
+ * grid and a PDP cannot disagree about it — the state is *no size is available*,
+ * and every surface asks the same question of the same array.
+ */
+export function isOutOfStock(product: Product): boolean {
+  return product.sizes.every((size) => !size.available);
 }
 
 export function productsInCategory(category: CategoryId): Product[] {

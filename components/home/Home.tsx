@@ -10,6 +10,7 @@ import { useStore } from "@/lib/store/AppStore";
 import { getProduct, isShoppable, SHOPPABLE } from "@/data/products";
 import { ELIGIBLE_STATUSES } from "@/data/types";
 import { DEFAULT_PROFILE_ID } from "@/data/user";
+import { categoryLabel } from "@/lib/categories";
 import type { Product } from "@/data/types";
 import {
   ChevronDown,
@@ -41,12 +42,19 @@ import {
  * ### What is tappable
  *
  * Every product goes to its PDP; the chips switch the row beneath them; the
- * dots move the carousel; the bag icon and the Bag tab go to the bag. Every
- * other control on this screen — the category circles, Shop By Category, the
- * quick-action tiles, the filter bar — is a **mark, not a control**, because
- * the screens behind them are P5. `architectureplan.md` §5: *there is no such
- * thing as an inert-but-clickable control in this build*, and eval E4 crawls
- * for one.
+ * dots move the carousel; the top bar's search, wishlist, profile and bag go to
+ * their screens; **Shop By Category** goes to the listing, now that P5 has built
+ * it. What is left as a **mark, not a control** is the category circles, the
+ * quick-action tiles and the filter bar. `architectureplan.md` §5: *there is no
+ * such thing as an inert-but-clickable control in this build*, and eval E4
+ * crawls for one.
+ *
+ * The circles stay marks on purpose rather than for want of a screen. They read
+ * `Fashion · Beauty · Home · Footwear · Accessories · Value` — storefronts, not
+ * listing categories, and none of them maps onto a catalogue of fifteen
+ * garments. Pointing `Footwear` at a grid of jeans would be worse than leaving
+ * it undrawn. The wishlist's circles *are* filters, because there they are
+ * garment categories and the capture shows them filtering.
  */
 export function Home() {
   return (
@@ -169,16 +177,6 @@ function Banners() {
 
 /* ── 4 · Continue Browsing These Brands ──────────────────────────────── */
 
-const CATEGORY_LABEL: Record<string, string> = {
-  jeans: "Jeans",
-  tshirts: "T-Shirts",
-  shirts: "Shirts",
-  sweatshirts: "Sweatshirts",
-  "track-pants": "Track Pants",
-  kurtas: "Kurtas",
-  "personal-care": "Personal Care",
-};
-
 function ContinueBrowsing() {
   const brands = SHOPPABLE.slice(0, 6);
   return (
@@ -190,7 +188,7 @@ function ContinueBrowsing() {
             <Image src={product.images[0]} alt="" width={124} height={124} sizes="124px" />
             <span className="brandcard-brand">{product.brand}</span>
             <span className="brandcard-category">
-              {CATEGORY_LABEL[product.category] ?? product.category}
+              {categoryLabel(product.category)}
             </span>
           </Link>
         ))}
@@ -278,12 +276,14 @@ function ShopByCategory() {
       <h2 className="module-title">Shop By Category</h2>
       <div className="cats">
         {tiles.map((product) => (
-          <span className="cat" key={product.category}>
+          <Link
+            href={`/c/${product.category}`}
+            className="cat"
+            key={product.category}
+          >
             <Image src={product.images[0]} alt="" width={110} height={132} sizes="110px" />
-            <span className="cat-label">
-              {CATEGORY_LABEL[product.category] ?? product.category}
-            </span>
-          </span>
+            <span className="cat-label">{categoryLabel(product.category)}</span>
+          </Link>
         ))}
       </div>
     </section>

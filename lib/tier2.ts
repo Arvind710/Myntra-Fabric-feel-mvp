@@ -18,7 +18,7 @@
 
 import { BAR_FULL_SCALE, MEMORY_HORIZON_MONTHS } from "@/lib/config";
 import { axisClaim, claimsPhrase, colourPhrase } from "@/lib/engine/verdict";
-import { capitalise, shortName, TYPE_NOUN } from "@/lib/engine/language";
+import { capitalise, shortBrand, shortName, TYPE_NOUN } from "@/lib/engine/language";
 import type {
   AxisDelta,
   Claim,
@@ -152,6 +152,47 @@ export function headline(result: EngineResult): string | null {
   }
   if (colourOnly(result)) {
     // Colour-only is already a single claim, and the claim *is* the content.
+    return `Same cloth as ${short}, ${claims[0].comparative}.`;
+  }
+  return `${capitalise(claims[0].comparative)} than ${short}.`;
+}
+
+/**
+ * The **wishlist variant** — one line and no more (`architectureplan.md` §8.3).
+ *
+ * The wishlist card is half a phone wide. Tier 1's collapsed form already runs
+ * to three lines in that column, so this is a third shape rather than a smaller
+ * rendering of the second one: the same verdict clause, which §6.4 says is
+ * never touched, against an anchor named by **brand alone**.
+ *
+ * *"20% lighter than your Levis."* — twenty-eight characters, and the brand is
+ * the half of the anchor phrase a shopper recognises fastest in their own
+ * wishlist, where they already know which pair they mean.
+ *
+ * §8.3's reason for the line at all is worth keeping in view: it exists *to
+ * carry the unresolved doubt forward, not to re-litigate the decision in a
+ * list*. Hence no chart, no switcher, no pill and nothing to open.
+ *
+ * **Returns `null` for every state that is not a verdict**, and that null is the
+ * whole of `edgecase.md` §8.2. Silence stays silent, and an invitation never
+ * appears in a list — the invitation is a request to go and do something, and
+ * the place to make it is the PDP where the attention already is.
+ */
+export function wishlistLine(result: EngineResult): string | null {
+  const { state, anchor, claims, sentence } = result;
+  // Owning it is a fact about the wardrobe, not an invitation or a prediction,
+  // and it is already short enough to print as it stands.
+  if (state === "OWNED") return sentence;
+  if (!state.startsWith("VERDICT_") || !anchor) return null;
+
+  const short = `your ${shortBrand(anchor.product.brand)}`;
+  if (state === "VERDICT_SIMILAR" || !claims.length) {
+    return `Almost exactly like ${short}.`;
+  }
+  if (state === "VERDICT_CAUTION") {
+    return `Noticeably ${claims[0].qualitative} than ${short}.`;
+  }
+  if (colourOnly(result)) {
     return `Same cloth as ${short}, ${claims[0].comparative}.`;
   }
   return `${capitalise(claims[0].comparative)} than ${short}.`;

@@ -193,6 +193,20 @@
   padding-bottom: env(safe-area-inset-bottom, 0px);
 }
 
+/*
+ * On a screen whose content can be shorter than the viewport, the bar has to
+ * sit at the foot rather than under the last row. `position: sticky` only
+ * sticks while there is something to scroll, so a short wishlist or a search
+ * screen with no query left it floating halfway up. The home feed and the
+ * checkout never hit this — one always overflows and the other already lifts
+ * its own sticky CTA (`checkout.css`, `.flow-tabbed`).
+ */
+.wl > .tabbar,
+.ls > .tabbar,
+.pf > .tabbar {
+  margin-top: auto;
+}
+
 .tabbar-tab {
   display: flex;
   flex-direction: column;

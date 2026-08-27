@@ -1,0 +1,257 @@
+/*
+ * The category listing and search (`architectureplan.md` §5).
+ *
+ * One stylesheet, because they are one screen with two headers: home already
+ * terminates in a sticky bar over an endless two-column grid, and a listing is
+ * that ending with a title above it. The grid itself is `.grid-feed` from
+ * home.css — reused rather than restyled, so a card cannot look like one thing
+ * on the home feed and another in a listing.
+ */
+
+.ls {
+  display: flex;
+  flex-direction: column;
+  flex: 1 0 auto;
+  background: var(--surface);
+}
+
+/* ── header ──────────────────────────────────────────────────────────── */
+
+.ls-head {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+}
+
+.ls-head-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 14px;
+}
+
+.ls-back {
+  display: inline-flex;
+  border: none;
+  background: none;
+  padding: 0;
+  color: var(--text-heading);
+  cursor: pointer;
+}
+
+.ls-title {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  line-height: 1.25;
+  min-width: 0;
+}
+
+.ls-title b {
+  font-size: 16px;
+  font-weight: var(--weight-bold);
+  color: var(--text-heading);
+}
+
+.ls-title i {
+  font-style: normal;
+  font-size: 11px;
+  color: var(--text-muted);
+}
+
+.ls-head-icon {
+  display: inline-flex;
+  color: var(--text-heading);
+}
+
+/* ── the search field ────────────────────────────────────────────────── */
+
+.ls-search-row {
+  gap: 10px;
+}
+
+.ls-field {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 38px;
+  padding: 0 10px;
+  border-radius: 4px;
+  background: var(--grey-100);
+  color: var(--text-secondary);
+  min-width: 0;
+}
+
+.ls-input {
+  flex: 1;
+  min-width: 0;
+  border: none;
+  background: none;
+  font-family: inherit;
+  font-size: 13px;
+  color: var(--text-heading);
+  outline: none;
+}
+
+.ls-input::placeholder {
+  color: var(--text-muted);
+}
+
+/* Safari draws its own clear affordance on type=search; ours is the button. */
+.ls-input::-webkit-search-decoration,
+.ls-input::-webkit-search-cancel-button {
+  appearance: none;
+}
+
+.ls-clear {
+  display: inline-flex;
+  border: none;
+  background: none;
+  padding: 0;
+  color: var(--text-secondary);
+  cursor: pointer;
+}
+
+/* ── sort and filter bar ─────────────────────────────────────────────── */
+
+.ls-bar {
+  display: flex;
+  gap: 8px;
+  padding: 0 14px 10px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.ls-bar::-webkit-scrollbar {
+  display: none;
+}
+
+.ls-chip {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 30px;
+  padding: 0 12px;
+  border: 1px solid var(--grey-300);
+  border-radius: 15px;
+  background: var(--surface);
+  font-family: inherit;
+  font-size: 12px;
+  color: var(--text-primary);
+}
+
+.ls-chip-live {
+  cursor: pointer;
+}
+
+.ls-chip[data-on="true"] {
+  border-color: var(--myntra-pink);
+  color: var(--myntra-pink);
+  font-weight: var(--weight-bold);
+}
+
+/* ── the sort sheet · Myntra's own bottom-sheet pattern ──────────────── */
+
+.ls-sort-title {
+  margin: 0;
+  padding: 18px 20px 10px;
+  font-size: 13px;
+  font-weight: var(--weight-bold);
+  letter-spacing: 0.6px;
+  color: var(--text-muted);
+}
+
+.ls-sort-list {
+  list-style: none;
+  margin: 0;
+  padding: 0 0 max(14px, env(safe-area-inset-bottom, 0px));
+}
+
+.ls-sort-option {
+  display: block;
+  width: 100%;
+  padding: 14px 20px;
+  border: none;
+  background: none;
+  text-align: left;
+  font-family: inherit;
+  font-size: 14px;
+  color: var(--text-primary);
+  cursor: pointer;
+}
+
+.ls-sort-option[data-on="true"] {
+  font-weight: var(--weight-bold);
+  color: var(--myntra-pink);
+  background: color-mix(in srgb, var(--myntra-pink) 5%, var(--surface));
+}
+
+/* ── results ─────────────────────────────────────────────────────────── */
+
+.ls-count {
+  margin: 0;
+  padding: 12px 14px;
+  font-size: 12px;
+  color: var(--text-secondary);
+}
+
+/* ── the empty search screen ─────────────────────────────────────────── */
+
+.ls-suggest {
+  padding: 18px 14px;
+}
+
+.ls-suggest-title {
+  margin: 0 0 12px;
+  font-size: 12px;
+  font-weight: var(--weight-bold);
+  letter-spacing: 0.4px;
+  color: var(--text-muted);
+  text-transform: uppercase;
+}
+
+.ls-suggest-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 26px;
+}
+
+.ls-suggest-chip {
+  display: inline-flex;
+  align-items: center;
+  height: 32px;
+  padding: 0 14px;
+  border: 1px solid var(--grey-300);
+  border-radius: 16px;
+  background: var(--surface);
+  font-family: inherit;
+  font-size: 12px;
+  color: var(--text-primary);
+  cursor: pointer;
+}
+
+.ls-suggest-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.ls-suggest-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 13px 2px;
+  border-bottom: 1px solid var(--border);
+  font-size: 14px;
+  color: var(--text-primary);
+  text-decoration: none;
+}
+
+.ls-suggest-row svg {
+  color: var(--text-muted);
+}

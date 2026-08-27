@@ -1,0 +1,553 @@
+/*
+ * Profile and orders (`reference-capture.md` §17, §19).
+ *
+ * One stylesheet, because they are one stack: `← title` header, then white
+ * cards on the grey gutter, which is the app's own device everywhere outside
+ * the PDP. `.pf-*` is the shared furniture; `.od-*` is the order list.
+ */
+
+.pf {
+  display: flex;
+  flex-direction: column;
+  flex: 1 0 auto;
+  background: var(--background);
+}
+
+/* ── header ──────────────────────────────────────────────────────────── */
+
+.pf-head {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 13px 14px;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+}
+
+.pf-back {
+  display: inline-flex;
+  border: none;
+  background: none;
+  padding: 0;
+  color: var(--text-heading);
+  cursor: pointer;
+}
+
+.pf-head-title {
+  flex: 1;
+  margin: 0;
+  font-size: 16px;
+  font-weight: var(--weight-bold);
+  color: var(--text-heading);
+}
+
+.pf-head-icon {
+  display: inline-flex;
+  color: var(--text-heading);
+}
+
+.pf-cash {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  height: 26px;
+  padding: 0 10px;
+  border-radius: 13px;
+  background: var(--grey-100);
+  font-size: 12px;
+  font-weight: var(--weight-bold);
+  color: var(--text-heading);
+}
+
+.pf-cash svg {
+  color: var(--accent-amber);
+}
+
+.pf-help {
+  font-size: 12px;
+  font-weight: var(--weight-bold);
+  color: var(--myntra-pink);
+}
+
+/* ── identity ────────────────────────────────────────────────────────── */
+
+.pf-identity {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  padding: 18px 14px 14px;
+  background: var(--surface);
+}
+
+.pf-avatar {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 54px;
+  height: 54px;
+  border-radius: 50%;
+  background: var(--violet-card);
+  color: var(--violet);
+}
+
+.pf-who {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+
+.pf-who b {
+  font-size: 16px;
+  font-weight: var(--weight-bold);
+  color: var(--text-heading);
+}
+
+.pf-who i {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-style: normal;
+  font-size: 11px;
+  color: var(--text-muted);
+}
+
+.pf-clubs {
+  display: flex;
+  gap: 10px;
+  padding: 0 14px 16px;
+  background: var(--surface);
+  margin-bottom: 8px;
+}
+
+.pf-club {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  height: 30px;
+  padding: 0 12px;
+  border-radius: 15px;
+  border: 1px solid var(--grey-300);
+  font-size: 11px;
+  font-weight: var(--weight-bold);
+  letter-spacing: 0.3px;
+  color: var(--text-heading);
+}
+
+.pf-club-insider {
+  border-color: var(--violet-ring);
+  background: var(--violet-card);
+  color: var(--violet-ink);
+}
+
+/* ── cards ───────────────────────────────────────────────────────────── */
+
+.pf-card {
+  background: var(--surface);
+  margin-bottom: 8px;
+  padding: 14px;
+}
+
+.pf-group {
+  margin: 0 0 4px;
+  font-size: 11px;
+  font-weight: var(--weight-bold);
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.pf-row {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  padding: 13px 0;
+  border-bottom: 1px solid var(--border);
+  color: var(--text-secondary);
+}
+
+.pf-row:last-child {
+  border-bottom: none;
+}
+
+.pf-row b {
+  flex: 1;
+  font-size: 14px;
+  font-weight: var(--weight-regular);
+  color: var(--text-primary);
+}
+
+.pf-row i {
+  font-style: normal;
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+/* ── the household ───────────────────────────────────────────────────── */
+
+.pf-profiles {
+  display: flex;
+  gap: 18px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--border);
+}
+
+.pf-profiles::-webkit-scrollbar {
+  display: none;
+}
+
+.pf-profile {
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  font-size: 11px;
+  color: var(--text-secondary);
+}
+
+.pf-profile-disc {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1px solid var(--border);
+  background: var(--grey-100);
+  font-size: 15px;
+  font-weight: var(--weight-bold);
+  color: var(--text-secondary);
+}
+
+.pf-profile[data-on="true"] .pf-profile-disc {
+  border-color: var(--violet-ring);
+  background: var(--violet-card);
+  color: var(--violet-ink);
+}
+
+.pf-profile[data-on="true"] {
+  font-weight: var(--weight-bold);
+  color: var(--text-heading);
+}
+
+.pf-profile-add .pf-profile-disc {
+  border-style: dashed;
+  background: var(--surface);
+}
+
+.pf-prefs {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  margin: 12px 0 0;
+}
+
+.pf-prefs b {
+  font-size: 14px;
+  font-weight: var(--weight-bold);
+  color: var(--text-heading);
+}
+
+.pf-prefs i {
+  font-style: normal;
+  font-size: 11px;
+  color: var(--text-muted);
+}
+
+/* ── the three tiles ─────────────────────────────────────────────────── */
+
+.pf-trio {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1px;
+  padding: 0;
+  background: var(--border);
+}
+
+.pf-tile {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  padding: 18px 6px;
+  background: var(--surface);
+  color: var(--text-secondary);
+  text-decoration: none;
+}
+
+.pf-tile b {
+  font-size: 12px;
+  font-weight: var(--weight-bold);
+  color: var(--text-heading);
+}
+
+.pf-tile i {
+  font-style: normal;
+  font-size: 10px;
+  color: var(--text-muted);
+}
+
+/* ── log out and version ─────────────────────────────────────────────── */
+
+.pf-logout {
+  display: block;
+  margin: 6px 14px 18px;
+  padding: 12px;
+  border: 1px solid var(--myntra-pink);
+  border-radius: 4px;
+  background: var(--surface);
+  text-align: center;
+  font-size: 13px;
+  font-weight: var(--weight-bold);
+  letter-spacing: 0.6px;
+  color: var(--myntra-pink);
+}
+
+.pf-version {
+  margin: 0 0 26px;
+  text-align: center;
+  font-size: 11px;
+  letter-spacing: 0.4px;
+  color: var(--text-muted);
+}
+
+/* ------------------------------------------------------------------ *
+ * Orders
+ * ------------------------------------------------------------------ */
+
+.od-tools {
+  display: flex;
+  gap: 10px;
+  padding: 12px 14px;
+  background: var(--surface);
+}
+
+.od-search {
+  flex: 1;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 36px;
+  padding: 0 12px;
+  border-radius: 4px;
+  background: var(--grey-100);
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+.od-filters {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 36px;
+  padding: 0 14px;
+  border: 1px solid var(--grey-300);
+  border-radius: 4px;
+  font-size: 13px;
+  color: var(--text-primary);
+}
+
+.od-promo {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin: 0 0 8px;
+  padding: 10px 14px;
+  background: var(--violet-card);
+  font-size: 11px;
+  color: var(--violet-ink);
+}
+
+.od-promo svg {
+  flex: none;
+  color: var(--violet);
+  fill: var(--violet);
+}
+
+.od-rail {
+  margin-bottom: 8px;
+}
+
+.od-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding-bottom: 8px;
+}
+
+.od-card {
+  background: var(--surface);
+  padding: 14px;
+}
+
+/* ── the status header · Myntra's own vocabulary ─────────────────────── */
+
+.od-status {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  color: var(--text-heading);
+}
+
+/*
+ * Green for the two statuses that mean *you held it*, dark for the two that do
+ * not. That is not our colour rule — it is the app's, and it happens to draw
+ * the anchor-eligibility line exactly (`reference-capture.md` §17).
+ */
+.od-status[data-eligible="true"] svg {
+  color: var(--success);
+}
+
+.od-status-text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.od-status-text b {
+  font-size: 14px;
+  font-weight: var(--weight-bold);
+  color: var(--text-heading);
+}
+
+.od-status[data-eligible="true"] .od-status-text b {
+  color: var(--success);
+}
+
+.od-status-text i {
+  font-style: normal;
+  font-size: 11px;
+  color: var(--text-muted);
+}
+
+/* ── the item ────────────────────────────────────────────────────────── */
+
+.od-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 13px 0;
+  color: var(--text-secondary);
+  text-decoration: none;
+}
+
+.od-shot {
+  flex: none;
+  display: block;
+  width: 68px;
+  height: 90px;
+  overflow: hidden;
+  border-radius: 3px;
+  background: var(--grey-100);
+}
+
+.od-shot img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.od-item-body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+
+.od-item-body b {
+  font-size: 14px;
+  font-weight: var(--weight-bold);
+  color: var(--text-heading);
+}
+
+.od-item-body i,
+.od-item-body em {
+  font-style: normal;
+  font-size: 12px;
+  color: var(--text-muted);
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.od-window {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0;
+  padding-bottom: 12px;
+  font-size: 11px;
+  color: var(--text-muted);
+}
+
+.od-window svg {
+  flex: none;
+}
+
+/* ── the review strip · a real memory-strength signal ────────────────── */
+
+.od-review {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 11px 12px;
+  border-radius: 4px;
+  background: var(--violet-card);
+  font-size: 12px;
+  color: var(--violet-ink);
+}
+
+.od-stars {
+  display: inline-flex;
+  gap: 1px;
+  color: var(--violet);
+}
+
+/* ── who is this purchased for · §18 ─────────────────────────────────── */
+
+.od-for {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: 13px;
+  padding-top: 13px;
+  border-top: 1px solid var(--border);
+}
+
+.od-for-q {
+  font-size: 12px;
+  color: var(--text-secondary);
+}
+
+.od-for-pills {
+  display: inline-flex;
+  gap: 8px;
+}
+
+.od-pill {
+  display: inline-flex;
+  align-items: center;
+  height: 28px;
+  padding: 0 13px;
+  border: 1px solid var(--grey-300);
+  border-radius: 14px;
+  font-size: 11px;
+  color: var(--text-secondary);
+}
+
+.od-pill-on {
+  border-color: var(--violet-ring);
+  background: var(--violet-card);
+  font-weight: var(--weight-bold);
+  color: var(--violet-ink);
+}

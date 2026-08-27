@@ -36,8 +36,8 @@ tagged.
 | P2 engine + `?debug=1` overlay | done, tagged `p2-engine`, eval E2 green, sweep 47/47 clean |
 | P3 PDP + Tier 1 + Tier 2 | done, tagged `p3-demoable`, deployed. Eval E3's automated half green — 120 unit, 56 browser, run against production. Its human half (sweep R3/R4 in situ, §6.2 line-by-line, §6.4 squint) is graded once, provisionally |
 | P4 spine | done, tagged `p4-spine`, deployed. Eval E4 green — 12 browser checks: route crawl, `fwd`/`LUXE` inert, the cold open end to end, the loop closing |
-| P5 breadth | not started — next up |
-| P6–P7 | not started |
+| P5 breadth | done, tagged `p5-breadth`, deployed. Eval E5 green — 25 browser checks across wishlist, orders, profile, listing and search, plus 4 unit checks on the wishlist sentence. All eleven routes in `architectureplan.md` §5 now exist |
+| P6–P7 | not started — P6 hardening is next |
 
 ## Stack and commands
 
@@ -408,6 +408,96 @@ bug is unrepresentable rather than merely tested for.
   both a sticky CTA and a sticky tab bar, so `.flow-tabbed` lifts the CTA clear
   of the bar instead of leaving `PLACE ORDER` behind it.
 
+### From P5
+
+- **The wishlist is seeded, and the five garments are the fixture.**
+  `data/wishlist.ts` — an empty wishlist demonstrates nothing and the Tier-1
+  wishlist variant has nothing to render beside. Three of the five cards carry
+  **no** comparison line, which is the point of the fixture: out of stock
+  suppresses, no verdict suppresses silently, and an invitation never appears
+  in a list (`edgecase.md` §8.2). Nothing marks the absence — no empty band,
+  no placeholder, no reserved height.
+- **The wishlist line is a third sentence shape, not a smaller Tier 1.**
+  `wishlistLine()` in `lib/tier2.ts`. The card is half a phone wide, where
+  Tier 1's collapsed form already runs to three lines, so the anchor is named by
+  **brand alone** — *"20% lighter than your Levis."* The verdict clause is still
+  never touched, which is §6.4's inviolable half. It returns `null` for every
+  non-verdict state, so the suppression rule lives in the sentence layer where
+  the eval can reach it rather than in the component.
+- **One product is out of stock on purpose, and it is the Flying Machine.**
+  `outOfStock` in `data/products.ts`; every surface derives the state from the
+  sizes array via `isOutOfStock()` rather than from a second flag, so a card, a
+  grid and a PDP cannot disagree. Three consequences: no `Add` on the grid card,
+  the out-of-stock card in the wishlist, and on its PDP **struck chips, no size
+  recommendation, and an `OUT OF STOCK` mark in place of the CTA pair.** The
+  express delivery row goes too — *"Get it by Tomorrow"* an inch above
+  `OUT OF STOCK` is the same contradiction the COD fee line was removed for.
+  It pairs with the 26-month-old order on purpose: jeans bought two years ago
+  being no longer stocked is the most ordinary story in the catalogue.
+- **Sort is functional; the filter chips are marks — settled 28 Aug.** That
+  closes the open item `implementationplan.md` §12 parked at P5 and
+  `architectureplan.md` §20 carried from the start. Sorting fifteen garments is
+  honest — every ordering is a real ordering of the whole catalogue, and
+  `Price: Low to High` is the one control anyone reaches for. Filtering fifteen
+  is not: a size or brand filter empties the grid on the second tap, and an
+  empty listing in the room reads as a broken app rather than as a small
+  catalogue. The sort sheet reuses `sheet.css` — Myntra's own bottom sheet, the
+  third widget to open one.
+- **P5 turned four marks back into controls, and left two as marks.** The rule
+  is unchanged (`architectureplan.md` §5); what changed is which screens exist.
+  Now controls: the top bar's **search**, **wishlist** and **profile**, home's
+  **Shop By Category**, and the PDP's heart (which is now the wishlist's heart,
+  not a local boolean). Still marks: the **bell** (no notification centre) and
+  home's **category circles** — those read `Fashion · Beauty · Footwear`,
+  storefronts that no listing over fifteen garments could honestly stand behind.
+  The wishlist's circles *are* filters, because there they are garment
+  categories and the capture shows them filtering. **Two live-but-dead PDP
+  buttons were also found and fixed** — the 360° spin and Share are marks now;
+  E4 had not caught them because its crawl only follows links.
+- **The return-window line appears only once the window has actually shut.**
+  A garment bought during the demo is delivered the same instant, so the
+  captured line would read *"window closed on 10 Sep 2026"* — a future date in
+  the past tense. Myntra prints an open window too, but no capture holds that
+  wording, and this project does not invent copy, so the line is simply absent
+  until it is true (`isReturnWindowClosed` in `lib/dates.ts`).
+- **`Who is this purchased for?` renders, and does not re-attribute.** It is
+  §18's finding and the visible proof that the DEMO-CRITICAL attribution filter
+  reads a field Myntra already populates. It is a mark: re-attributing a
+  delivered order rewrites the wardrobe two screens away with no undo, and
+  `Add Profile` is a screen this artefact does not build.
+- **Three small shared modules came out of this phase**, each because a second
+  or third caller appeared: `lib/categories.ts` (label + drawn glyph per
+  category — three screens print them), `lib/dates.ts` (formatting a stored ISO,
+  never asking what time it is — the `Date.now()` ban is about the clock, not
+  about `Intl`), and `components/feature/safeEvaluate.ts` (the engine guard, now
+  that the wishlist card runs the engine too).
+- **The tab bar needed pinning on short screens.** `position: sticky` only
+  sticks while there is something to scroll, so a filtered wishlist or a search
+  screen with no query left it floating halfway up. One rule in `shell.css`
+  scoped to the three new roots; home and the checkout never hit it.
+- **`Add` and *move to bag* are two different actions on a wishlist card.**
+  `Add` puts the garment in the bag and leaves it on the list, exactly as the
+  grid card's `Add` does; the bag icon in the three-icon action row puts it in
+  the bag and takes it off. Doing both from one control made the `Added` state
+  unreachable, which is a small thing and the kind of small thing a shopper
+  notices immediately.
+- **The route crawls wait for `domcontentloaded`, not `load`.** With eleven
+  screens plus a page per garment, waiting for every optimised image took the
+  crawl past its timeout; it asserts routing, not photography. Both crawls are
+  also `test.slow()`. Two other settings changed in `playwright.config.ts` and
+  the reason is worth keeping, because the symptom was misleading: **a different
+  test failed on every run and none failed on its own** — E4's rotating
+  placeholder, then E0's font check, then E3's chart, then E2's overlay. That
+  reads as flakiness and is not. `next start` optimises images on demand, the
+  home feed alone asks it for sixty cards, and P5 roughly tripled the suite's
+  image traffic (a wishlist grid, an order list with a carousel and thumbnails,
+  a listing grid per category, a search grid). Four Playwright workers doing
+  that at once queued the resize jobs deep enough that a `page.goto` waiting on
+  `load` outran first the 30s default and then a raised 60s. **The fix is
+  `workers: 2`, not the timeout** — measured warm, a single optimised image
+  comes back in ~0.2s and the home HTML in 0.04s. The suite was not slow; it was
+  contending with itself. The 60s timeout stays as headroom.
+
 ## Open, unresolved
 
 - **The bare word "you" is implemented as permitted, and unconfirmed.**
@@ -477,3 +567,13 @@ The repo is **private** on purpose: the prototype uses Myntra's own catalogue
 imagery, justified as an internal pitch of a Myntra feature to Myntra. A public
 repo would be redistribution beyond that. Same reasoning drives the `robots.txt`
 disallow and `noindex` on the deployment. Do not make it public.
+
+<!-- BEGIN:nextjs-agent-rules -->
+
+# This is NOT the Next.js you know
+
+This version has breaking changes — APIs, conventions, and file structure may all differ from your training data. Read the relevant guide in `node_modules/next/dist/docs/` (resolved from this file's directory; in monorepos the `next` package may not be visible from the repo root) before writing any code. Heed deprecation notices.
+
+This block is written and re-added by `next dev` — verify at `node_modules/next/dist/server/lib/generate-agent-files.js`. Removing it from a diff only re-creates the uncommitted change; committing it with your work keeps the tree clean.
+
+<!-- END:nextjs-agent-rules -->

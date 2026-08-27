@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { BAR_FULL_SCALE } from "@/lib/config";
 import { checkProse } from "@/lib/content-rules";
-import { evaluate, shortName } from "@/lib/engine";
+import { evaluate, shortBrand, shortName } from "@/lib/engine";
 import { listingName } from "@/lib/listing";
 import {
   barRows,
@@ -12,6 +12,7 @@ import {
   MAX_ROWS,
   proseText,
   sentenceParts,
+  wishlistLine,
 } from "@/lib/tier2";
 import { distribution } from "@/components/pdp/Reviews";
 import { suggestSize } from "@/lib/size";
@@ -291,5 +292,49 @@ describe("E3 · the ratings breakdown is derived, not invented", () => {
 
   it("is deterministic", () => {
     expect(distribution(3.81, 1523)).toEqual(distribution(3.81, 1523));
+  });
+});
+
+describe("E5 · the wishlist line — `architectureplan.md` §8.3", () => {
+  it("obeys the content rules, on every garment, for every profile", () => {
+    // A third generated sentence gets the same treatment as the other two.
+    const violations: string[] = [];
+    for (const { product, profile, result } of everyResult()) {
+      const line = wishlistLine(result);
+      if (!line) continue;
+      for (const violation of checkProse(line, `${product.id}/${profile.id}`)) {
+        violations.push(`${violation.rule} — ${violation.detail}`);
+      }
+    }
+    expect(violations).toEqual([]);
+  });
+
+  it("is silent for every state that is not a verdict — `edgecase.md` §8.2", () => {
+    // The load-bearing half. `null` here is what makes *never invite from a
+    // list* a property of the sentence layer rather than of a component that
+    // could forget to check.
+    for (const { product, result } of everyResult()) {
+      if (result.state.startsWith("VERDICT_") || result.state === "OWNED") continue;
+      expect(wishlistLine(result), `${product.id} · ${result.state}`).toBeNull();
+    }
+  });
+
+  it("still names the anchor, by brand", () => {
+    for (const { result } of everyResult()) {
+      if (!result.state.startsWith("VERDICT_")) continue;
+      const line = wishlistLine(result)!;
+      expect(line).toContain(shortBrand(result.anchor!.product.brand));
+    }
+  });
+
+  it("is shorter than Tier 1's line, which is the reason it exists", () => {
+    // The wishlist card is half a phone wide. If this ever stops holding, the
+    // line has grown back into a Tier 1 that does not fit the column.
+    for (const { result } of everyResult()) {
+      if (!result.state.startsWith("VERDICT_")) continue;
+      expect(wishlistLine(result)!.length).toBeLessThanOrEqual(
+        headline(result)!.length,
+      );
+    }
   });
 });

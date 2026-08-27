@@ -10,6 +10,7 @@ import {
 } from "react";
 import { daysBeforeEpoch } from "@/data/epoch";
 import { ORDERS } from "@/data/orders";
+import { WISHLIST } from "@/data/wishlist";
 import { DEFAULT_PROFILE_ID } from "@/data/user";
 import type { Order, ProductId, ProfileId, Size } from "@/data/types";
 
@@ -90,7 +91,9 @@ const DEMO_PURCHASE_STATUS = "delivered" as const;
 
 export function AppStoreProvider({ children }: { children: ReactNode }) {
   const [bag, setBag] = useState<BagLine[]>([]);
-  const [wishlist, setWishlist] = useState<ProductId[]>([]);
+  /* Seeded, not empty (`data/wishlist.ts`). An empty wishlist demonstrates
+     nothing, and the Tier-1 wishlist variant has nothing to render beside. */
+  const [wishlist, setWishlist] = useState<ProductId[]>(WISHLIST);
   const [placed, setPlaced] = useState<Order[]>([]);
   const [sequence, setSequence] = useState(1);
 
@@ -222,12 +225,12 @@ const noop = () => {};
 
 const BASELINE: AppStore = {
   bag: [],
-  wishlist: [],
+  wishlist: WISHLIST,
   placed: [],
   orders: ORDERS,
   bagCount: 0,
   inBag: () => false,
-  isWishlisted: () => false,
+  isWishlisted: (productId) => WISHLIST.includes(productId),
   addToBag: noop,
   removeFromBag: noop,
   setQty: noop,

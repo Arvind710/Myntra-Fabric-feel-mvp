@@ -26,11 +26,12 @@ import {
  * └──────────────────────────────────┘
  * ```
  *
- * **Most of this bar is deliberately not tappable.** `architectureplan.md` §5:
- * *there is no such thing as an inert-but-clickable control in this build*, and
- * eval E4 crawls for exactly that. Search, wishlist and profile are P5 screens,
- * so until they exist they render as marks rather than as controls — the bag is
- * the one icon here that goes anywhere, because the bag is built.
+ * **Every icon on this bar now goes somewhere except the bell.**
+ * `architectureplan.md` §5 — *there is no such thing as an inert-but-clickable
+ * control in this build* — cuts both ways, and P5 is where it cuts the other
+ * way: search, wishlist and profile were marks until their screens existed, and
+ * building the screens is what turns them back into controls. The bell stays a
+ * mark, because a notification centre is a screen this artefact does not build.
  */
 
 /**
@@ -53,7 +54,7 @@ const PLACEHOLDERS = [
 const ROTATE_MS = 2600;
 
 export function TopBar() {
-  const { bagCount } = useStore();
+  const { bagCount, wishlist } = useStore();
   /*
    * Starts at 0 on both passes, so the server's HTML and the client's first
    * render agree; the rotation begins after hydration. An index seeded from the
@@ -87,26 +88,43 @@ export function TopBar() {
       </div>
 
       <div className="topbar-row topbar-row-search">
-        <div className="topbar-search">
+        <Link href="/search" className="topbar-search" aria-label="Search">
           <MyntraMark size={20} />
           <span className="topbar-search-term" data-testid="search-placeholder">
             &ldquo;{PLACEHOLDERS[term]}&rdquo;
           </span>
+          {/* The mic and the camera are marks inside a control: voice and visual
+              search are two more screens, and neither is what this pitch is
+              about. Tapping anywhere on the field opens the search screen. */}
           <span className="topbar-search-icons">
             <Mic size={18} />
             <Camera size={18} />
           </span>
-        </div>
+        </Link>
+        {/* No notification centre, so no control. */}
         <span className="topbar-icon">
           <Bell size={21} />
           <span className="topbar-badge">2</span>
         </span>
-        <span className="topbar-icon">
+        <Link
+          href="/wishlist"
+          className="topbar-icon topbar-icon-live"
+          aria-label="Wishlist"
+        >
           <Heart size={21} />
-        </span>
-        <span className="topbar-icon topbar-avatar">
+          {wishlist.length > 0 && (
+            <span className="topbar-badge" data-testid="topbar-wishlist-count">
+              {wishlist.length}
+            </span>
+          )}
+        </Link>
+        <Link
+          href="/profile"
+          className="topbar-icon topbar-avatar"
+          aria-label="Profile"
+        >
           <Person size={20} />
-        </span>
+        </Link>
         <Link href="/bag" className="topbar-icon topbar-icon-live" aria-label="Bag">
           <Bag size={21} />
           {bagCount > 0 && (

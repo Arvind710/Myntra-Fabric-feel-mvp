@@ -5,9 +5,8 @@ import { DebugOverlay } from "./DebugOverlay";
 import { FeatureBoundary } from "./ErrorBoundary";
 import { TierOne } from "./TierOne";
 import { TierTwo } from "./TierTwo";
-import { evaluate } from "@/lib/engine";
+import { safeEvaluate } from "./safeEvaluate";
 import { useOrders } from "@/lib/store/AppStore";
-import type { Order } from "@/data/types";
 import type { Product, ProfileId } from "@/data/types";
 
 /**
@@ -104,20 +103,6 @@ export function FeelsLike({
  * hook returns the seeded wardrobe unchanged, which is what the server's first
  * paint and every unit test see.
  */
-function safeEvaluate(
-  product: Product,
-  orders: Order[],
-  profileId: ProfileId,
-  anchorOverride?: string,
-) {
-  try {
-    return evaluate({ viewed: product, orders, profileId, anchorOverride });
-  } catch (error) {
-    console.warn("[feels-like] the engine declined to answer", error);
-    return null;
-  }
-}
-
 function Feature({
   product,
   profile,

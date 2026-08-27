@@ -255,6 +255,12 @@
   color: var(--myntra-pink);
 }
 
+/* 360° and Share are marks — no screen behind them (`architectureplan.md` §5). */
+.action-btn-mark {
+  cursor: default;
+  color: var(--text-secondary);
+}
+
 /* Title and price -------------------------------------------------------- */
 
 .pdp-title {
@@ -578,6 +584,29 @@
   border: 1px solid var(--myntra-pink);
   color: var(--surface);
   background: var(--myntra-pink);
+}
+
+/*
+ * Out of stock. One cell rather than two, and a mark rather than a button:
+ * the CTA pair is absent because there is nothing to press, which is the
+ * honest form of the state (`architectureplan.md` §5).
+ */
+.cta:has(.cta-gone) {
+  grid-template-columns: 1fr;
+}
+
+.cta-gone {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: var(--tap-target-min);
+  border-radius: 4px;
+  background: var(--grey-100);
+  border: 1px solid var(--border);
+  font-size: 14px;
+  font-weight: var(--weight-bold);
+  letter-spacing: 0.6px;
+  color: var(--text-muted);
 }
 
 /*

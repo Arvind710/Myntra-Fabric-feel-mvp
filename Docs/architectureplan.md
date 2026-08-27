@@ -616,7 +616,7 @@ Where one of these is reachable in the real app, the control is rendered but non
 ## 20. Open
 
 - **Reference capture must happen before UI work begins.** Tokens, bottom-nav composition, PDP section order and the size-recommendation slot's exact treatment are all provisional until then
-- Whether listing filters and sort are functional or visual-only
+- ~~Whether listing filters and sort are functional or visual-only~~ — **settled at P5.** Sort is functional (Myntra's own six options, in a bottom sheet); the filter chips beside it are marks. Sorting a catalogue of fifteen produces real orderings; filtering one empties the grid, and §5's rule then leaves nothing to render
 - Final axis-salience weights per garment type (§7.4)
 - `MEMORY_HORIZON_MONTHS` value (§7.2)
 - Whether the QR-beside-the-frame idea (§12) is wanted

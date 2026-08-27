@@ -45,6 +45,10 @@ test.describe("E4 · every tappable element resolves", () => {
   test("crawls every link reachable from home and finds no dead route", async ({
     page,
   }) => {
+    // The crawl grew with the app: eleven screens plus a page per garment,
+    // each one a cold compile on a dev server. It is the slowest check in the
+    // project and the one least worth cutting.
+    test.slow();
     const errors = watchConsole(page);
     const seen = new Set<string>();
     const queue = ["/", "/bag", `/p/${HERO}`];
@@ -54,7 +58,10 @@ test.describe("E4 · every tappable element resolves", () => {
       if (seen.has(route)) continue;
       seen.add(route);
 
-      const response = await page.goto(route);
+      // `domcontentloaded`, not `load`: the crawl asserts routing, not
+      // photography, and waiting for every optimised image on thirty
+      // image-heavy screens is what the whole check costs.
+      const response = await page.goto(route, { waitUntil: "domcontentloaded" });
       expect(response?.status(), `${route} did not return 200`).toBe(200);
 
       // Not a blank render: something is on the page, and it is not Next's 404.
@@ -123,17 +130,21 @@ test.describe("E4 · every tappable element resolves", () => {
     expect(response?.status()).toBe(404);
   });
 
-  test("the modules whose screens are P5 render as marks, not controls", async ({
+  test("the modules with no screen behind them render as marks, not controls", async ({
     page,
   }) => {
-    // The category circles, Shop By Category, the quick-action tiles and the
-    // filter bar all lead to screens that do not exist yet. They render — the
-    // home feed is unrecognisable without them — and they contain nothing
-    // clickable, which is what keeps the crawl above honest.
+    // These lead to screens that do not exist. They render — the home feed is
+    // unrecognisable without them — and they contain nothing clickable, which
+    // is what keeps the crawl above honest.
+    //
+    // **`shop-by-category` left this list at P5** and is asserted as a control
+    // in `e5-breadth.spec.ts`: its screen now exists, so the same rule that
+    // made it a mark makes it a link. The category circles stayed, and not for
+    // want of a screen — they read `Fashion · Beauty · Footwear`, storefronts
+    // that no listing over fifteen garments could honestly stand behind.
     await page.goto("/");
     for (const id of [
       "category-circles",
-      "shop-by-category",
       "quick-actions",
       "filter-bar",
       "audience-tabs",

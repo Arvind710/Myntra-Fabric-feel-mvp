@@ -2,6 +2,15 @@
 
 export * from "./types";
 export { EPOCH, daysBeforeEpoch, monthsBeforeEpoch, monthsSinceEpoch } from "./epoch";
-export { PRODUCTS, getProduct, colourwaysOf, productsInCategory } from "./products";
+export {
+  PRODUCTS,
+  SHOPPABLE,
+  getProduct,
+  colourwaysOf,
+  isShoppable,
+  isOutOfStock,
+  productsInCategory,
+} from "./products";
 export { ORDERS } from "./orders";
-export { PROFILES, DEFAULT_PROFILE_ID, getProfile } from "./user";
+export { WISHLIST } from "./wishlist";
+export { PROFILES, DEFAULT_PROFILE_ID, getProfile, SHIPPING_ADDRESS } from "./user";

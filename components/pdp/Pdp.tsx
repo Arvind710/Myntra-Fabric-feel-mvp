@@ -5,7 +5,7 @@ import { useRouter } from "next/navigation";
 import Image from "next/image";
 import Link from "next/link";
 import { FeelsLike } from "@/components/feature/FeelsLike";
-import { colourwaysOf, PRODUCTS, SHOPPABLE } from "@/data/products";
+import { colourwaysOf, isOutOfStock, PRODUCTS, SHOPPABLE } from "@/data/products";
 import { listingName } from "@/lib/listing";
 import { suggestSize } from "@/lib/size";
 import { useStore } from "@/lib/store/AppStore";
@@ -74,7 +74,6 @@ export function Pdp({
 }) {
   const [size, setSize] = useState<string | null>(null);
   const [slide, setSlide] = useState(0);
-  const [wishlisted, setWishlisted] = useState(true);
   /*
    * The profile lives here rather than inside either card, because **both**
    * cards switch it — Myntra's size sheet and our Feels Like sheet each carry
@@ -87,7 +86,15 @@ export function Pdp({
    * by the same live order list — buy a pair of jeans during the demo and both
    * cards know about it on the next PDP (`edgecase.md` §8.3).
    */
-  const { orders, bagCount, inBag, addToBag } = useStore();
+  const { orders, bagCount, inBag, addToBag, isWishlisted, toggleWishlist } = useStore();
+  /*
+   * The heart is the wishlist's heart, not a local boolean. P4 left it as a
+   * mark because `/wishlist` did not exist; P5 built the screen, so the rule
+   * runs the other way and it becomes a control (`architectureplan.md` §5).
+   * Saving here shows up there, and the wishlist card's comparison line is
+   * generated from the same engine this page just ran.
+   */
+  const wishlisted = isWishlisted(product.id);
   const suggested = suggestSize(product, orders, profile, PRODUCTS);
   const router = useRouter();
   /*
@@ -99,6 +106,7 @@ export function Pdp({
    */
   const [needSize, setNeedSize] = useState(false);
   const bagged = inBag(product.id);
+  const gone = isOutOfStock(product);
 
   /** Puts the viewed garment in the bag, attributed to the profile on screen. */
   const addCurrent = (): boolean => {
@@ -124,16 +132,14 @@ export function Pdp({
         <Link href="/" className="pdp-top-back" aria-label="Back">
           <ArrowLeft size={22} />
         </Link>
-        <div className="pdp-search">
+        <Link href="/search" className="pdp-search" aria-label="Search">
           <MyntraMark size={22} />
           <span className="pdp-search-placeholder">Search in Myntra</span>
           <Search size={19} />
-        </div>
-        {/* A mark, not a control — the wishlist is P5, and an inert-but-tappable
-            icon is exactly what `evals.md` §7.1 crawls for. */}
-        <span className="pdp-top-icon">
+        </Link>
+        <Link href="/wishlist" className="pdp-top-icon" aria-label="Wishlist">
           <Heart size={22} />
-        </span>
+        </Link>
         <Link href="/bag" className="pdp-top-icon" aria-label="Bag">
           <Bag size={22} />
           {bagCount > 0 && (
@@ -185,22 +191,28 @@ export function Pdp({
       </div>
 
       {/* ── three-button action row ────────────────────────────────────── */}
+      {/*
+        Three glyphs, one control. A 360° spin needs photography we do not have
+        and sharing leaves the artefact, so both are marks — `architectureplan.md`
+        §5 again, and these two were the last live-but-dead buttons on this page.
+      */}
       <div className="action-row">
-        <button type="button" className="action-btn" aria-label="360 degree view">
+        <span className="action-btn action-btn-mark">
           <Spin size={20} />
-        </button>
+        </span>
         <button
           type="button"
           className={wishlisted ? "action-btn action-btn-on" : "action-btn"}
-          aria-label="Wishlist"
+          aria-label={wishlisted ? "Remove from wishlist" : "Add to wishlist"}
           aria-pressed={wishlisted}
-          onClick={() => setWishlisted((on) => !on)}
+          data-testid="pdp-wishlist"
+          onClick={() => toggleWishlist(product.id)}
         >
           <Heart size={20} filled={wishlisted} />
         </button>
-        <button type="button" className="action-btn" aria-label="Share">
+        <span className="action-btn action-btn-mark">
           <Share size={19} />
-        </button>
+        </span>
       </div>
 
       {/* ── title · bold brand, regular name, same line ─────────────────── */}
@@ -340,11 +352,26 @@ export function Pdp({
       </section>
 
       {/* ── the CTA pair · sticky until its own place in the page ───────── */}
-      {needSize && (
+      {needSize && !gone && (
         <p className="size-required" data-testid="size-required">
           Please select a size
         </p>
       )}
+      {gone ? (
+        /*
+         * Nothing left to sell, so nothing to press. `edgecase.md` §8.2 gives
+         * the wishlist an out-of-stock card and `reference-capture.md` §15 gives
+         * it its `OUT OF STOCK` band; this is the same fact reaching the same
+         * garment's PDP. Drawing the CTA pair here and letting it ask for a size
+         * that cannot be chosen would be the dead tap §5 forbids — the honest
+         * form is the absence of the control.
+         */
+        <div className="cta">
+          <span className="cta-gone" data-testid="pdp-out-of-stock">
+            OUT OF STOCK
+          </span>
+        </div>
+      ) : (
       <div className="cta">
         <button
           type="button"
@@ -371,6 +398,7 @@ export function Pdp({
           </button>
         )}
       </div>
+      )}
 
       {/* ── delivery & services ────────────────────────────────────────── */}
       <section className="pdp-block">
@@ -382,6 +410,11 @@ export function Pdp({
           </span>
           <span className="address-change">Change</span>
         </div>
+        {/* No delivery promise on a garment nobody can buy. A `Get it by
+            Tomorrow` an inch under `OUT OF STOCK` is two lines on one screen
+            that contradict each other — the same reason the COD row lost its
+            fee line in P4. */}
+        {!gone && (
         <div className="express">
           <span className="express-tick" aria-hidden="true">
             ✓
@@ -400,6 +433,7 @@ export function Pdp({
             </b>
           </span>
         </div>
+        )}
         <div className="service">
           <Wallet size={26} />
           <span>

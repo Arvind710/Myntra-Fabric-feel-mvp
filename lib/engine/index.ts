@@ -230,4 +230,10 @@ export { wardrobe, anchorCandidates, selectAnchor } from "./anchor";
 export { axisDeltas, colourDelta, comparableAxes, similarity } from "./deltas";
 export { buildVerdict, colourPhrase, axisClaim, claimsPhrase } from "./verdict";
 export { gate } from "./gate";
-export { shortName, monthOf, formatPercent, formatMultiple } from "./language";
+export {
+  shortName,
+  shortBrand,
+  monthOf,
+  formatPercent,
+  formatMultiple,
+} from "./language";

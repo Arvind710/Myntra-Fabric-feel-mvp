@@ -464,3 +464,160 @@ export const Tag = (p: IconProps) => (
     <path d="M7 7h.01" />
   </Icon>
 );
+
+/* ------------------------------------------------------------------ *
+ * P5 — the breadth screens
+ *
+ * Wishlist, orders, profile, listing and search. Same family as everything
+ * above: 24×24, 1.6 stroke, rounded joins, currentColor.
+ * ------------------------------------------------------------------ */
+
+export const Pencil = (p: IconProps) => (
+  <Icon {...p}>
+    <path d="M4 20h4L19 9a2.1 2.1 0 0 0-3-3L5 17v3Z" />
+    <path d="M15 6.5 17.5 9" />
+  </Icon>
+);
+
+export const Bolt = (p: IconProps) => (
+  <Icon {...p}>
+    <path d="M13 3 5 13.5h5.5L11 21l8-10.5h-5.5L13 3Z" />
+  </Icon>
+);
+
+export const Filter = (p: IconProps) => (
+  <Icon {...p}>
+    <path d="M4 6h16M7 12h10M10 18h4" />
+  </Icon>
+);
+
+export const Cross = (p: IconProps) => (
+  <Icon {...p}>
+    <path d="M6 6l12 12M18 6 6 18" />
+  </Icon>
+);
+
+/** A refund: money coming back. Used on the `Refund Credited` status header. */
+export const Return = (p: IconProps) => (
+  <Icon {...p}>
+    <path d="M4 9h11a5 5 0 0 1 0 10h-4" />
+    <path d="M8 5 4 9l4 4" />
+  </Icon>
+);
+
+export const Gift = (p: IconProps) => (
+  <Icon {...p}>
+    <path d="M3.5 9.5h17V13h-17z" />
+    <path d="M5 13v7h14v-7" />
+    <path d="M12 9.5V20" />
+    <path d="M12 9.5S10.5 4 8 4a2 2 0 0 0 0 5.5h4Zm0 0S13.5 4 16 4a2 2 0 0 1 0 5.5h-4Z" />
+  </Icon>
+);
+
+export const Ticket = (p: IconProps) => (
+  <Icon {...p}>
+    <path d="M3.5 8.5V6.5h17v2a2.5 2.5 0 0 0 0 7v2h-17v-2a2.5 2.5 0 0 0 0-7Z" />
+    <path d="M13 6.5v11" strokeDasharray="2 2.2" />
+  </Icon>
+);
+
+export const Trophy = (p: IconProps) => (
+  <Icon {...p}>
+    <path d="M8 4h8v5a4 4 0 0 1-8 0V4Z" />
+    <path d="M8 5.5H5.5v1a3.5 3.5 0 0 0 3 3.4M16 5.5h2.5v1a3.5 3.5 0 0 1-3 3.4" />
+    <path d="M12 13v3.5M9 20h6l-.5-3.5h-5L9 20Z" />
+  </Icon>
+);
+
+export const Headset = (p: IconProps) => (
+  <Icon {...p}>
+    <path d="M4.5 14v-2a7.5 7.5 0 0 1 15 0v2" />
+    <path d="M4.5 13h2v5h-2a1.5 1.5 0 0 1-1.5-1.5v-2A1.5 1.5 0 0 1 4.5 13Z" />
+    <path d="M19.5 13h-2v5h2a1.5 1.5 0 0 0 1.5-1.5v-2a1.5 1.5 0 0 0-1.5-1.5Z" />
+    <path d="M17.5 18v.5a2.5 2.5 0 0 1-2.5 2.5h-2" />
+  </Icon>
+);
+
+export const Gear = (p: IconProps) => (
+  <Icon {...p}>
+    <circle cx="12" cy="12" r="3" />
+    <path d="M12 3v2.2M12 18.8V21M21 12h-2.2M5.2 12H3M18.4 5.6 16.8 7.2M7.2 16.8l-1.6 1.6M18.4 18.4l-1.6-1.6M7.2 7.2 5.6 5.6" />
+  </Icon>
+);
+
+export const Doc = (p: IconProps) => (
+  <Icon {...p}>
+    <path d="M6 3h8l4 4v14H6z" />
+    <path d="M14 3v4h4" />
+    <path d="M9 12h6M9 16h6" />
+  </Icon>
+);
+
+export const Rupee = (p: IconProps) => (
+  <Icon {...p}>
+    <path d="M8 5h8M8 9h8M14.5 5c1.8 0 3 1.6 3 3.4S16.3 12 14.5 12H8l7 7" />
+  </Icon>
+);
+
+/* ------------------------------------------------------------------ *
+ * Garment glyphs — one per listing category
+ *
+ * The wishlist's circle filters and the listing header need a mark for each
+ * category. They are **drawn, never photographed**, for the same reason the
+ * home screen's category circles are (`CLAUDE.md`, P4): a circle labelled
+ * `Kurtas` showing a photograph of the one kurta in the catalogue is a worse
+ * lie than a glyph is a simplification.
+ * ------------------------------------------------------------------ */
+
+export const GlyphJeans = (p: IconProps) => (
+  <Icon {...p}>
+    <path d="M8 3h8l1 18h-4l-1-9-1 9H7L8 3Z" />
+    <path d="M8.2 7h7.6" />
+  </Icon>
+);
+
+export const GlyphTee = (p: IconProps) => (
+  <Icon {...p}>
+    <path d="M9 3 4 6l2 3.5 1.5-1V21h9V8.5L18 9.5 20 6l-5-3" />
+    <path d="M9 3a3 3 0 0 0 6 0" />
+  </Icon>
+);
+
+export const GlyphShirt = (p: IconProps) => (
+  <Icon {...p}>
+    <path d="M9 3 4 6l2 3.5 1.5-1V21h9V8.5L18 9.5 20 6l-5-3" />
+    <path d="M9 3l3 3 3-3" />
+    <path d="M12 6v13" />
+  </Icon>
+);
+
+export const GlyphSweatshirt = (p: IconProps) => (
+  <Icon {...p}>
+    <path d="M8.5 3 4 6.5 6 12l1.5-1V21h9V11l1.5 1 2-5.5L15.5 3" />
+    <path d="M9 3a3.2 3.2 0 0 0 6 0" />
+    <path d="M12 6.5v3" />
+  </Icon>
+);
+
+export const GlyphTrackpants = (p: IconProps) => (
+  <Icon {...p}>
+    <path d="M7.5 3h9l.5 18h-3.5L12 11l-1.5 10H7L7.5 3Z" />
+    <path d="M7.6 6.5h8.8" />
+  </Icon>
+);
+
+export const GlyphKurta = (p: IconProps) => (
+  <Icon {...p}>
+    <path d="M9 3 5 6l1.8 3.6L8 8.8V21h8V8.8l1.2.8L19 6l-4-3" />
+    <path d="M9 3l3 2.6L15 3" />
+    <path d="M12 5.6V15" />
+  </Icon>
+);
+
+export const GlyphGrooming = (p: IconProps) => (
+  <Icon {...p}>
+    <path d="M8 3h8v4H8z" />
+    <path d="M9 7h6v4l-1 10h-4l-1-10V7Z" />
+    <path d="M9.5 3V1.6M12 3V1.6M14.5 3V1.6" />
+  </Icon>
+);
