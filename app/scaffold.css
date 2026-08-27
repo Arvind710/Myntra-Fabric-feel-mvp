@@ -62,3 +62,11 @@
   color: var(--violet-ink);
   font-weight: 700;
 }
+
+.scaffold-phase[data-state="done"] .scaffold-phase-id {
+  color: var(--success);
+}
+
+.scaffold-phase[data-state="done"] .scaffold-phase-label {
+  color: var(--text-muted);
+}

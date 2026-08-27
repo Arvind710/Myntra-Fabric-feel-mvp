@@ -1,0 +1,129 @@
+{
+  "_comment": [
+    "Pinned Myntra style IDs for the seed catalogue, chosen so every state in",
+    "evals.md \u00a75.4 and every golden case in evals.md \u00a74.1 is reachable. Each",
+    "entry's `why` records what the product exists to prove \u2014 if a product is",
+    "ever swapped, the coverage script will say what broke.",
+    "",
+    "scripts/fetch-catalogue.mjs turns this into data/catalogue.generated.ts and",
+    "downloads the imagery to public/images/. Both outputs are committed, so no",
+    "build or test ever needs the network (architectureplan.md \u00a713)."
+  ],
+  "_colourHexNote": [
+    "colourHex is Myntra's own swatch value for the garment, taken from the",
+    "colourVariants block their search API returns. It is a coarse filter bucket,",
+    "not a measurement: all five pairs of jeans below are the same #0074D9.",
+    "",
+    "That is not a defect in the capture \u2014 it is the same fragment problem as the",
+    "composition string. Myntra knows these garments are 'Blue' and nothing more",
+    "precise, which is exactly why a colour delta between two blue jeans correctly",
+    "computes to zero and the engine says nothing about colour there."
+  ],
+  "products": [
+    {
+      "id": "jeans-roadster-slim",
+      "styleId": 22578402,
+      "path": "jeans/roadster/the-roadster-lifestyle-co-men-slim-fit-light-fade-stretchable-jeans/22578402/buy",
+      "why": "hero viewed \u2014 VERDICT_CONTRAST against the Levi's",
+      "colourHex": "#0074D9"
+    },
+    {
+      "id": "jeans-levis-511",
+      "styleId": 26742972,
+      "path": "jeans/levis/levis-men-511-slim-fit-heavy-fade-stretchable-jeans/26742972/buy",
+      "why": "the primary anchor, bought twice; viewing it gives OWNED",
+      "colourHex": "#0074D9"
+    },
+    {
+      "id": "jeans-hrx-skinny",
+      "styleId": 7187758,
+      "path": "jeans/hrx+by+hrithik+roshan/hrx-by-hrithik-roshan-men-blue-skinny-fit-mid-rise-clean-look-stretchable-jeans/7187758/buy",
+      "why": "returned (A2); viewing it gives VERDICT_SIMILAR",
+      "colourHex": "#0074D9"
+    },
+    {
+      "id": "jeans-wrangler-relaxed",
+      "styleId": 21895036,
+      "path": "jeans/wrangler/wrangler-men-relaxed-fit-heavy-fade-stretchable-jeans/21895036/buy",
+      "why": "the abstention product \u2014 Myntra publishes no composition for it at all, so the thin data is real rather than authored. SILENT on truth-table row 4",
+      "colourHex": "#0074D9"
+    },
+    {
+      "id": "jeans-flying-machine",
+      "styleId": 31114057,
+      "path": "jeans/flying+machine/flying-machine-men-straight-fit-light-fade-stretchable-jeans/31114057/buy",
+      "why": "delivered beyond MEMORY_HORIZON_MONTHS (A12) \u2014 excluded by default, still offered in the switcher",
+      "colourHex": "#0074D9"
+    },
+    {
+      "id": "tshirt-hrx-oversized",
+      "styleId": 27969512,
+      "path": "tshirts/hrx+by+hrithik+roshan/hrx-by-hrithik-roshan-men-printed-oversized-drop-shoulder-sleeves-pure-cotton-t-shirt/27969512/buy",
+      "why": "viewed \u2014 VERDICT_CAUTION, thinner and more sheer than the owned tee",
+      "colourHex": "#f2f2f2"
+    },
+    {
+      "id": "tshirt-hrx-logo-navy",
+      "styleId": 40678611,
+      "path": "tshirts/hrx+by+hrithik+roshan/hrx-by-hrithik-roshan-brand-logo-printed-pure-cotton-t-shirt/40678611/buy",
+      "why": "owned and reviewed \u2014 the knit-tee anchor",
+      "colourHex": "#3c4477"
+    },
+    {
+      "id": "tshirt-hrx-logo-green",
+      "styleId": 40678613,
+      "path": "tshirts/hrx+by+hrithik+roshan/hrx-by-hrithik-roshan-brand-logo-printed-pure-cotton-oversized-t-shirt/40678613/buy",
+      "why": "colour-critical \u2014 the same garment in another colourway, so only the colour axis moves",
+      "colourHex": "#5eb160"
+    },
+    {
+      "id": "hoodie-puma",
+      "styleId": 22372626,
+      "path": "sweatshirts/puma/puma-men-brand-logo-printed-cotton-hooded-sweatshirt/22372626/buy",
+      "why": "in transit (A4), so viewing it falls through to the sweatshirt cross-type anchor (A13)",
+      "colourHex": "#808080"
+    },
+    {
+      "id": "sweatshirt-hrx-hooded",
+      "styleId": 33818054,
+      "path": "sweatshirts/hrx+by+hrithik+roshan/hrx-by-hrithik-roshan-knitted-hooded-sweatshirt/33818054/buy",
+      "why": "owned \u2014 the cross-type anchor for the hoodie",
+      "colourHex": "#36454f"
+    },
+    {
+      "id": "shirt-arrow-manhattan",
+      "styleId": 29976550,
+      "path": "shirts/arrow/arrow-pure-cotton-manhattan-slim-fit-opaque-striped-formal-shirt/29976550/buy",
+      "why": "owned \u2014 the shirting anchor",
+      "colourHex": "#0074D9"
+    },
+    {
+      "id": "shirt-arrow-textured",
+      "styleId": 34587983,
+      "path": "shirts/arrow/arrow-pure-cotton-striped-manhattan-slim-fit-formal-shirt/34587983/buy",
+      "why": "viewed \u2014 structure and surface, the axes shirting turns on",
+      "colourHex": "#a03245"
+    },
+    {
+      "id": "trackpants-adidas",
+      "styleId": 29564824,
+      "path": "track-pants/adidas/adidas-men-3-striped-logo-track-pants/29564824/buy",
+      "why": "cancelled order (A3)",
+      "colourHex": "#36454f"
+    },
+    {
+      "id": "kurta-libas-cotton",
+      "styleId": 33460560,
+      "path": "kurtas/libas/libas-woven-design-v-neck-pure-cotton-straight-kurta/33460560/buy",
+      "why": "bought for another profile (A5); viewing it as the main profile gives INVITE_NO_TYPE",
+      "colourHex": "#f2f2f2"
+    },
+    {
+      "id": "trimmer-philips",
+      "styleId": 27826428,
+      "path": "trimmer/philips/philips-bt330130-series-3000-beard-trimmer-with-lift--trim-technology---maroon/27826428/buy",
+      "why": "non-apparel \u2014 must be invisible to the engine (A6)",
+      "colourHex": "#b03060"
+    }
+  ]
+}

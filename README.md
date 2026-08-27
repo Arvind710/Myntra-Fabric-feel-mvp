@@ -22,6 +22,8 @@ npm run dev        # http://localhost:3000
 | `npm test` | Typecheck, then the unit evals, then the E2E evals |
 | `npm run test:unit` | Vitest — engine and token evals |
 | `npm run test:e2e` | Playwright — builds, serves on :3100, runs against it |
+| `npm run coverage` | Prints the coverage report — is every render state reachable from the seed data? |
+| `npm run fetch:catalogue` | Re-pulls the catalogue from Myntra. The only thing here that touches the network, run by hand |
 | `npm run lint` | ESLint |
 
 `npm run test:e2e` runs against a production build by default. To point it at the
@@ -40,7 +42,14 @@ app/            routes — the eleven screens
 components/     shell/ (Myntra chrome) · feature/ (the engine's UI) · primitives/
 lib/engine/     the feature. Pure, no React import, unit-testable in isolation
 lib/store/      session state
-data/           the mock world — products, orders, user
+lib/coverage.ts is every render state reachable from the seed data?
+data/
+  catalogue.generated.ts  what Myntra publishes. Fetched, frozen, never edited
+  fabric.ts               what the feature predicts. Authored, and says so
+  products.ts             the join between them — the seam is the pitch
+  orders.ts               the wardrobe
+  epoch.ts                every date is an offset from one fixed instant
+scripts/        fetch-catalogue.mjs · coverage.ts
 tests/unit/     Vitest
 tests/e2e/      Playwright
 ```
@@ -61,8 +70,8 @@ Each phase ends deployed, ends with its eval green, and is tagged — `p0-scaffo
 | Phase | State |
 |---|---|
 | P0 Scaffold and deployment pipeline | done — eval E0 green |
-| P1 Data model and seed catalogue | next |
-| P2 Engine and debug overlay | |
+| P1 Data model and seed catalogue | done — eval E1 green, 23/23 states reachable |
+| P2 Engine and debug overlay | next |
 | P3 PDP · Tier 1 · Tier 2 ★ | |
 | P4 The spine | |
 | P5 Breadth | |

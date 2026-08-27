@@ -8,9 +8,11 @@
     "start": "next start",
     "lint": "eslint",
     "typecheck": "tsc --noEmit",
-    "test": "npm run typecheck && npm run test:unit && npm run test:e2e",
+    "test": "npm run typecheck && npm run coverage && npm run test:unit && npm run test:e2e",
     "test:unit": "vitest run",
-    "test:e2e": "playwright test"
+    "test:e2e": "playwright test",
+    "coverage": "tsx scripts/coverage.ts",
+    "fetch:catalogue": "node scripts/fetch-catalogue.mjs"
   },
   "dependencies": {
     "next": "16.3.3",
@@ -30,6 +32,7 @@
     "eslint-config-next": "16.3.3",
     "jsdom": "^30.0.1",
     "tailwindcss": "^4",
+    "tsx": "^4.23.12",
     "typescript": "^5",
     "vitest": "^4.1.11"
   },
