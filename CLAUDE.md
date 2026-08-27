@@ -34,7 +34,7 @@ tagged.
 | P0 scaffold + pipeline | done, tagged `p0-scaffold`, eval E0 green |
 | P1 data + catalogue | done, tagged `p1-data`, eval E1 green, coverage 23/23 |
 | P2 engine + `?debug=1` overlay | done, tagged `p2-engine`, eval E2 green, sweep 47/47 clean |
-| P3 PDP + Tier 1 + Tier 2 | **built, eval E3 automated half green** — 116 unit, 52 browser. The human half of E3 (sweep R1/R3/R4, §6.2, §6.4 squint) is not done. Not committed, tagged or pushed |
+| P3 PDP + Tier 1 + Tier 2 | done, tagged `p3-demoable`, deployed. Eval E3's automated half green — 120 unit, 56 browser, run against production. Its human half (sweep R3/R4 in situ, §6.2 line-by-line, §6.4 squint) is graded once, provisionally |
 | P4 spine | not started — next up |
 | P5–P7 | not started |
 
