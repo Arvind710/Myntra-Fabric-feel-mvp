@@ -17,6 +17,7 @@
 
 import { checkVerdict, type Violation } from "./content-rules";
 import { evaluate, monthOf, shortName, wardrobe } from "./engine";
+import { headline } from "./tier2";
 import type { EngineResult, RenderState } from "./engine/types";
 import { ORDERS } from "@/data/orders";
 import { PRODUCTS } from "@/data/products";
@@ -137,6 +138,7 @@ function rowLine(row: SweepRow): string {
     result.anchor ? cell(result.anchor.label) : "—",
     row.isDefault ? "default" : "switched",
     `\`${result.state}\``,
+    cell(headline(result)),
     cell(result.sentence),
     result.axesUsed.length ? result.axesUsed.join(", ") : "—",
     result.confidence ?? "—",
@@ -198,8 +200,8 @@ export function formatSweep(rows: SweepRow[]): string {
       "",
       `Wardrobe: ${describeWardrobe(profile)}`,
       "",
-      "| Product | Anchor | Pick | State | Sentence | Axes | Confidence | Gate | Rules |",
-      "|---|---|---|---|---|---|---|---|---|",
+      "| Product | Anchor | Pick | State | Tier 1 | Tier 2 | Axes | Confidence | Gate | Rules |",
+      "|---|---|---|---|---|---|---|---|---|---|",
       ...forProfile.map(rowLine),
       "",
     );

@@ -1,17 +1,25 @@
 import { expect, test } from "@playwright/test";
 import { evaluate } from "../../lib/engine";
+import { headline } from "../../lib/tier2";
 import { ORDERS } from "../../data/orders";
 import { PRODUCTS } from "../../data/products";
+import { shortName } from "../../lib/engine";
 import { DEFAULT_PROFILE_ID } from "../../data/user";
 
 /**
  * Eval E2, browser half (`implementationplan.md` §5).
  *
  * The engine's own correctness is asserted in `tests/unit/engine.test.ts`, where
- * it is cheap. What can only be checked here is that the sentence the engine
- * produces is the sentence the page actually renders, that every garment in the
+ * it is cheap. What can only be checked here is that the words the engine
+ * produces are the words the page actually renders, that every garment in the
  * catalogue resolves to a working URL, and that the overlay stays behind its
  * flag.
+ *
+ * **Tier 1 renders `headline()`, not `result.sentence`** — the two-line form
+ * `edgecase.md` §6.4 requires, with the anchor collapsed to its possessive short
+ * name and only the lead claim kept. The full sentence is what Tier 2 opens
+ * with. Both derive from one claims array, so this still asserts that what is on
+ * screen came from the engine and not from a second copy of the verdict.
  */
 
 test.describe("E2 · every garment resolves, and says what the engine says", () => {
@@ -32,7 +40,7 @@ test.describe("E2 · every garment resolves, and says what the engine says", () 
       });
 
       if (result.sentence) {
-        await expect(page.getByTestId("engine-sentence")).toHaveText(result.sentence);
+        await expect(page.getByTestId("engine-sentence")).toHaveText(headline(result)!);
       } else {
         // Abstention is absence. It has to be indistinguishable from restraint,
         // because it *is* restraint (`edgecase.md` §9).
@@ -82,10 +90,10 @@ test.describe("E2 · switching the anchor regenerates the sentence", () => {
 
     const rendered = page.getByTestId("engine-sentence");
     await page.goto("/p/jeans-roadster-slim?debug=1");
-    await expect(rendered).toHaveText(base.sentence!);
+    await expect(rendered).toHaveText(headline(base)!);
 
     await page.getByRole("link", { name: "switch · stale" }).click();
-    await expect(rendered).not.toHaveText(base.sentence!);
-    await expect(rendered).toContainText(stale.phrase);
+    await expect(rendered).not.toHaveText(headline(base)!);
+    await expect(rendered).toContainText(shortName(stale.product));
   });
 });

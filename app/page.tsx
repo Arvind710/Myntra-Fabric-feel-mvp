@@ -16,8 +16,8 @@ const PHASES = [
   { id: "P0", label: "Scaffold and deployment pipeline", state: "done" },
   { id: "P1", label: "Data model and seed catalogue", state: "done" },
   { id: "P2", label: "The engine and the debug overlay", state: "done" },
-  { id: "P3", label: "PDP · Tier 1 · Tier 2", state: "building" },
-  { id: "P4", label: "The spine — home to checkout to orders", state: "pending" },
+  { id: "P3", label: "PDP · Tier 1 · Tier 2", state: "done" },
+  { id: "P4", label: "The spine — home to checkout to orders", state: "building" },
   { id: "P5", label: "Breadth", state: "pending" },
   { id: "P6", label: "Hardening", state: "pending" },
   { id: "P7", label: "Rehearsal and release", state: "pending" },
@@ -27,11 +27,12 @@ export default function HomePage() {
   return (
     <main className="scaffold">
       <p className="scaffold-kicker">Feels Like</p>
-      <h1 className="scaffold-title">Scaffold is live.</h1>
+      <h1 className="scaffold-title">The PDP is live.</h1>
       <p className="scaffold-note">
-        The pipeline works, the mock world exists — 15 real Myntra garments and a
-        wardrobe that straddles the memory horizon — and the engine now answers
-        for every one of them. The screens themselves arrive at P3.
+        Every garment below opens a real product page — Myntra&rsquo;s widget list
+        in its captured order, with one new widget in the size block. Tap
+        <em> Why this feel?</em> for the explainer sheet. The rest of the app —
+        home, bag, orders, wishlist — arrives at P4.
       </p>
 
       <h2 className="scaffold-subhead">The engine, garment by garment</h2>

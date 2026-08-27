@@ -96,3 +96,33 @@ export function checkVerdict(result: EngineResult, product: Product): Violation[
 
   return violations;
 }
+
+/**
+ * The same rules over any other generated string — Tier 2's prose paragraph and
+ * its evidence rows (`architectureplan.md` §8.2).
+ *
+ * `checkVerdict` covers the one sentence Tier 1 renders, but the sheet puts
+ * several more paragraphs of generated English in front of the same reader, and
+ * a banned evaluative is no less banned for being two taps deep. Only the rules
+ * that are properties of the *text* apply here; claim count, the confidence
+ * floor and "name the anchor" are properties of the result and stay above.
+ */
+export function checkProse(text: string, label = "prose"): Violation[] {
+  const violations: Violation[] = [];
+  const fail = (rule: string, detail: string) =>
+    violations.push({ rule, detail: `${label}: ${detail}` });
+
+  const evaluative = text.match(EVALUATIVES);
+  if (evaluative) fail("banned evaluative", `"${evaluative[0]}"`);
+
+  const absolute = text.match(ABSOLUTE_TERMS) ?? text.match(ABSOLUTE_UNITS);
+  if (absolute) fail("banned absolute", `"${absolute[0]}"`);
+
+  const body = text.match(BODY_REFERENCE);
+  if (body) fail("body reference", `"${body[0]}"`);
+
+  const durability = text.match(DURABILITY);
+  if (durability) fail("durability claim", `"${durability[0]}"`);
+
+  return violations;
+}

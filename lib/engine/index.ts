@@ -228,6 +228,6 @@ export * from "./types";
 export { usableAxes, isEligible } from "./eligibility";
 export { wardrobe, anchorCandidates, selectAnchor } from "./anchor";
 export { axisDeltas, colourDelta, comparableAxes, similarity } from "./deltas";
-export { buildVerdict, colourPhrase } from "./verdict";
+export { buildVerdict, colourPhrase, axisClaim, claimsPhrase } from "./verdict";
 export { gate } from "./gate";
 export { shortName, monthOf, formatPercent, formatMultiple } from "./language";

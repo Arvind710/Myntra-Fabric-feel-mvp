@@ -36,69 +36,69 @@ this project exists to avoid (`evals.md` §5.2).
 
 Wardrobe: Arrow shirt (December 2025) · Flying Machine jeans (June 2024) · HRX sweatshirt (November 2025) · HRX tee (February) · Levis 511 jeans (April) · Levis 511 jeans (June 2025)
 
-| Product | Anchor | Pick | State | Sentence | Axes | Confidence | Gate | Rules |
-|---|---|---|---|---|---|---|---|---|
-| `jeans-roadster-slim` | Levis 511 jeans · April | default | `VERDICT_CONTRAST` | 20% lighter than the Levis 511 jeans you've bought twice, with twice the stretch. | weight, stretch | high | contrast: gate: all four conditions hold | ✅ |
-| `jeans-roadster-slim` | Flying Machine jeans · June 2024 | switched | `VERDICT_CONTRAST` | 25% lighter than the Flying Machine jeans you bought in June 2024, with 2.5 times the stretch. | weight, stretch | high | contrast: gate: all four conditions hold | ✅ |
-| `jeans-levis-511` | — | default | `OWNED` | You already own this in 32, bought in April. | — | — | owned: order o-002 | ✅ |
-| `jeans-hrx-skinny` | Levis 511 jeans · April | default | `VERDICT_SIMILAR` | Almost exactly like the Levis 511 jeans you've bought twice. | — | — | similar: gate: all four conditions hold | ✅ |
-| `jeans-hrx-skinny` | Flying Machine jeans · June 2024 | switched | `VERDICT_SIMILAR` | Almost exactly like the Flying Machine jeans you bought in June 2024. | — | — | similar: gate: all four conditions hold | ✅ |
-| `jeans-flying-machine` | — | default | `OWNED` | You already own this in 32, bought in June 2024. | — | — | owned: order o-009 | ✅ |
-| `jeans-wrangler-relaxed` | — | default | `SILENT` | — | — | — | silent: 1 axis at medium or better, needs 2 | ✅ |
-| `tshirt-hrx-oversized` | HRX tee · February | default | `VERDICT_CAUTION` | Noticeably thinner and more see-through than the HRX tee you bought in February. | thickness, opacity | high | caution: gate: all four conditions hold | ✅ |
-| `tshirt-hrx-logo-navy` | — | default | `OWNED` | You already own this in M, bought in February. | — | — | owned: order o-003 | ✅ |
-| `tshirt-hrx-logo-green` | HRX tee · February | default | `VERDICT_CONTRAST` | Same cloth as the HRX tee you bought in February, in green rather than navy blue. | colour | high | colour-only: gate: all four conditions hold | ✅ |
-| `hoodie-puma` | HRX sweatshirt · November 2025 | default | `VERDICT_CONTRAST` | 25% heavier than the HRX sweatshirt you bought in November 2025, and 25% thicker. | weight, thickness | medium | contrast: gate: all four conditions hold | ✅ |
-| `sweatshirt-hrx-hooded` | — | default | `OWNED` | You already own this in L, bought in November 2025. | — | — | owned: order o-004 | ✅ |
-| `shirt-arrow-manhattan` | — | default | `OWNED` | You already own this in 40, bought in December 2025. | — | — | owned: order o-005 | ✅ |
-| `shirt-arrow-textured` | Arrow shirt · December 2025 | default | `VERDICT_CONTRAST` | Stiffer than the Arrow shirt you bought in December 2025, and more textured. | structure, surface | medium | contrast: gate: all four conditions hold | ✅ |
-| `trackpants-adidas` | — | default | `INVITE_NO_TYPE` | Own a pair of track pants? Tap it and we'll compare. | — | — | invite: nothing of a comparable garment type in the wardrobe | ✅ |
-| `kurta-libas-cotton` | — | default | `INVITE_NO_TYPE` | Own a kurta? Tap it and we'll compare. | — | — | invite: nothing of a comparable garment type in the wardrobe | ✅ |
-| `trimmer-philips` | — | default | `SILENT` | — | — | — | silent: 0 axis at medium or better, needs 2 | ✅ |
+| Product | Anchor | Pick | State | Tier 1 | Tier 2 | Axes | Confidence | Gate | Rules |
+|---|---|---|---|---|---|---|---|---|---|
+| `jeans-roadster-slim` | Levis 511 jeans · April | default | `VERDICT_CONTRAST` | 20% lighter than your Levis 511 jeans. | 20% lighter than the Levis 511 jeans you've bought twice, with twice the stretch. | weight, stretch | high | contrast: gate: all four conditions hold | ✅ |
+| `jeans-roadster-slim` | Flying Machine jeans · June 2024 | switched | `VERDICT_CONTRAST` | 25% lighter than your Flying Machine jeans. | 25% lighter than the Flying Machine jeans you bought in June 2024, with 2.5 times the stretch. | weight, stretch | high | contrast: gate: all four conditions hold | ✅ |
+| `jeans-levis-511` | — | default | `OWNED` | You already own this in 32, bought in April. | You already own this in 32, bought in April. | — | — | owned: order o-002 | ✅ |
+| `jeans-hrx-skinny` | Levis 511 jeans · April | default | `VERDICT_SIMILAR` | Almost exactly like your Levis 511 jeans. | Almost exactly like the Levis 511 jeans you've bought twice. | — | — | similar: gate: all four conditions hold | ✅ |
+| `jeans-hrx-skinny` | Flying Machine jeans · June 2024 | switched | `VERDICT_SIMILAR` | Almost exactly like your Flying Machine jeans. | Almost exactly like the Flying Machine jeans you bought in June 2024. | — | — | similar: gate: all four conditions hold | ✅ |
+| `jeans-flying-machine` | — | default | `OWNED` | You already own this in 32, bought in June 2024. | You already own this in 32, bought in June 2024. | — | — | owned: order o-009 | ✅ |
+| `jeans-wrangler-relaxed` | — | default | `SILENT` | — | — | — | — | silent: 1 axis at medium or better, needs 2 | ✅ |
+| `tshirt-hrx-oversized` | HRX tee · February | default | `VERDICT_CAUTION` | Noticeably thinner than your HRX tee. | Noticeably thinner and more see-through than the HRX tee you bought in February. | thickness, opacity | high | caution: gate: all four conditions hold | ✅ |
+| `tshirt-hrx-logo-navy` | — | default | `OWNED` | You already own this in M, bought in February. | You already own this in M, bought in February. | — | — | owned: order o-003 | ✅ |
+| `tshirt-hrx-logo-green` | HRX tee · February | default | `VERDICT_CONTRAST` | Same cloth as your HRX tee, in green rather than navy blue. | Same cloth as the HRX tee you bought in February, in green rather than navy blue. | colour | high | colour-only: gate: all four conditions hold | ✅ |
+| `hoodie-puma` | HRX sweatshirt · November 2025 | default | `VERDICT_CONTRAST` | 25% heavier than your HRX sweatshirt. | 25% heavier than the HRX sweatshirt you bought in November 2025, and 25% thicker. | weight, thickness | medium | contrast: gate: all four conditions hold | ✅ |
+| `sweatshirt-hrx-hooded` | — | default | `OWNED` | You already own this in L, bought in November 2025. | You already own this in L, bought in November 2025. | — | — | owned: order o-004 | ✅ |
+| `shirt-arrow-manhattan` | — | default | `OWNED` | You already own this in 40, bought in December 2025. | You already own this in 40, bought in December 2025. | — | — | owned: order o-005 | ✅ |
+| `shirt-arrow-textured` | Arrow shirt · December 2025 | default | `VERDICT_CONTRAST` | Stiffer than your Arrow shirt. | Stiffer than the Arrow shirt you bought in December 2025, and more textured. | structure, surface | medium | contrast: gate: all four conditions hold | ✅ |
+| `trackpants-adidas` | — | default | `INVITE_NO_TYPE` | Own a pair of track pants? Tap it and we'll compare. | Own a pair of track pants? Tap it and we'll compare. | — | — | invite: nothing of a comparable garment type in the wardrobe | ✅ |
+| `kurta-libas-cotton` | — | default | `INVITE_NO_TYPE` | Own a kurta? Tap it and we'll compare. | Own a kurta? Tap it and we'll compare. | — | — | invite: nothing of a comparable garment type in the wardrobe | ✅ |
+| `trimmer-philips` | — | default | `SILENT` | — | — | — | — | silent: 0 axis at medium or better, needs 2 | ✅ |
 
 ## Amma
 
 Wardrobe: Libas kurta (January)
 
-| Product | Anchor | Pick | State | Sentence | Axes | Confidence | Gate | Rules |
-|---|---|---|---|---|---|---|---|---|
-| `jeans-roadster-slim` | — | default | `INVITE_NO_TYPE` | Own a pair of jeans? Tap it and we'll compare. | — | — | invite: nothing of a comparable garment type in the wardrobe | ✅ |
-| `jeans-levis-511` | — | default | `INVITE_NO_TYPE` | Own a pair of jeans? Tap it and we'll compare. | — | — | invite: nothing of a comparable garment type in the wardrobe | ✅ |
-| `jeans-hrx-skinny` | — | default | `INVITE_NO_TYPE` | Own a pair of jeans? Tap it and we'll compare. | — | — | invite: nothing of a comparable garment type in the wardrobe | ✅ |
-| `jeans-flying-machine` | — | default | `INVITE_NO_TYPE` | Own a pair of jeans? Tap it and we'll compare. | — | — | invite: nothing of a comparable garment type in the wardrobe | ✅ |
-| `jeans-wrangler-relaxed` | — | default | `SILENT` | — | — | — | silent: 1 axis at medium or better, needs 2 | ✅ |
-| `tshirt-hrx-oversized` | — | default | `INVITE_NO_TYPE` | Own a T-shirt? Tap it and we'll compare. | — | — | invite: nothing of a comparable garment type in the wardrobe | ✅ |
-| `tshirt-hrx-logo-navy` | — | default | `INVITE_NO_TYPE` | Own a T-shirt? Tap it and we'll compare. | — | — | invite: nothing of a comparable garment type in the wardrobe | ✅ |
-| `tshirt-hrx-logo-green` | — | default | `INVITE_NO_TYPE` | Own a T-shirt? Tap it and we'll compare. | — | — | invite: nothing of a comparable garment type in the wardrobe | ✅ |
-| `hoodie-puma` | — | default | `INVITE_NO_TYPE` | Own a hoodie? Tap it and we'll compare. | — | — | invite: nothing of a comparable garment type in the wardrobe | ✅ |
-| `sweatshirt-hrx-hooded` | — | default | `INVITE_NO_TYPE` | Own a sweatshirt? Tap it and we'll compare. | — | — | invite: nothing of a comparable garment type in the wardrobe | ✅ |
-| `shirt-arrow-manhattan` | — | default | `INVITE_NO_TYPE` | Own a shirt? Tap it and we'll compare. | — | — | invite: nothing of a comparable garment type in the wardrobe | ✅ |
-| `shirt-arrow-textured` | — | default | `INVITE_NO_TYPE` | Own a shirt? Tap it and we'll compare. | — | — | invite: nothing of a comparable garment type in the wardrobe | ✅ |
-| `trackpants-adidas` | — | default | `INVITE_NO_TYPE` | Own a pair of track pants? Tap it and we'll compare. | — | — | invite: nothing of a comparable garment type in the wardrobe | ✅ |
-| `kurta-libas-cotton` | — | default | `OWNED` | You already own this in L, bought in January. | — | — | owned: order o-010 | ✅ |
-| `trimmer-philips` | — | default | `SILENT` | — | — | — | silent: 0 axis at medium or better, needs 2 | ✅ |
+| Product | Anchor | Pick | State | Tier 1 | Tier 2 | Axes | Confidence | Gate | Rules |
+|---|---|---|---|---|---|---|---|---|---|
+| `jeans-roadster-slim` | — | default | `INVITE_NO_TYPE` | Own a pair of jeans? Tap it and we'll compare. | Own a pair of jeans? Tap it and we'll compare. | — | — | invite: nothing of a comparable garment type in the wardrobe | ✅ |
+| `jeans-levis-511` | — | default | `INVITE_NO_TYPE` | Own a pair of jeans? Tap it and we'll compare. | Own a pair of jeans? Tap it and we'll compare. | — | — | invite: nothing of a comparable garment type in the wardrobe | ✅ |
+| `jeans-hrx-skinny` | — | default | `INVITE_NO_TYPE` | Own a pair of jeans? Tap it and we'll compare. | Own a pair of jeans? Tap it and we'll compare. | — | — | invite: nothing of a comparable garment type in the wardrobe | ✅ |
+| `jeans-flying-machine` | — | default | `INVITE_NO_TYPE` | Own a pair of jeans? Tap it and we'll compare. | Own a pair of jeans? Tap it and we'll compare. | — | — | invite: nothing of a comparable garment type in the wardrobe | ✅ |
+| `jeans-wrangler-relaxed` | — | default | `SILENT` | — | — | — | — | silent: 1 axis at medium or better, needs 2 | ✅ |
+| `tshirt-hrx-oversized` | — | default | `INVITE_NO_TYPE` | Own a T-shirt? Tap it and we'll compare. | Own a T-shirt? Tap it and we'll compare. | — | — | invite: nothing of a comparable garment type in the wardrobe | ✅ |
+| `tshirt-hrx-logo-navy` | — | default | `INVITE_NO_TYPE` | Own a T-shirt? Tap it and we'll compare. | Own a T-shirt? Tap it and we'll compare. | — | — | invite: nothing of a comparable garment type in the wardrobe | ✅ |
+| `tshirt-hrx-logo-green` | — | default | `INVITE_NO_TYPE` | Own a T-shirt? Tap it and we'll compare. | Own a T-shirt? Tap it and we'll compare. | — | — | invite: nothing of a comparable garment type in the wardrobe | ✅ |
+| `hoodie-puma` | — | default | `INVITE_NO_TYPE` | Own a hoodie? Tap it and we'll compare. | Own a hoodie? Tap it and we'll compare. | — | — | invite: nothing of a comparable garment type in the wardrobe | ✅ |
+| `sweatshirt-hrx-hooded` | — | default | `INVITE_NO_TYPE` | Own a sweatshirt? Tap it and we'll compare. | Own a sweatshirt? Tap it and we'll compare. | — | — | invite: nothing of a comparable garment type in the wardrobe | ✅ |
+| `shirt-arrow-manhattan` | — | default | `INVITE_NO_TYPE` | Own a shirt? Tap it and we'll compare. | Own a shirt? Tap it and we'll compare. | — | — | invite: nothing of a comparable garment type in the wardrobe | ✅ |
+| `shirt-arrow-textured` | — | default | `INVITE_NO_TYPE` | Own a shirt? Tap it and we'll compare. | Own a shirt? Tap it and we'll compare. | — | — | invite: nothing of a comparable garment type in the wardrobe | ✅ |
+| `trackpants-adidas` | — | default | `INVITE_NO_TYPE` | Own a pair of track pants? Tap it and we'll compare. | Own a pair of track pants? Tap it and we'll compare. | — | — | invite: nothing of a comparable garment type in the wardrobe | ✅ |
+| `kurta-libas-cotton` | — | default | `OWNED` | You already own this in L, bought in January. | You already own this in L, bought in January. | — | — | owned: order o-010 | ✅ |
+| `trimmer-philips` | — | default | `SILENT` | — | — | — | — | silent: 0 axis at medium or better, needs 2 | ✅ |
 
 ## Ananya
 
 Wardrobe: nothing eligible
 
-| Product | Anchor | Pick | State | Sentence | Axes | Confidence | Gate | Rules |
-|---|---|---|---|---|---|---|---|---|
-| `jeans-roadster-slim` | — | default | `INVITE_NO_HISTORY` | Tell us what you already own and we'll compare the feel. | — | — | invite: no eligible orders for this profile | ✅ |
-| `jeans-levis-511` | — | default | `INVITE_NO_HISTORY` | Tell us what you already own and we'll compare the feel. | — | — | invite: no eligible orders for this profile | ✅ |
-| `jeans-hrx-skinny` | — | default | `INVITE_NO_HISTORY` | Tell us what you already own and we'll compare the feel. | — | — | invite: no eligible orders for this profile | ✅ |
-| `jeans-flying-machine` | — | default | `INVITE_NO_HISTORY` | Tell us what you already own and we'll compare the feel. | — | — | invite: no eligible orders for this profile | ✅ |
-| `jeans-wrangler-relaxed` | — | default | `SILENT` | — | — | — | silent: 1 axis at medium or better, needs 2 | ✅ |
-| `tshirt-hrx-oversized` | — | default | `INVITE_NO_HISTORY` | Tell us what you already own and we'll compare the feel. | — | — | invite: no eligible orders for this profile | ✅ |
-| `tshirt-hrx-logo-navy` | — | default | `INVITE_NO_HISTORY` | Tell us what you already own and we'll compare the feel. | — | — | invite: no eligible orders for this profile | ✅ |
-| `tshirt-hrx-logo-green` | — | default | `INVITE_NO_HISTORY` | Tell us what you already own and we'll compare the feel. | — | — | invite: no eligible orders for this profile | ✅ |
-| `hoodie-puma` | — | default | `INVITE_NO_HISTORY` | Tell us what you already own and we'll compare the feel. | — | — | invite: no eligible orders for this profile | ✅ |
-| `sweatshirt-hrx-hooded` | — | default | `INVITE_NO_HISTORY` | Tell us what you already own and we'll compare the feel. | — | — | invite: no eligible orders for this profile | ✅ |
-| `shirt-arrow-manhattan` | — | default | `INVITE_NO_HISTORY` | Tell us what you already own and we'll compare the feel. | — | — | invite: no eligible orders for this profile | ✅ |
-| `shirt-arrow-textured` | — | default | `INVITE_NO_HISTORY` | Tell us what you already own and we'll compare the feel. | — | — | invite: no eligible orders for this profile | ✅ |
-| `trackpants-adidas` | — | default | `INVITE_NO_HISTORY` | Tell us what you already own and we'll compare the feel. | — | — | invite: no eligible orders for this profile | ✅ |
-| `kurta-libas-cotton` | — | default | `INVITE_NO_HISTORY` | Tell us what you already own and we'll compare the feel. | — | — | invite: no eligible orders for this profile | ✅ |
-| `trimmer-philips` | — | default | `SILENT` | — | — | — | silent: 0 axis at medium or better, needs 2 | ✅ |
+| Product | Anchor | Pick | State | Tier 1 | Tier 2 | Axes | Confidence | Gate | Rules |
+|---|---|---|---|---|---|---|---|---|---|
+| `jeans-roadster-slim` | — | default | `INVITE_NO_HISTORY` | Tell us what you already own and we'll compare the feel. | Tell us what you already own and we'll compare the feel. | — | — | invite: no eligible orders for this profile | ✅ |
+| `jeans-levis-511` | — | default | `INVITE_NO_HISTORY` | Tell us what you already own and we'll compare the feel. | Tell us what you already own and we'll compare the feel. | — | — | invite: no eligible orders for this profile | ✅ |
+| `jeans-hrx-skinny` | — | default | `INVITE_NO_HISTORY` | Tell us what you already own and we'll compare the feel. | Tell us what you already own and we'll compare the feel. | — | — | invite: no eligible orders for this profile | ✅ |
+| `jeans-flying-machine` | — | default | `INVITE_NO_HISTORY` | Tell us what you already own and we'll compare the feel. | Tell us what you already own and we'll compare the feel. | — | — | invite: no eligible orders for this profile | ✅ |
+| `jeans-wrangler-relaxed` | — | default | `SILENT` | — | — | — | — | silent: 1 axis at medium or better, needs 2 | ✅ |
+| `tshirt-hrx-oversized` | — | default | `INVITE_NO_HISTORY` | Tell us what you already own and we'll compare the feel. | Tell us what you already own and we'll compare the feel. | — | — | invite: no eligible orders for this profile | ✅ |
+| `tshirt-hrx-logo-navy` | — | default | `INVITE_NO_HISTORY` | Tell us what you already own and we'll compare the feel. | Tell us what you already own and we'll compare the feel. | — | — | invite: no eligible orders for this profile | ✅ |
+| `tshirt-hrx-logo-green` | — | default | `INVITE_NO_HISTORY` | Tell us what you already own and we'll compare the feel. | Tell us what you already own and we'll compare the feel. | — | — | invite: no eligible orders for this profile | ✅ |
+| `hoodie-puma` | — | default | `INVITE_NO_HISTORY` | Tell us what you already own and we'll compare the feel. | Tell us what you already own and we'll compare the feel. | — | — | invite: no eligible orders for this profile | ✅ |
+| `sweatshirt-hrx-hooded` | — | default | `INVITE_NO_HISTORY` | Tell us what you already own and we'll compare the feel. | Tell us what you already own and we'll compare the feel. | — | — | invite: no eligible orders for this profile | ✅ |
+| `shirt-arrow-manhattan` | — | default | `INVITE_NO_HISTORY` | Tell us what you already own and we'll compare the feel. | Tell us what you already own and we'll compare the feel. | — | — | invite: no eligible orders for this profile | ✅ |
+| `shirt-arrow-textured` | — | default | `INVITE_NO_HISTORY` | Tell us what you already own and we'll compare the feel. | Tell us what you already own and we'll compare the feel. | — | — | invite: no eligible orders for this profile | ✅ |
+| `trackpants-adidas` | — | default | `INVITE_NO_HISTORY` | Tell us what you already own and we'll compare the feel. | Tell us what you already own and we'll compare the feel. | — | — | invite: no eligible orders for this profile | ✅ |
+| `kurta-libas-cotton` | — | default | `INVITE_NO_HISTORY` | Tell us what you already own and we'll compare the feel. | Tell us what you already own and we'll compare the feel. | — | — | invite: no eligible orders for this profile | ✅ |
+| `trimmer-philips` | — | default | `SILENT` | — | — | — | — | silent: 0 axis at medium or better, needs 2 | ✅ |
 
 ## Dropped axes
 

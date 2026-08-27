@@ -34,8 +34,9 @@ tagged.
 | P0 scaffold + pipeline | done, tagged `p0-scaffold`, eval E0 green |
 | P1 data + catalogue | done, tagged `p1-data`, eval E1 green, coverage 23/23 |
 | P2 engine + `?debug=1` overlay | done, tagged `p2-engine`, eval E2 green, sweep 47/47 clean |
-| P3 PDP + Tier 1 + Tier 2 | not started — next up, and the phase that makes it demo-able |
-| P4–P7 | not started |
+| P3 PDP + Tier 1 + Tier 2 | **built, eval E3 automated half green** — 116 unit, 52 browser. The human half of E3 (sweep R1/R3/R4, §6.2, §6.4 squint) is not done. Not committed, tagged or pushed |
+| P4 spine | not started — next up |
+| P5–P7 | not started |
 
 ## Stack and commands
 
@@ -76,8 +77,15 @@ anchor and every candidate, all deltas, and a trace the overlay prints.
 
 Read it as a pipeline: `eligibility` → `anchor` → `deltas` → `verdict` → `gate`,
 with `language.ts` holding the naming and number rules and `lib/config.ts`
-holding every tunable. The PDP at `/p/[productId]` is a **stub** — it exists so
-the overlay has a host, and P3 replaces it wholesale.
+holding every tunable. The PDP at `/p/[productId]` is the real screen as of P3.
+
+**The engine runs in the browser on the PDP.** `evaluate()` is called inside
+`components/feature/FeelsLike.tsx`, on the server for the first paint and in the
+client on every switch, because the anchor switcher has to regenerate the
+sentence *with the sheet still open* — a round trip would either close the sheet
+or leave the old words up while the new ones arrive. Purity is what makes that
+free. There is exactly one copy of the verdict in the tree, so the stale-sentence
+bug is unrepresentable rather than merely tested for.
 
 ## Decisions made during the build, beyond the planning docs
 
@@ -136,6 +144,111 @@ the overlay has a host, and P3 replaces it wholesale.
   document's own model sentences are *"the Levi's 501 you bought in March"*. What
   is banned is the body, so `lib/content-rules.ts` checks the phrases (`your
   size`, `fits you`, `your shape`) and the "name the anchor" rule stands.
+
+### From P3
+
+- **Tier 1 renders *below* the size chips — settled 27 Aug.** Three documents
+  disagreed and it took reading all of them to see it. `context.md` §2.1, the
+  decisions register, says *"Sits under the size chips"*. `architectureplan.md`
+  §8.1 and `evals.md` §6.3 both say *between `Select Size` and the chips*.
+  `reference-capture.md` §22 settles it in favour of the first: Myntra puts its
+  **invitation** above the chips (State A) and its **verdict** below them
+  (State B, `We Suggest Size XS`), and what we render is a verdict. So the two
+  later documents drifted from §2.1 and the build now matches §2.1 and the
+  capture. **If either of those two is ever edited, edit them to say "below".**
+  The one place ours still departs from the capture: the lower card renders with
+  or without a size selected, because fabric does not vary by size (§8.1) — in
+  the real app that slot is empty until a chip is chosen.
+- **Tier 1 shows the two-line form, not the engine's full sentence**
+  (`edgecase.md` §6.4, `headline()` in `lib/tier2.ts`). The rule is *"wraps to a
+  maximum of two lines, then truncates the anchor phrase, never the verdict"*,
+  and the full sentence broke it on every garment — three lines at 390px, four
+  at 375. So the anchor collapses to its possessive short form (*"your Levis 511
+  jeans"*, which is how §8.1 draws this line and how `problemstatement.md`
+  writes its headline example) and only the lead claim survives. **The verdict
+  clause is never touched.** Applied unconditionally rather than on overflow:
+  measurement showed keeping the second claim still overflows on three of four
+  shapes, and a cascade that fires almost every time is a constant wearing a
+  condition. The second claim is not lost — it opens Tier 2 and is a bar and an
+  evidence row inside it. `evals/sweep.md` now prints both columns, `Tier 1` and
+  `Tier 2`, because both are read by somebody. An E3 browser check asserts two
+  lines at most on every garment.
+- **Tier 1's grey sub-line carries the date, not the anchor's name.** Once the
+  line above names the garment, restating it is noise; the date is the one thing
+  the collapsed form drops, it is what makes the claim checkable against the
+  order history, and on a repeat purchase (*"you've bought twice"*) it is the
+  only place a date appears at all.
+- **`MAX_ROWS = 3`, and colour is one of the three.** `architectureplan.md`
+  §8.2's worked example draws two bars and a colour row and calls it three, so
+  when colour is live the fabric axes get two slots. The chart and the evidence
+  list are generated from the same set and can never disagree about what was
+  compared.
+- **`BAR_FULL_SCALE = 4` in `lib/config.ts` is what makes "never normalised"
+  checkable.** Four times an axis's legibility floor fills the half-track, on
+  every garment, always. Both the unit eval and the browser eval compute the
+  expected bar length from the delta alone and demand the rendered pixels match,
+  so a chart that ever rescales itself to what is on screen fails.
+- **The feature cannot take the route down.** Two guards, not one:
+  `safeEvaluate()` try/catches the engine (which a React boundary would not save
+  from a 500 on the server pass), and `FeatureBoundary` catches a component that
+  throws while rendering. Both end in the same place — the widget is absent, the
+  PDP is untouched. `?error=1` throws **after hydration** on purpose; throwing
+  during render 500s the route, which is the opposite of what E3 asserts. The
+  eval now checks the status code is 200.
+- **The content rules run over Tier 2's prose too** (`checkProse` in
+  `lib/content-rules.ts`), across every garment × every profile. It immediately
+  caught *"in the last 18 months"* tripping the durability ban on `\blasts?\b`.
+  The prose was reworded to *"in the past 18 months"* rather than the rule
+  carved into — a rule that is bluntly right stays blunt.
+- **Two switchers, one control.** Tier 2's top-right chip opens a menu with
+  `Comparing with` (wardrobe garments) and `Shopping for` (profiles). `evals.md`
+  §6.3 requires the anchor switcher to *be* Myntra's profile control; putting
+  both lists in it also makes the DEMO-CRITICAL profile filter one tap away
+  instead of a URL parameter.
+- **Chrome the payload does not carry, derived rather than authored.** The bank
+  offer on the MEGA DEAL card is 7.5% of the listed price rounded to ₹10, so the
+  two numbers on that card can never contradict each other. The seller is the
+  brand, uppercased. The ratings breakdown is a fixed Gaussian around the
+  published average that sums to the published count — deterministic, and it
+  averages back to the real rating.
+- **`lib/listing.ts` strips the brand from the title.** Myntra's `name` repeats
+  the brand (*"The Roadster Lifestyle Co. Men Slim Fit…"* against a brand of
+  *"Roadster"*) and the captured PDP does not print it twice. Two rules: drop a
+  literal brand prefix, else cut at the audience word.
+- **Every widget in §21 is now built, including the two UGC modules.** Arvind
+  called it on 27 Aug after I argued for cutting them. How they stand in:
+  - **`Style this Look`** needed nothing invented. Each look pairs the viewed
+    garment with a real item from our own fifteen, never of the same garment
+    type, and the footer totals the two actual prices. The only stand-in is the
+    hero shot: it is the viewed product's own primary image rather than a
+    composite of both pieces, because we cannot photograph an outfit we do not
+    own.
+  - **`Styling Ideas from Studio`** is the one deliberate departure from the
+    capture. The real module is creator UGC — the captured frame shows a named
+    private individual with a follower count — and inventing plausible creators
+    with plausible followings would be **fabricated social proof inside a pitch
+    artefact**. So the posts are attributed to **Myntra Studio itself**, a
+    first-party account rather than a person, and titled by the look. Layout,
+    strip, avatar ring, `SHOP ALL` and the product row are all faithful; only the
+    identity is institutional. Like counts derive from the product's rating
+    count, so they are deterministic. **If this is ever revisited, the line worth
+    holding is: no invented individuals.**
+  - Ratings & Reviews still renders the score and the breakdown but **no review
+    text and no customer photo strip**, for the same reason — those would be
+    invented testimony.
+- **The `Product Code` block is headed `More Information`**, not `Product
+  Details`. The build had the latter, which duplicated the content-group heading
+  two sections above; `reference-capture.md` §21 and IMG_0584 both say the
+  former. Found while building the UGC modules.
+- **`?debug=1` still escapes the device frame; the bottom sheet does not.** The
+  sheet reproduces the frame's geometry from the same tokens instead of putting a
+  transform on `.device-frame` — a transform there would trap the overlay inside
+  the phone, which is the opposite of what §14 wants.
+- **The tokens eval now discovers stylesheets rather than listing them**, and
+  also checks `.tsx`. Two documented exemptions: `components/pdp/icons.tsx` (the
+  Myntra wordmark is artwork, not a palette entry) and `debug-overlay.css`
+  (deliberately off-palette). `themeColor` in `layout.tsx` is pinned to
+  `--surface` by a test, because the metadata API cannot take a custom property.
 
 ## Open, unresolved
 

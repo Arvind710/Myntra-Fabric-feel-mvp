@@ -1,0 +1,1381 @@
+/*
+ * The PDP, in the captured order (`reference-capture.md` §21).
+ *
+ * Paired with components/pdp/*. Metrics are read off the 20 reference
+ * screenshots at 402pt device width and expressed against the 390px frame, so a
+ * chip that measures 51pt there is 50px here.
+ *
+ * **Every colour goes through a token.** Where the real app uses a tint that has
+ * no token — the pink ground behind the EXPRESS card, the lavender behind MEGA
+ * DEAL — it is mixed from one with `color-mix()` rather than pasted as a hex.
+ * That keeps `implementationplan.md` §3's one-file claim literally true: there is
+ * still exactly one place a colour can be corrected, and these follow it when it
+ * moves.
+ */
+
+.pdp {
+  background: var(--surface);
+  color: var(--text-primary);
+  padding-bottom: 40px;
+}
+
+/* Shared furniture ------------------------------------------------------ */
+
+.pdp-block {
+  padding: 22px 16px 0;
+}
+
+.pdp-h2 {
+  margin: 0;
+  font-size: 17px;
+  font-weight: var(--weight-bold);
+  color: var(--text-heading);
+}
+
+.pdp-h3 {
+  margin: 0;
+  font-size: 15px;
+  font-weight: var(--weight-regular);
+  color: var(--text-primary);
+}
+
+.pdp-h3 b {
+  font-weight: var(--weight-bold);
+  color: var(--text-heading);
+}
+
+.pdp-note {
+  margin: 8px 0 0;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--text-secondary);
+}
+
+.pdp-row-link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 14px;
+  padding: 12px 16px;
+  font-size: 14px;
+  color: var(--text-primary);
+}
+
+.pdp-row-link b {
+  font-weight: var(--weight-bold);
+  color: var(--text-heading);
+}
+
+/* Top bar --------------------------------------------------------------- */
+
+.pdp-top {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 7px 12px;
+  background: var(--surface);
+}
+
+.pdp-top-back,
+.pdp-top-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  position: relative;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--text-heading);
+  cursor: pointer;
+}
+
+.pdp-search {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: 1 1 auto;
+  min-width: 0;
+  height: 36px;
+  padding: 0 11px;
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  background: var(--surface);
+}
+
+.pdp-search-placeholder {
+  flex: 1 1 auto;
+  overflow: hidden;
+  font-size: 13px;
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+
+.pdp-search svg:last-child {
+  color: var(--grey-500);
+}
+
+/* The badge is commerce, so it is pink (`evals.md` §6.1). */
+.pdp-bag-count {
+  position: absolute;
+  top: -5px;
+  right: -6px;
+  min-width: 15px;
+  height: 15px;
+  padding: 0 3px;
+  border-radius: 8px;
+  font-size: 9px;
+  font-weight: var(--weight-bold);
+  line-height: 15px;
+  text-align: center;
+  color: var(--surface);
+  background: var(--myntra-pink);
+}
+
+/* Gallery --------------------------------------------------------------- */
+
+.gallery {
+  position: relative;
+  background: var(--background);
+}
+
+.gallery-track {
+  display: flex;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+
+.gallery-track::-webkit-scrollbar {
+  display: none;
+}
+
+.gallery-slide {
+  flex: 0 0 100%;
+  scroll-snap-align: start;
+  aspect-ratio: 3 / 4;
+}
+
+.gallery-slide img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/*
+ * "Rising Star" — violet, and Myntra's own use of it. The feature is not the
+ * only violet thing on this screen, and pretending otherwise would be a
+ * fidelity error, not a discipline one.
+ */
+.gallery-ribbon {
+  position: absolute;
+  top: 6px;
+  left: 0;
+  padding: 3px 14px 3px 8px;
+  font-size: 10px;
+  font-weight: var(--weight-bold);
+  color: var(--surface);
+  background: var(--violet);
+  clip-path: polygon(0 0, calc(100% - 7px) 0, 100% 50%, calc(100% - 7px) 100%, 0 100%);
+}
+
+.gallery-rating {
+  position: absolute;
+  right: 12px;
+  bottom: 12px;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 5px 9px;
+  border-radius: 4px;
+  font-size: 12px;
+  font-weight: var(--weight-bold);
+  color: var(--text-heading);
+  background: var(--surface);
+  box-shadow: 0 1px 4px var(--overlay-navy-faint);
+}
+
+.gallery-rating svg {
+  color: var(--success);
+}
+
+.gallery-rating-rule {
+  width: 1px;
+  height: 12px;
+  margin: 0 2px;
+  background: var(--border);
+}
+
+.gallery-rating {
+  color: var(--text-heading);
+}
+
+.gallery-progress {
+  overflow: hidden;
+  width: 144px;
+  height: 3px;
+  margin: 10px 0 0 16px;
+  border-radius: 2px;
+  background: var(--grey-200);
+}
+
+.gallery-progress-thumb {
+  display: block;
+  height: 100%;
+  border-radius: 2px;
+  background: var(--grey-500);
+  transition: transform 0.2s ease;
+}
+
+/* Action row ------------------------------------------------------------ */
+
+.action-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  padding: 12px 16px 10px;
+}
+
+.action-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 33px;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  background: var(--surface);
+  color: var(--text-heading);
+  cursor: pointer;
+}
+
+/* Wishlisting is commerce, not intelligence. */
+.action-btn-on {
+  color: var(--myntra-pink);
+}
+
+/* Title and price -------------------------------------------------------- */
+
+.pdp-title {
+  margin: 0;
+  padding: 0 16px;
+  font-size: 15px;
+  font-weight: var(--weight-regular);
+  line-height: 1.35;
+  color: var(--text-primary);
+}
+
+.pdp-title b {
+  font-weight: var(--weight-bold);
+  color: var(--text-heading);
+}
+
+.pdp-price {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 10px 16px 0;
+}
+
+.pdp-mrp {
+  order: 1;
+  font-size: 15px;
+  color: var(--text-muted);
+}
+
+.pdp-mrp s {
+  text-decoration-color: var(--text-muted);
+}
+
+.pdp-now {
+  order: 2;
+  margin-left: -2px;
+  font-size: 20px;
+  font-weight: var(--weight-bold);
+  color: var(--text-heading);
+}
+
+.pdp-off {
+  order: 3;
+  padding: 3px 12px 3px 8px;
+  font-size: 11px;
+  font-weight: var(--weight-bold);
+  color: var(--surface);
+  background: linear-gradient(
+    100deg,
+    color-mix(in srgb, var(--myntra-pink) 82%, var(--surface)),
+    var(--myntra-pink)
+  );
+  clip-path: polygon(0 0, calc(100% - 8px) 0, 100% 100%, 0 100%);
+}
+
+.pdp-brand-store {
+  order: 4;
+  margin-left: auto;
+  font-size: 13px;
+  font-weight: var(--weight-bold);
+  color: var(--text-heading);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* MEGA DEAL -------------------------------------------------------------- */
+
+.deal {
+  overflow: hidden;
+  margin: 14px 16px 0;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+
+.deal-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 10px 10px 12px;
+  background: color-mix(in srgb, var(--violet-card) 70%, var(--surface));
+}
+
+.mega-stamp {
+  display: flex;
+  flex: 0 0 auto;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 32px;
+  border-radius: 6px;
+  transform: rotate(-6deg);
+  font-size: 8px;
+  font-weight: var(--weight-bold);
+  line-height: 1.15;
+  letter-spacing: 0.02em;
+  color: var(--surface);
+  background: linear-gradient(140deg, var(--accent-orange), var(--myntra-pink));
+}
+
+.deal-price {
+  flex: 1 1 auto;
+  margin: 0;
+  font-size: 17px;
+  color: var(--text-heading);
+}
+
+.deal-price b {
+  font-weight: var(--weight-bold);
+  border-bottom: 2px solid var(--accent-orange);
+}
+
+.deal-extra {
+  flex: 0 0 auto;
+  padding: 7px 12px;
+  border-radius: 6px;
+  font-size: 13px;
+  font-weight: var(--weight-bold);
+  color: var(--surface);
+  background: var(--success);
+}
+
+.deal-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 12px;
+  background: var(--surface);
+  border-top: 1px solid var(--border);
+}
+
+.deal-with {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 14px;
+  color: var(--text-primary);
+}
+
+.deal-details {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  font-size: 14px;
+  font-weight: var(--weight-bold);
+  color: var(--myntra-pink);
+}
+
+/* Colour variants -------------------------------------------------------- */
+
+.colour-strip {
+  display: flex;
+  gap: 12px;
+  overflow-x: auto;
+  margin: 0 -16px;
+  padding: 12px 16px 6px;
+  scrollbar-width: none;
+}
+
+.colour-strip::-webkit-scrollbar {
+  display: none;
+}
+
+.colour-chip {
+  flex: 0 0 auto;
+  overflow: hidden;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  line-height: 0;
+}
+
+.colour-chip img {
+  display: block;
+  width: 60px;
+  height: 78px;
+  object-fit: cover;
+}
+
+/* Selected is pink — choosing a colourway is commerce, not a prediction. */
+.colour-chip-on {
+  border-radius: 8px;
+  border-color: transparent;
+  outline: 2px solid var(--myntra-pink);
+  outline-offset: 2px;
+}
+
+/* Size ------------------------------------------------------------------- */
+
+.size-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.size-chart {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 15px;
+  font-weight: var(--weight-bold);
+  color: var(--myntra-pink);
+}
+
+.size-chips {
+  display: flex;
+  gap: 10px;
+  overflow-x: auto;
+  margin: 0 -16px;
+  padding: 14px 16px 0;
+  scrollbar-width: none;
+}
+
+.size-chips::-webkit-scrollbar {
+  display: none;
+}
+
+.size-slot {
+  display: flex;
+  flex: 0 0 auto;
+  flex-direction: column;
+  align-items: center;
+}
+
+.size-chip {
+  position: relative;
+  width: 50px;
+  height: 50px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: var(--weight-bold);
+  color: var(--text-heading);
+  background: var(--surface);
+  cursor: pointer;
+}
+
+.size-chip[data-state="off"] {
+  color: var(--grey-300);
+  background: var(--background-alt);
+  cursor: default;
+}
+
+/* The strike, not a line-through: Myntra rules the whole chip, not the glyph. */
+.size-chip[data-state="off"]::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  right: 0;
+  left: 0;
+  height: 1px;
+  background: var(--grey-300);
+}
+
+/*
+ * Selected: dark navy fill with a lavender ring (`reference-capture.md` §22).
+ * The ring is the one violet thing on the size block that is *not* ours — it is
+ * Myntra's, and it is why the feature can sit here without looking bolted on.
+ */
+.size-chip[data-state="on"] {
+  border-color: transparent;
+  color: var(--surface);
+  background: var(--text-heading);
+  outline: 2px solid var(--violet-ring);
+  outline-offset: 3px;
+}
+
+.size-note {
+  min-height: 16px;
+  margin-top: 5px;
+  font-size: 11px;
+  font-weight: var(--weight-bold);
+  color: var(--accent-orange);
+}
+
+/* CTA -------------------------------------------------------------------- */
+
+/*
+ * `position: sticky; bottom: 0` reproduces the app's actual behaviour in one
+ * line: the pair floats above the fold until the page is scrolled to where it
+ * genuinely sits, then settles into the flow. Both states are in the capture —
+ * floating in §21's first frame, inline beneath the chips in the third.
+ */
+.cta {
+  position: sticky;
+  bottom: 0;
+  z-index: 5;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-top: 20px;
+  padding: 10px 16px;
+  background: var(--surface);
+  border-top: 1px solid var(--border);
+}
+
+.cta-buy,
+.cta-add {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: var(--tap-target-min);
+  border-radius: 4px;
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: var(--weight-bold);
+  cursor: pointer;
+}
+
+.cta-buy {
+  border: 1px solid var(--myntra-pink);
+  color: var(--myntra-pink);
+  background: var(--surface);
+}
+
+.cta-add {
+  border: 1px solid var(--myntra-pink);
+  color: var(--surface);
+  background: var(--myntra-pink);
+}
+
+/* Delivery --------------------------------------------------------------- */
+
+.address {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 12px;
+  padding: 12px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+}
+
+.address-who {
+  flex: 1 1 auto;
+  overflow: hidden;
+  font-size: 14px;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  color: var(--text-primary);
+}
+
+.address-who b {
+  font-weight: var(--weight-bold);
+  color: var(--text-heading);
+}
+
+.address-change {
+  flex: 0 0 auto;
+  font-size: 13px;
+  font-weight: var(--weight-bold);
+  color: var(--text-heading);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.express {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 12px;
+  padding: 12px;
+  border: 1px solid color-mix(in srgb, var(--myntra-pink) 22%, var(--surface));
+  border-radius: 6px;
+  background: color-mix(in srgb, var(--myntra-pink) 5%, var(--surface));
+}
+
+.express-tick {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  font-size: 12px;
+  color: var(--surface);
+  background: var(--myntra-pink);
+}
+
+.express-body {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.express-mark {
+  font-size: 11px;
+  font-style: italic;
+  font-weight: var(--weight-bold);
+  letter-spacing: 0.02em;
+  color: var(--myntra-pink);
+}
+
+.express-body b {
+  font-size: 15px;
+  font-weight: var(--weight-bold);
+  color: var(--text-heading);
+}
+
+.express-price {
+  display: flex;
+  flex: 0 0 auto;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 2px;
+  font-size: 13px;
+}
+
+.express-price s {
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+.express-price b {
+  font-weight: var(--weight-bold);
+  color: var(--text-heading);
+}
+
+/* Orange on a carousel-and-PDP surface, green only in the wishlist (§16). */
+.express-price em {
+  font-style: normal;
+  color: var(--discount-grid);
+}
+
+.service {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 18px;
+  color: var(--text-heading);
+}
+
+.service span {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.service b {
+  font-size: 15px;
+  font-weight: var(--weight-bold);
+  color: var(--text-heading);
+}
+
+.service i {
+  font-style: normal;
+  font-size: 13px;
+  color: var(--text-secondary);
+}
+
+.seller {
+  margin-top: 18px;
+}
+
+/* Content groups — one bordered card, three groups (`§21`) ---------------- */
+
+.details {
+  margin: 20px 16px 0;
+  padding: 18px 16px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+}
+
+.details-group + .details-group {
+  margin-top: 20px;
+}
+
+.details-line {
+  margin: 8px 0 0;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--text-primary);
+}
+
+/* Badges ----------------------------------------------------------------- */
+
+.badges {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  padding: 28px 16px 4px;
+  text-align: center;
+}
+
+.badge {
+  font-size: 15px;
+  font-weight: var(--weight-bold);
+  line-height: 1.3;
+  color: var(--myntra-pink);
+}
+
+.badge svg {
+  display: block;
+  margin: 0 auto 8px;
+}
+
+/* Recirculation ---------------------------------------------------------- */
+
+.strip {
+  display: flex;
+  gap: 12px;
+  overflow-x: auto;
+  margin: 0 -16px;
+  padding: 14px 16px 4px;
+  scrollbar-width: none;
+}
+
+.strip::-webkit-scrollbar {
+  display: none;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px 12px;
+  padding-top: 14px;
+}
+
+.mini {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  color: inherit;
+}
+
+.strip .mini {
+  flex: 0 0 132px;
+  width: 132px;
+}
+
+.mini-shot {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  border-radius: 4px;
+  background: var(--background);
+  line-height: 0;
+}
+
+.mini-shot img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+}
+
+.mini-rating {
+  position: absolute;
+  bottom: 6px;
+  left: 6px;
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 3px 6px;
+  border-radius: 3px;
+  font-size: 10px;
+  font-weight: var(--weight-bold);
+  line-height: 1;
+  color: var(--text-heading);
+  background: var(--surface);
+}
+
+.mini-rating svg {
+  color: var(--success);
+}
+
+.mini-rating-rule {
+  width: 1px;
+  height: 8px;
+  margin: 0 1px;
+  background: var(--border);
+}
+
+.mini-brand {
+  overflow: hidden;
+  margin-top: 8px;
+  font-size: 13px;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  font-weight: var(--weight-bold);
+  color: var(--text-heading);
+}
+
+.mini-name {
+  overflow: hidden;
+  font-size: 12px;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  color: var(--text-secondary);
+}
+
+.mini-price {
+  display: flex;
+  align-items: baseline;
+  gap: 5px;
+  margin-top: 5px;
+  font-size: 12px;
+}
+
+.mini-price b {
+  font-weight: var(--weight-bold);
+  color: var(--text-heading);
+}
+
+.mini-price s {
+  color: var(--text-muted);
+}
+
+.mini-price em {
+  font-style: normal;
+  color: var(--discount-grid);
+}
+
+.tabs {
+  display: flex;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.tab {
+  padding: 6px 12px;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  font-size: 12px;
+  color: var(--text-secondary);
+}
+
+.tab-on {
+  border-color: var(--text-heading);
+  font-weight: var(--weight-bold);
+  color: var(--text-heading);
+}
+
+/* Ratings ---------------------------------------------------------------- */
+
+.reviews {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  margin-top: 14px;
+}
+
+.reviews-score {
+  flex: 0 0 auto;
+  text-align: center;
+}
+
+.reviews-value {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin: 0;
+  font-size: 28px;
+  font-weight: var(--weight-bold);
+  color: var(--text-heading);
+}
+
+.reviews-value svg {
+  color: var(--success);
+}
+
+.reviews-count {
+  margin: 2px 0 0;
+  font-size: 11px;
+  color: var(--text-muted);
+}
+
+.reviews-bars {
+  flex: 1 1 auto;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.reviews-bars li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 11px;
+  color: var(--text-secondary);
+}
+
+.reviews-bar-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  width: 22px;
+  color: var(--text-secondary);
+}
+
+.reviews-bar {
+  flex: 1 1 auto;
+  overflow: hidden;
+  height: 4px;
+  border-radius: 2px;
+  background: var(--grey-200);
+}
+
+.reviews-bar-fill {
+  display: block;
+  height: 100%;
+}
+
+.reviews-bar-good {
+  background: var(--success);
+}
+
+.reviews-bar-fair {
+  background: var(--accent-amber);
+}
+
+.reviews-bar-poor {
+  background: var(--accent-orange);
+}
+
+.reviews-bar-count {
+  width: 34px;
+  text-align: right;
+  color: var(--text-muted);
+}
+
+/* Style this Look ------------------------------------------------------- */
+
+.look-tabs {
+  display: flex;
+  gap: 10px;
+  margin-top: 14px;
+}
+
+.look-tab {
+  padding: 9px 18px;
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  font-family: inherit;
+  font-size: 14px;
+  color: var(--text-heading);
+  background: var(--surface);
+  cursor: pointer;
+}
+
+/* Selecting a look is commerce, so the active pill is pink. */
+.look-tab[data-on="true"] {
+  border-color: var(--myntra-pink);
+  color: var(--myntra-pink);
+  background: color-mix(in srgb, var(--myntra-pink) 6%, var(--surface));
+}
+
+.look-card {
+  overflow: hidden;
+  margin-top: 14px;
+  border-radius: 8px;
+}
+
+.look-shot {
+  position: relative;
+  aspect-ratio: 3 / 4;
+  /* The captured shot sits on a warm studio ground rather than on white. */
+  background: color-mix(in srgb, var(--accent-amber) 14%, var(--surface));
+}
+
+.look-shot > img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.look-panel {
+  position: absolute;
+  top: 50%;
+  right: 8px;
+  width: 108px;
+  padding: 8px;
+  border-radius: 10px;
+  background: var(--surface);
+  transform: translateY(-50%);
+  box-shadow: 0 2px 10px var(--overlay-navy-faint);
+}
+
+.look-panel-head {
+  margin: 0 0 6px;
+  font-size: 10px;
+  line-height: 1.25;
+  text-align: center;
+  color: var(--text-muted);
+}
+
+.look-panel-head b {
+  display: block;
+  font-size: 12px;
+  font-weight: var(--weight-bold);
+  color: var(--text-heading);
+}
+
+.look-thumb {
+  position: relative;
+  overflow: hidden;
+  border-radius: 8px;
+  line-height: 0;
+}
+
+.look-thumb img {
+  display: block;
+  width: 100%;
+  height: 90px;
+  object-fit: cover;
+}
+
+.look-thumb-price {
+  position: absolute;
+  right: 0;
+  bottom: 14px;
+  left: 0;
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: 4px;
+  padding: 2px 4px;
+  font-size: 10px;
+  line-height: 1.3;
+  color: var(--surface);
+  background: var(--overlay-navy);
+}
+
+.look-thumb-price b {
+  font-weight: var(--weight-bold);
+}
+
+.look-thumb-brand {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  overflow: hidden;
+  padding: 1px 4px 3px;
+  font-size: 10px;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  text-align: center;
+  color: var(--surface);
+  background: var(--overlay-navy);
+}
+
+.look-thumb-this {
+  margin-top: 6px;
+}
+
+.look-thumb-mine {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  padding: 3px;
+  font-size: 10px;
+  font-weight: var(--weight-bold);
+  text-align: center;
+  color: var(--surface);
+  background: var(--success);
+}
+
+.look-dots {
+  display: flex;
+  gap: 4px;
+  justify-content: center;
+  margin: 6px 0;
+}
+
+.look-dots span {
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--grey-300);
+}
+
+.look-dots span[data-on="true"] {
+  background: var(--myntra-pink);
+}
+
+.look-ai {
+  position: absolute;
+  right: 8px;
+  bottom: 8px;
+  padding: 3px 8px;
+  border-radius: 4px;
+  font-size: 11px;
+  color: var(--surface);
+  background: var(--overlay-soft);
+}
+
+.look-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 12px;
+  background: var(--background);
+}
+
+.look-total {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  font-size: 13px;
+  color: var(--text-primary);
+}
+
+.look-total b {
+  font-size: 15px;
+  font-weight: var(--weight-bold);
+  color: var(--text-heading);
+}
+
+.look-total s {
+  font-size: 12px;
+  font-weight: var(--weight-regular);
+  color: var(--text-muted);
+}
+
+.look-total em {
+  font-style: normal;
+  font-size: 13px;
+  color: var(--discount-grid);
+}
+
+.look-buy {
+  flex: 0 0 auto;
+  padding: 11px 16px;
+  border: 1px solid var(--myntra-pink);
+  border-radius: 4px;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: var(--weight-bold);
+  color: var(--myntra-pink);
+  background: var(--surface);
+  cursor: pointer;
+}
+
+/* Styling Ideas from Studio --------------------------------------------- */
+
+.studio-strip {
+  display: flex;
+  gap: 12px;
+  overflow-x: auto;
+  margin: 0 -16px;
+  padding: 14px 16px 0;
+  scrollbar-width: none;
+}
+
+.studio-strip::-webkit-scrollbar {
+  display: none;
+}
+
+.studio-post {
+  position: relative;
+  flex: 0 0 240px;
+  overflow: hidden;
+  border-radius: 6px;
+  background: var(--background);
+  line-height: 0;
+}
+
+.studio-post img {
+  display: block;
+  width: 100%;
+  height: 320px;
+  object-fit: cover;
+}
+
+.studio-by {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px;
+  background: linear-gradient(transparent, var(--overlay-strong) 55%);
+}
+
+/* The ring is the creator-account treatment; the mark inside is Myntra's own,
+   because these posts are attributed to Studio rather than to a person. */
+.studio-avatar {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  width: 32px;
+  height: 32px;
+  border: 2px solid var(--myntra-pink);
+  border-radius: 50%;
+  background: var(--surface);
+}
+
+.studio-who {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  line-height: 1.3;
+}
+
+.studio-who b {
+  font-size: 14px;
+  font-weight: var(--weight-bold);
+  color: var(--surface);
+}
+
+.studio-who i {
+  font-style: normal;
+  font-size: 12px;
+  color: var(--surface);
+}
+
+.studio-shop {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 0 -16px;
+  padding: 14px 16px 0;
+}
+
+.studio-shop-all {
+  flex: 0 0 auto;
+  font-size: 11px;
+  font-weight: var(--weight-bold);
+  line-height: 1.2;
+  text-align: center;
+  color: var(--myntra-pink);
+}
+
+.studio-shop-ring {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  margin: 0 auto 4px;
+  border: 1px solid var(--myntra-pink);
+  border-radius: 50%;
+}
+
+.studio-items {
+  display: flex;
+  gap: 10px;
+  overflow-x: auto;
+  flex: 1 1 auto;
+  padding-bottom: 4px;
+  scrollbar-width: none;
+}
+
+.studio-items::-webkit-scrollbar {
+  display: none;
+}
+
+.studio-item {
+  display: flex;
+  flex: 0 0 auto;
+  gap: 10px;
+  width: 216px;
+  padding: 8px;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  color: inherit;
+}
+
+.studio-item img {
+  flex: 0 0 auto;
+  width: 54px;
+  height: 72px;
+  border-radius: 2px;
+  object-fit: cover;
+}
+
+.studio-item-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.studio-item-copy b {
+  overflow: hidden;
+  font-size: 13px;
+  font-weight: var(--weight-bold);
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  color: var(--text-heading);
+}
+
+.studio-item-price {
+  font-size: 13px;
+  font-weight: var(--weight-bold);
+  color: var(--text-heading);
+}
+
+.studio-item-price s {
+  font-weight: var(--weight-regular);
+  color: var(--text-muted);
+}
+
+.studio-item-off {
+  font-size: 12px;
+  color: var(--discount-grid);
+}
+
+.studio-item-rating {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  font-size: 12px;
+  font-weight: var(--weight-bold);
+  color: var(--text-heading);
+}
+
+.studio-item-rating svg {
+  color: var(--success);
+}

@@ -1,0 +1,578 @@
+/*
+ * Feels Like — Tier 1's card and Tier 2's sheet.
+ *
+ * **The whole of this file lives in the violet family.** Myntra reserves indigo
+ * and lavender for AI-derived personalisation and pink for commerce
+ * (`reference-capture.md` §22), and a prediction rendered in pink reads as a
+ * promotion. The single exception is Tier 2's dismiss button, which is pink
+ * because *dismissing* is a commerce control and it is pink on Myntra's own
+ * sheet — copying that is the point of copying it at all.
+ *
+ * Everything else on this page is styled in app/p/[productId]/pdp.css. The split
+ * is the argument: one file is Myntra's screen, one file is the proposal.
+ */
+
+/* ------------------------------------------------------------------ *
+ * Tier 1 — the comparison line (`architectureplan.md` §8.1)
+ * ------------------------------------------------------------------ */
+
+.tier1 {
+  margin-top: 14px;
+}
+
+.tier1-card {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 11px 10px 11px 14px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--surface);
+}
+
+.tier1-sentence {
+  margin: 0;
+  padding-top: 4px;
+  font-size: 14px;
+  font-weight: var(--weight-bold);
+  line-height: 1.4;
+  color: var(--violet-ink);
+}
+
+.tier1-pill {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 5px;
+  padding: 9px 10px;
+  border: 0;
+  border-radius: 8px;
+  font-family: inherit;
+  font-size: 12.5px;
+  font-weight: var(--weight-bold);
+  color: var(--violet-ink);
+  background: var(--violet-pill);
+  cursor: pointer;
+}
+
+/*
+ * The grey sub-line, paralleling *"Tag past purchases & get right size
+ * recommendations"*. It names the anchor **and its date** — the sentence itself
+ * sometimes says "you've bought twice" instead of a month, and the date is the
+ * thing that makes the claim checkable against the shopper's own orders.
+ */
+.tier1-sub {
+  margin: 8px 2px 0;
+  font-size: 13px;
+  line-height: 1.4;
+  color: var(--text-muted);
+}
+
+.tier1-change {
+  padding: 0;
+  border: 0;
+  background: none;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: var(--weight-bold);
+  color: var(--violet);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+/*
+ * The invitation, styled as `Try Size Finder` is (`reference-capture.md` §22).
+ * Myntra does not go silent when it cannot recommend — it degrades to an offer,
+ * and the empty state grows the reference set instead of wasting it.
+ */
+.tier1-invite {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 10px 10px 14px;
+  border-radius: 8px;
+  background: var(--violet-card);
+  color: var(--violet);
+}
+
+.tier1-invite-copy {
+  flex: 1 1 auto;
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.35;
+  color: var(--text-heading);
+}
+
+.tier1-invite-btn {
+  flex: 0 0 auto;
+  padding: 9px 13px;
+  border: 0;
+  border-radius: 8px;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: var(--weight-bold);
+  color: var(--text-heading);
+  background: var(--surface);
+  box-shadow: 0 1px 3px var(--overlay-navy-faint);
+  cursor: pointer;
+}
+
+/* ------------------------------------------------------------------ *
+ * Tier 2 — the explainer sheet (`architectureplan.md` §8.2)
+ * ------------------------------------------------------------------ */
+
+/*
+ * The sheet is `position: fixed`, and at desktop widths it has to stop at the
+ * edge of the phone rather than at the edge of the browser. It gets there by
+ * reproducing the frame's own geometry from the same tokens the frame uses,
+ * rather than by putting a transform on `.device-frame` — a transform there
+ * would also capture the `?debug=1` overlay, which is deliberately fixed to the
+ * *browser* so the instrument sits beside the phone rather than inside it
+ * (components/shell/device-frame.css, components/feature/debug-overlay.css).
+ */
+.sheet-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+}
+
+.sheet-scrim {
+  position: absolute;
+  inset: 0;
+  background: var(--overlay-strong);
+  animation: sheet-fade 0.18s ease-out;
+}
+
+.sheet {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  display: flex;
+  flex-direction: column;
+  /*
+   * 96%, not 92%: at desktop the frame is 836px rather than a phone's 844, and
+   * the four percent is the difference between the helpfulness row being on
+   * screen and being one scroll away. The sheet scrolls either way — Myntra's
+   * does too — but the presentation machine is the one that has to show the
+   * whole thing at once, and it is the shorter of the two.
+   */
+  max-height: 96%;
+  border-radius: 20px 20px 0 0;
+  background: var(--surface);
+  animation: sheet-rise 0.22s cubic-bezier(0.32, 0.72, 0, 1);
+}
+
+@media (min-width: 640px) {
+  .sheet-layer {
+    inset: auto;
+    top: 50%;
+    left: 50%;
+    width: var(--frame-width);
+    height: min(var(--frame-height), calc(100dvh - 64px));
+    overflow: hidden;
+    border-radius: 28px;
+    transform: translate(-50%, -50%);
+  }
+}
+
+@keyframes sheet-fade {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes sheet-rise {
+  from {
+    transform: translateY(100%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sheet-scrim,
+  .sheet {
+    animation: none;
+  }
+}
+
+.sheet-body {
+  flex: 1 1 auto;
+  overflow-y: auto;
+  padding: 16px 16px 0;
+  overscroll-behavior: contain;
+}
+
+.sheet-foot {
+  flex: 0 0 auto;
+  padding: 10px 16px 12px;
+}
+
+/* The opening pill and the switcher ------------------------------------- */
+
+.sheet-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.sheet-lede {
+  flex: 1 1 auto;
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--violet);
+}
+
+.sheet-pill {
+  display: inline-block;
+  padding: 3px 8px;
+  border-radius: 6px;
+  font-weight: var(--weight-bold);
+  color: var(--violet-ink);
+  background: var(--violet-pill);
+}
+
+.switcher {
+  position: relative;
+  flex: 0 0 auto;
+}
+
+/*
+ * `Harshita ⌄` — Myntra's own control, carrying two lists. `evals.md` §6.3
+ * requires the anchor switcher to *be* this control rather than to resemble it.
+ */
+.switcher-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  max-width: 150px;
+  padding: 8px 10px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: var(--weight-bold);
+  color: var(--text-heading);
+  background: var(--surface);
+  cursor: pointer;
+}
+
+.switcher-menu {
+  position: absolute;
+  top: calc(100% + 6px);
+  right: 0;
+  z-index: 2;
+  overflow-y: auto;
+  min-width: 226px;
+  max-height: 262px;
+  padding: 4px 0 6px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--surface);
+  box-shadow: 0 8px 24px var(--overlay-grey-faint);
+}
+
+.switcher-group {
+  margin: 8px 0 2px;
+  padding: 0 12px;
+  font-size: 10px;
+  font-weight: var(--weight-bold);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.switcher-item {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  width: 100%;
+  padding: 9px 12px;
+  border: 0;
+  background: none;
+  font-family: inherit;
+  font-size: 13px;
+  text-align: left;
+  color: var(--text-primary);
+  cursor: pointer;
+}
+
+.switcher-item[data-on="true"] {
+  font-weight: var(--weight-bold);
+  color: var(--violet-ink);
+  background: var(--violet-card);
+}
+
+/* Beyond the memory horizon — offered, never chosen by default (§4.4). */
+.switcher-stale {
+  flex: 0 0 auto;
+  font-style: normal;
+  font-size: 11px;
+  color: var(--text-muted);
+}
+
+/* The prose paragraph ---------------------------------------------------- */
+
+.sheet-prose {
+  margin: 11px 0 0;
+  font-size: 14px;
+  line-height: 1.48;
+  color: var(--text-primary);
+}
+
+.sheet-prose b {
+  font-weight: var(--weight-bold);
+  color: var(--text-heading);
+}
+
+/* Ours: the diverging bars ---------------------------------------------- */
+
+.sheet-chart {
+  margin-top: 11px;
+  padding: 11px 12px 13px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+}
+
+.bars-zero {
+  margin: 0 0 4px;
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+.bars-zero b {
+  font-weight: var(--weight-bold);
+  color: var(--text-secondary);
+}
+
+.bar-row {
+  margin-top: 10px;
+}
+
+.bar-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.bar-axis {
+  font-size: 12px;
+  font-weight: var(--weight-bold);
+  color: var(--text-heading);
+}
+
+.bar-claim {
+  font-size: 12px;
+  color: var(--violet-ink);
+}
+
+.bar-line {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 6px;
+}
+
+.bar-pole {
+  flex: 0 0 62px;
+  font-size: 10px;
+  line-height: 1.2;
+  color: var(--text-muted);
+}
+
+.bar-pole:last-child {
+  text-align: right;
+}
+
+.bar-track {
+  position: relative;
+  flex: 1 1 auto;
+  height: 10px;
+  border-radius: 5px;
+  background: var(--grey-100);
+}
+
+/* Zero is the garment in the wardrobe, and it is drawn, not implied. */
+.bar-zero-rule {
+  position: absolute;
+  top: -2px;
+  bottom: -2px;
+  left: 50%;
+  width: 1px;
+  background: var(--grey-300);
+}
+
+.bar-fill {
+  position: absolute;
+  top: 0;
+  height: 10px;
+  border-radius: 5px;
+  background: var(--violet);
+}
+
+.bar-fill[data-towards="less"] {
+  right: 50%;
+}
+
+.bar-fill[data-towards="more"] {
+  left: 50%;
+}
+
+/* Past the top of the drawn range — the bar is clamped, and says so. */
+.bar-fill[data-clamped="true"] {
+  background: linear-gradient(
+    90deg,
+    var(--violet),
+    color-mix(in srgb, var(--violet) 55%, var(--surface))
+  );
+}
+
+.bar-fill[data-towards="less"][data-clamped="true"] {
+  background: linear-gradient(
+    270deg,
+    var(--violet),
+    color-mix(in srgb, var(--violet) 55%, var(--surface))
+  );
+}
+
+/* The colour pair — never the swatch alone (`edgecase.md` §11). */
+.swatch-pair {
+  display: flex;
+  gap: 10px;
+  margin-top: 8px;
+}
+
+.swatch {
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.swatch-chip {
+  height: 26px;
+  border: 1px solid var(--border);
+  border-radius: 5px;
+}
+
+.swatch-label {
+  font-size: 10px;
+  color: var(--text-muted);
+}
+
+/* Theirs: the evidence rows --------------------------------------------- */
+
+.evidence {
+  margin-top: 11px;
+  padding: 11px 12px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--violet-card) 55%, var(--surface));
+}
+
+.evidence-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.evidence-row + .evidence-row {
+  margin-top: 12px;
+}
+
+.evidence-tile {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  width: 40px;
+  height: 40px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  color: var(--violet);
+  background: var(--surface);
+}
+
+.evidence-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding-top: 2px;
+}
+
+.evidence-copy b {
+  font-size: 14px;
+  font-weight: var(--weight-bold);
+  color: var(--text-heading);
+}
+
+.evidence-copy i {
+  font-style: normal;
+  font-size: 13px;
+  line-height: 1.42;
+  color: var(--text-secondary);
+}
+
+/* Provenance, the helpfulness question, the dismiss ---------------------- */
+
+.sheet-ai {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 12px 0 0;
+  font-size: 13px;
+  font-weight: var(--weight-bold);
+  color: var(--violet);
+}
+
+.sheet-rule {
+  height: 1px;
+  margin: 10px 0;
+  border: 0;
+  background: var(--border);
+}
+
+.sheet-helpful {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 14px;
+  color: var(--text-primary);
+}
+
+.sheet-helpful button {
+  padding: 6px 18px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  font-family: inherit;
+  font-size: 14px;
+  color: var(--text-primary);
+  background: var(--surface);
+  cursor: pointer;
+}
+
+.sheet-helpful button[data-on="true"] {
+  border-color: var(--violet-ring);
+  font-weight: var(--weight-bold);
+  color: var(--violet-ink);
+  background: var(--violet-pill);
+}
+
+/* Pink, because dismissing is commerce and it is pink on their own sheet. */
+.sheet-dismiss {
+  width: 100%;
+  height: 46px;
+  border: 0;
+  border-radius: 4px;
+  font-family: inherit;
+  font-size: 16px;
+  font-weight: var(--weight-bold);
+  color: var(--surface);
+  background: var(--myntra-pink);
+  cursor: pointer;
+}

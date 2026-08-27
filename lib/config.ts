@@ -182,3 +182,17 @@ export const COLOUR_NORMALISED_CAP = 2;
  * describe a shift ("in green rather than navy blue", not "much paler").
  */
 export const COLOUR_FAMILY_DELTA_E = 25;
+
+/**
+ * Tier 2's bars — how far from centre a delta of `n × its legibility floor`
+ * draws (`architectureplan.md` §8.2).
+ *
+ * **This constant is what stops the chart normalising itself.** The prohibition
+ * in `context.md` §2.1 is against a 0–100 scale fitted to whatever happens to be
+ * on screen, because that makes a trivial difference look enormous whenever
+ * nothing larger is beside it. So the mapping is fixed and global: four times
+ * the floor fills the half-track, on every garment, in every comparison. The
+ * same difference always draws the same bar, and a bar that reaches the end is
+ * genuinely at the top of the range rather than merely the biggest one here.
+ */
+export const BAR_FULL_SCALE = 4;

@@ -1,0 +1,336 @@
+/**
+ * The icon set, drawn rather than imported.
+ *
+ * Myntra's app uses a single-weight line set with rounded joins, and the tell in
+ * a mock is always the icons: mismatched weights read as "a website that looks
+ * like Myntra" from across the room, which is the failure `evals.md` §6.4's
+ * squint test is written to catch. So they are all one family here — 24×24,
+ * 1.6 stroke, currentColor — and every one that carries meaning takes its colour
+ * from the token layer through `currentColor` rather than declaring its own.
+ *
+ * The two exceptions are marked: the Myntra wordmark and the MEGA DEAL stamp are
+ * brand artwork, not iconography, and they carry their own fills.
+ */
+import type { SVGProps } from "react";
+
+type IconProps = SVGProps<SVGSVGElement> & { size?: number };
+
+function Icon({ size = 24, children, ...rest }: IconProps) {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      width={size}
+      height={size}
+      fill="none"
+      stroke="currentColor"
+      strokeWidth={1.6}
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+      focusable="false"
+      {...rest}
+    >
+      {children}
+    </svg>
+  );
+}
+
+export const ArrowLeft = (p: IconProps) => (
+  <Icon {...p}>
+    <path d="M19 12H5" />
+    <path d="m11 6-6 6 6 6" />
+  </Icon>
+);
+
+export const Search = (p: IconProps) => (
+  <Icon {...p}>
+    <circle cx="11" cy="11" r="6.5" />
+    <path d="m20 20-4.2-4.2" />
+  </Icon>
+);
+
+export const Heart = ({ filled, ...p }: IconProps & { filled?: boolean }) => (
+  <Icon {...p} fill={filled ? "currentColor" : "none"}>
+    <path d="M12 20.2 4.6 13a4.6 4.6 0 0 1 6.5-6.5l.9.9.9-.9A4.6 4.6 0 0 1 19.4 13Z" />
+  </Icon>
+);
+
+export const Bag = (p: IconProps) => (
+  <Icon {...p}>
+    <path d="M5.5 8h13l-1 12h-11Z" />
+    <path d="M9 8V6.5a3 3 0 0 1 6 0V8" />
+  </Icon>
+);
+
+/** The 360° spin control — a phone rocking between two positions. */
+export const Spin = (p: IconProps) => (
+  <Icon {...p}>
+    <rect x="9" y="4" width="6" height="16" rx="1.6" />
+    <path d="M6 8.5a7 7 0 0 0 0 7" />
+    <path d="M18 8.5a7 7 0 0 1 0 7" />
+  </Icon>
+);
+
+export const Share = (p: IconProps) => (
+  <Icon {...p}>
+    <circle cx="18" cy="5.5" r="2.5" />
+    <circle cx="6" cy="12" r="2.5" />
+    <circle cx="18" cy="18.5" r="2.5" />
+    <path d="m8.2 10.8 7.6-4.1M8.2 13.2l7.6 4.1" />
+  </Icon>
+);
+
+export const ChevronRight = (p: IconProps) => (
+  <Icon {...p}>
+    <path d="m9 5 7 7-7 7" />
+  </Icon>
+);
+
+export const ChevronDown = (p: IconProps) => (
+  <Icon {...p}>
+    <path d="m5 9 7 7 7-7" />
+  </Icon>
+);
+
+export const Pin = (p: IconProps) => (
+  <Icon {...p}>
+    <path d="M12 21s7-6.1 7-11a7 7 0 1 0-14 0c0 4.9 7 11 7 11Z" />
+    <circle cx="12" cy="10" r="2.4" />
+  </Icon>
+);
+
+export const Star = (p: IconProps) => (
+  <Icon {...p} fill="currentColor" stroke="none">
+    <path d="m12 3.5 2.6 5.4 5.9.8-4.3 4.1 1.1 5.9-5.3-2.9-5.3 2.9 1.1-5.9L3.5 9.7l5.9-.8Z" />
+  </Icon>
+);
+
+export const CheckCircle = (p: IconProps) => (
+  <Icon {...p} fill="currentColor" stroke="none">
+    <circle cx="12" cy="12" r="9" />
+    <path
+      d="m8 12.2 2.6 2.6L16 9.4"
+      fill="none"
+      stroke="var(--surface)"
+      strokeWidth={2}
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    />
+  </Icon>
+);
+
+/** Pay on Delivery — notes with a green tick badge. */
+export const Wallet = (p: IconProps) => (
+  <Icon {...p}>
+    <rect x="2.8" y="6.5" width="15" height="9" rx="1.6" />
+    <circle cx="10.3" cy="11" r="2.2" />
+    <circle cx="17.5" cy="17" r="4" stroke="var(--success)" />
+    <path d="m15.8 17 1.2 1.2 2.4-2.5" stroke="var(--success)" />
+  </Icon>
+);
+
+/** Returns and exchange — two arrows, with the same green tick badge. */
+export const Exchange = (p: IconProps) => (
+  <Icon {...p}>
+    <path d="M3 8.6h11.5M11.5 5.6 14.5 8.6l-3 3" />
+    <path d="M14 14.4H3M6 11.4l-3 3 3 3" />
+    <circle cx="17.5" cy="17" r="4" stroke="var(--success)" />
+    <path d="m15.8 17 1.2 1.2 2.4-2.5" stroke="var(--success)" />
+  </Icon>
+);
+
+/** The provenance mark Myntra uses on AI-derived copy (`reference-capture.md` §23). */
+export const Sparkle = (p: IconProps) => (
+  <Icon {...p} fill="currentColor" stroke="none">
+    <path d="M13 2.5 14.7 7 19 8.8l-4.3 1.7L13 15l-1.7-4.5L7 8.8 11.3 7Z" />
+    <path d="M6.5 14.5 7.4 17l2.4 1-2.4 1-.9 2.5-.9-2.5L3.2 18l2.4-1Z" />
+  </Icon>
+);
+
+export const CreditCard = (p: IconProps) => (
+  <Icon {...p}>
+    <rect x="2.8" y="5.5" width="18.4" height="13" rx="2" />
+    <path d="M2.8 9.8h18.4" />
+  </Icon>
+);
+
+/**
+ * The wardrobe, on Tier 1's invitation card — a hanger, not a sparkle. Myntra's
+ * own invitation card leads with a domain glyph (a tape measure for size) and
+ * keeps the sparkle for the pill, so this one leads with a garment.
+ */
+export const Hanger = (p: IconProps) => (
+  <Icon {...p}>
+    <path d="M12 10V8.6a2.1 2.1 0 1 1 2.1-2.1" />
+    <path d="m12 10-8.1 5.6c-.9.6-.5 2 .6 2h15c1.1 0 1.5-1.4.6-2L12 10Z" />
+  </Icon>
+);
+
+/* The two trust seals under the content card — artwork, not icons. */
+
+export function SealOriginal() {
+  return (
+    <svg viewBox="0 0 48 48" width={50} height={50} aria-hidden="true" focusable="false">
+      <path
+        d="M24 3.5 29 7l6-.6 1.6 5.8 5 3.4-2 5.7 2 5.7-5 3.4L35 36l-6-.6-5 3.5-5-3.5-6 .6-1.6-5.8-5-3.4 2-5.7-2-5.7 5-3.4L13 6.4l6 .6Z"
+        fill="none"
+        stroke="var(--success)"
+        strokeWidth={1.6}
+        strokeLinejoin="round"
+      />
+      <rect
+        x="7"
+        y="18.5"
+        width="34"
+        height="10"
+        rx="2"
+        transform="rotate(-12 24 23.5)"
+        fill="var(--myntra-pink)"
+      />
+      <text
+        x="24"
+        y="27"
+        transform="rotate(-12 24 23.5)"
+        textAnchor="middle"
+        fontSize="7"
+        fontWeight="700"
+        fill="var(--surface)"
+        fontFamily="var(--font-myntra)"
+      >
+        ORIGINAL
+      </text>
+    </svg>
+  );
+}
+
+export function SealChecked() {
+  return (
+    <svg viewBox="0 0 48 48" width={50} height={50} aria-hidden="true" focusable="false">
+      <path
+        d="M24 3.5 29 7l6-.6 1.6 5.8 5 3.4-2 5.7 2 5.7-5 3.4L35 36l-6-.6-5 3.5-5-3.5-6 .6-1.6-5.8-5-3.4 2-5.7-2-5.7 5-3.4L13 6.4l6 .6Z"
+        fill="none"
+        stroke="var(--violet-ring)"
+        strokeWidth={1.6}
+        strokeLinejoin="round"
+      />
+      <circle cx="24" cy="21.5" r="10.5" fill="var(--violet-card)" />
+      <path
+        d="m18.5 21.8 3.8 3.8 7.4-8"
+        fill="none"
+        stroke="var(--myntra-pink)"
+        strokeWidth={2.6}
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+      <path d="m14 34 4 8 4.5-4.5L27 42l4-8Z" fill="var(--myntra-pink)" />
+    </svg>
+  );
+}
+
+/* ------------------------------------------------------------------ *
+ * Tier 2's evidence tiles — one per axis, in the violet family
+ * ------------------------------------------------------------------ */
+
+/** A balance, so it can never be mistaken for the bag icon in the top bar. */
+export const AxisWeight = (p: IconProps) => (
+  <Icon {...p}>
+    <path d="M12 5v14M7 19h10" />
+    <path d="M4 9h16" />
+    <path d="M4 9 1.6 14.4a2.9 2.9 0 0 0 4.8 0Z" />
+    <path d="M20 9l2.4 5.4a2.9 2.9 0 0 1-4.8 0Z" />
+    <circle cx="12" cy="5" r="1.4" />
+  </Icon>
+);
+
+export const AxisThickness = (p: IconProps) => (
+  <Icon {...p}>
+    <rect x="3.5" y="6" width="17" height="4" rx="1" />
+    <rect x="3.5" y="13" width="17" height="6" rx="1" />
+  </Icon>
+);
+
+export const AxisStretch = (p: IconProps) => (
+  <Icon {...p}>
+    <path d="M4 12h16" />
+    <path d="m7.5 8.5-3 3.5 3 3.5M16.5 8.5l3 3.5-3 3.5" />
+  </Icon>
+);
+
+export const AxisOpacity = (p: IconProps) => (
+  <Icon {...p}>
+    <circle cx="12" cy="12" r="8" />
+    <path d="M12 4a8 8 0 0 1 0 16Z" fill="currentColor" stroke="none" />
+  </Icon>
+);
+
+export const AxisStructure = (p: IconProps) => (
+  <Icon {...p}>
+    <path d="M4 7c3 0 3 4 6 4s3-4 6-4 3 4 4 4" />
+    <path d="M4 15c3 0 3 4 6 4s3-4 6-4 3 4 4 4" />
+  </Icon>
+);
+
+export const AxisSurface = (p: IconProps) => (
+  <Icon {...p}>
+    <path d="M4 8h16M4 12h16M4 16h16" />
+    <path d="M8 6v12M16 6v12" opacity={0.45} />
+  </Icon>
+);
+
+export const AxisColour = (p: IconProps) => (
+  <Icon {...p}>
+    <circle cx="12" cy="12" r="8" />
+    <path d="M12 4v16" />
+    <path d="M12 4a8 8 0 0 1 0 16" fill="currentColor" stroke="none" opacity={0.35} />
+  </Icon>
+);
+
+/* ------------------------------------------------------------------ *
+ * Brand artwork — not iconography, and the only fills declared inline
+ * ------------------------------------------------------------------ */
+
+/**
+ * The Myntra mark in the search field. Two peaks under one gradient, which is
+ * the shape the eye recognises at 20px; it is a likeness for a mock of Myntra's
+ * own app, not a reproduction of the trademark file.
+ */
+export function MyntraMark({ size = 22 }: { size?: number }) {
+  return (
+    <svg viewBox="0 0 32 24" width={size} height={size} aria-hidden="true" focusable="false">
+      <defs>
+        <linearGradient id="myntra-mark" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stopColor="#f13ab1" />
+          <stop offset="45%" stopColor="#f05524" />
+          <stop offset="100%" stopColor="#fd913c" />
+        </linearGradient>
+      </defs>
+      <path
+        d="M2 21 6.5 4c2.6-1 4.6-.2 5.7 2.2L16 14l3.8-7.8C20.9 3.8 22.9 3 25.5 4L30 21c-2.8.9-4.9-.1-5.7-2.7l-1.5-5-3.4 6.6c-1.1 2.2-3.6 2.2-4.8 0l-3.4-6.6-1.5 5C8.9 20.9 6.8 21.9 4 21Z"
+        fill="url(#myntra-mark)"
+      />
+    </svg>
+  );
+}
+
+/**
+ * The MEGA DEAL stamp. A rotated foil badge in the commerce palette — pink and
+ * orange are the two verified accents it sits between (`reference-capture.md` §3).
+ */
+export function MegaDealStamp() {
+  return (
+    <span className="mega-stamp" aria-hidden="true">
+      <span>MEGA</span>
+      <span>DEAL</span>
+    </span>
+  );
+}
+
+export const AXIS_ICON = {
+  weight: AxisWeight,
+  thickness: AxisThickness,
+  stretch: AxisStretch,
+  opacity: AxisOpacity,
+  structure: AxisStructure,
+  surface: AxisSurface,
+  colour: AxisColour,
+} as const;

@@ -50,7 +50,13 @@ const PROVENANCE_PHRASE: Record<Provenance, string> = {
  * Claims — one axis, in words
  * ------------------------------------------------------------------ */
 
-function axisClaim(delta: AxisDelta): Claim | null {
+/**
+ * Exported for Tier 2 (`architectureplan.md` §8.2). The sheet shows up to three
+ * axes, including ones the sentence dropped, and each needs the same words the
+ * sentence would have used — so the words come from here rather than being
+ * written a second time in a component where they could drift.
+ */
+export function axisClaim(delta: AxisDelta): Claim | null {
   const more = delta.direction === "more";
   let comparative: string;
   let qualitative: string;
@@ -253,6 +259,17 @@ export function buildVerdict(
     axesUsed: [],
     confidence: null,
   };
+}
+
+/**
+ * The claims as one phrase, with no anchor attached — "25% lighter, with twice
+ * the stretch". Tier 2's prose restates the verdict the way the size sheet
+ * restates its recommendation, and it has to restate it in the *same* words, so
+ * it composes from here rather than being written a second time.
+ */
+export function claimsPhrase(claims: Claim[]): string {
+  if (!claims.length) return "";
+  return `${claims[0].comparative}${tail(claims[1] ?? null)}`;
 }
 
 function tail(second: Claim | null): string {
