@@ -117,8 +117,8 @@ recorded anywhere.
 | **Opens cold on a phone that has never seen it, on mobile data** | **open** |
 | **A tagged release** | **open** — `v1.0-demo`, and it should come *last*, once the four above pass, so the tag marks a commit that is actually known-good |
 
-**Three things could be moved on without Arvind**, offered 28 Aug and not yet
-taken up: filling in the L3 checklist so only the squint judgement is left;
+**Three things could be moved on without Arvind**, offered 28 Aug, repeated 29
+Aug, and not yet taken up: filling in the L3 checklist so only the squint judgement is left;
 running the projector and colour-blind pass programmatically (contrast ratios
 over every rendered pair, deuteranopia and protanopia simulation on the screens
 carrying swatches); and building the reach sensitivity table below.
@@ -809,7 +809,12 @@ wishlist, which is a rehearsed move, sent the arrow home instead of back. Fixed
 by recording it in the root layout, where every screen mounts (`EntryRoute` in
 `lib/useBack.tsx`), with an E6 check for the second visit.
 
-### From P7
+### From P7 — 28–29 August
+
+The build half of the last phase, finished **six days before the 4 September
+deadline**. Everything below is code and documents; the human half of the
+release gate is the table in *What E7 still wants*, near the top.
+
 
 - **`/_specimen` is deleted, and its two evals got stronger.** The dev-only token
   page is gone; E0 now reads every colour token off `/` and builds its own
@@ -862,7 +867,7 @@ by recording it in the root layout, where every screen mounts (`EntryRoute` in
   §22 line is untouched — it describes State A, the invitation, which really does
   sit above the chips.
 
-### Settled by Arvind at P7
+### Settled by Arvind at P7 — 28 August
 
 - **Vercel Deployment Protection stays off.** A login wall would block the QR, a
   phone handed across a table, and E7's own "opens cold on a phone that has never
