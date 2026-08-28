@@ -5,9 +5,11 @@
  * source of truth for which tokens exist, how they group, and which of them are
  * traceable to the verified palette in `reference-capture.md` §3.
  *
- * Two things consume it, which is the point: `/_specimen` renders it, and
- * `tests/unit/tokens.test.ts` checks it against the CSS. A token added to the
- * stylesheet and not to this list fails the eval, and vice versa.
+ * Two evals consume it, which is the point: `tests/unit/tokens.test.ts` checks
+ * it against the CSS, and E0's browser half reads every one of these off a real
+ * screen. A token added to the stylesheet and not to this list fails the eval,
+ * and vice versa. (It also fed `/_specimen`, the dev-only proof surface, until
+ * P7 deleted that route.)
  */
 
 export type TokenGroup =
@@ -24,7 +26,7 @@ export interface ColourToken {
   /** Custom property name, without the leading `--`. */
   name: string;
   group: TokenGroup;
-  /** What it is for. Shown on `/_specimen` so a wrong use is visible. */
+  /** What it is for — the record of intent behind a colour with no other name. */
   role: string;
   /**
    * `verified` — the value appears in the production palette table

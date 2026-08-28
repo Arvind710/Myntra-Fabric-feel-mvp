@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { QrHandoff } from "./QrHandoff";
 
 /**
  * Desktop framing — `architectureplan.md` §12.
@@ -18,6 +19,9 @@ import type { ReactNode } from "react";
  * The prompt is scoped to phones held sideways, not to landscape generally — a
  * laptop is landscape by definition, and a tablet on its side has ample height
  * for the frame. See the media query in device-frame.css.
+ *
+ * The ground also carries the QR handoff at ≥640px, for the reader who opens
+ * the link on a desktop with nobody beside them to say "this is a phone app".
  */
 export function DeviceFrame({ children }: { children: ReactNode }) {
   return (
@@ -25,6 +29,7 @@ export function DeviceFrame({ children }: { children: ReactNode }) {
       <div className="device-frame" data-testid="device-frame">
         <div className="device-viewport">{children}</div>
       </div>
+      <QrHandoff />
       <div className="rotate-prompt" data-testid="rotate-prompt">
         <RotateIcon />
         <p className="rotate-prompt-title">Rotate your device</p>

@@ -113,3 +113,95 @@
     color: var(--text-muted);
   }
 }
+
+/*
+ * The QR handoff — paired with components/shell/QrHandoff.tsx.
+ *
+ * Absent below 640px: there is no ground to sit on, and a code offering to open
+ * a link on a phone, shown on that phone, is a tell. Absent in the landscape
+ * refusal too — that state is one sentence on an empty ground, and the only
+ * thing it should say is "rotate".
+ */
+.qr-handoff {
+  display: none;
+}
+
+@media (min-width: 640px) {
+  .device-ground {
+    position: relative;
+  }
+
+  .qr-handoff {
+    display: flex;
+    position: absolute;
+    top: 24px;
+    right: 24px;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 10px;
+  }
+
+  .qr-toggle {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    height: 38px;
+    padding: 0 14px;
+    border: 1px solid var(--border);
+    border-radius: 19px;
+    background: var(--surface);
+    color: var(--text-secondary);
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: var(--weight-bold);
+    cursor: pointer;
+  }
+
+  .qr-toggle:hover {
+    color: var(--text-heading);
+    border-color: var(--grey-300);
+  }
+
+  .qr-glyph {
+    width: 16px;
+    height: 16px;
+    color: var(--text-muted);
+  }
+
+  .qr-card {
+    padding: 14px;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background: var(--surface);
+    box-shadow: 0 8px 24px var(--overlay-grey-faint);
+    text-align: center;
+  }
+
+  /*
+   * Myntra's near-black rather than pure black, and it still scans — the grid
+   * was rasterised at this value and decoded before the colour was chosen
+   * (components/shell/qr-code.ts). 148px is 37 modules × 4px exactly — quiet
+   * zone included — so no module is rounded wider than its neighbour.
+   * `display: block` because an inline SVG sits on the text baseline and would
+   * leave a gap under the code.
+   */
+  .qr-code {
+    display: block;
+    width: 148px;
+    height: 148px;
+    color: var(--grey-900);
+  }
+
+  .qr-url {
+    margin: 10px 0 0;
+    font-size: 11px;
+    color: var(--text-muted);
+  }
+}
+
+/* The phone held sideways — see the refusal query above. */
+@media (pointer: coarse) and (orientation: landscape) and (max-height: 600px) {
+  .qr-handoff {
+    display: none;
+  }
+}

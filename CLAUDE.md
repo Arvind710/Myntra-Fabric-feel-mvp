@@ -20,6 +20,8 @@ criterion, because the audience uses that app daily.
    in that sequence before any code. Nothing gets built ahead of them.
 3. `Docs/reference-capture.md` — verified Myntra UI facts. **Supersedes any
    reconstructed value elsewhere in the repo.**
+4. `Docs/walkthrough.md` — the scripted demo run, written at P7. Read it before
+   changing anything on the path it walks.
 
 `Docs/PROJECT.md` is upstream research. `Docs/gemini-code-*.txt` is superseded
 and kept for provenance only.
@@ -39,7 +41,7 @@ tagged.
 | P5 breadth | done, tagged `p5-breadth`, deployed. Eval E5 green — 25 browser checks across wishlist, orders, profile, listing and search, plus 4 unit checks on the wishlist sentence. All eleven routes in `architectureplan.md` §5 now exist |
 | P6 hardening | done, tagged `p6-hardened`, deployed. Eval E6 green — 14 browser checks (the six DEMO-CRITICAL items one block each, the device matrix, the third route crawl) plus 5 static checks on the safe area, the image fallback and the clock ban |
 | Post-P6 fixes | eval **E8** green — 17 browser checks on the size sheet and Buy Now (`evals.md` §9a). Plus the persona, `?q=` on search, and the feed ranked by what the feature can say |
-| P7 | not started — rehearsal and release is next |
+| P7 | **in progress.** `/_specimen` deleted, the QR built, three decisions settled, `Docs/walkthrough.md` written. Eval E7 is the release gate and its human half — the rehearsal on the presentation hardware and the cold open on a phone — is Arvind's to run |
 
 ## Stack and commands
 
@@ -773,15 +775,76 @@ wishlist, which is a rehearsed move, sent the arrow home instead of back. Fixed
 by recording it in the root layout, where every screen mounts (`EntryRoute` in
 `lib/useBack.tsx`), with an E6 check for the second visit.
 
+### From P7
+
+- **`/_specimen` is deleted, and its two evals got stronger.** The dev-only token
+  page is gone; E0 now reads every colour token off `/` and builds its own
+  two-weight type sample inside the test. A token that resolves on a proof
+  surface and never reaches a real screen used to pass — it cannot now. The
+  "nothing links to the specimen" check became **"nothing links into
+  `?debug=1`"**, on home and on a PDP, which is P7's own instruction to confirm
+  the instrument is unreachable by tapping.
+- **The QR beside the frame is built, and it is not the thing §12 imagined.**
+  That section wanted a code the room could scan mid-presentation. Measured, a
+  code a room can scan from their seats is ~260px — two-thirds the width of the
+  phone, sitting beside it, and an instruction to take your phone out while
+  somebody is talking. **The case worth serving is the opposite one:** the link
+  travels in a deck and somebody opens it alone on a 27-inch monitor, which is a
+  phone app being judged in the wrong medium, with nobody there to say so.
+
+  So: **closed by default**, a labelled pill reading *Open on your phone*
+  top-right of the ground, one click from a 148px code, absent below 640px and
+  absent from the rotation refusal. A refresh returns it to the quiet state,
+  which matters because refreshing is how the demo resets itself.
+
+  `components/shell/qr-code.ts` is generated once and committed — the artefact
+  makes no runtime network call, so a hosted image would be a dependency that can
+  stop resolving mid-presentation. The dependency used to generate it was removed
+  again. **It is drawn in `--grey-900`, not black**, and that was verified rather
+  than assumed: the grid was rasterised at that value and decoded with jsQR, and
+  then **a screenshot of the running page was decoded too**, which is the claim
+  that counts — a camera sees the rendered SVG, not the string. 148px is 37
+  modules × 4px exactly, quiet zone included, so no module rounds wider than its
+  neighbour.
+- **`Docs/walkthrough.md` is the scripted run**, which did not exist in writing
+  before. Nine beats, the three moments worth keeping if it has to be cut short,
+  what to say when someone takes the phone, and the list of things that are
+  deliberately marks. Every sentence in it was read off the running app, not off
+  the sweep — which caught two: Tier 1's sub-line is *"Compared with the one you
+  bought in April · Change"*, and the switcher's lists are headed `COMPARING
+  WITH` and `SHOPPING FOR`.
+- **One thing the walkthrough surfaced that no document had noticed.** Switching
+  to Amma on the Roadster leaves **Myntra's size card still reading `We Suggest
+  Size 32`** while ours becomes an invitation. That is correct — with no history
+  the size card falls back to the median available size, and 32 is the median
+  here — but it looks like a bug if it is noticed cold. It is now a line in the
+  script: Myntra's card never goes silent, ours declines, two defensible answers
+  to the same missing data.
+- **Three drifted document lines were corrected, not just noted.**
+  `evals.md` §6.3 and `architectureplan.md` §8.1 said Tier 1 sits *between*
+  `Select Size` and the chips; both now say **below**, which is where the build
+  has always put it and what `reference-capture.md` §22 settles.
+  `implementationplan.md` §149 said the same and now agrees. The capture's own
+  §22 line is untouched — it describes State A, the invitation, which really does
+  sit above the chips.
+
+### Settled by Arvind at P7
+
+- **Vercel Deployment Protection stays off.** A login wall would block the QR, a
+  phone handed across a table, and E7's own "opens cold on a phone that has never
+  seen it, on mobile data". `robots.txt` and `noindex` already keep it out of
+  search; the accepted exposure is that a forwarded link works.
+- **The bare word "you" is confirmed as built** — the open item since 28 Aug is
+  closed. `lib/content-rules.ts` bans the body phrases (`your size`, `fits you`,
+  `your shape`) and lets the feature name the garment its owner bought:
+  *"20% lighter than your Levis 511 jeans."* `evals.md` §4.3 now records the
+  reading beneath its own table, so the next reader does not re-derive it.
+- **The QR is a handoff, not a room device** — see above.
+
 ## Open, unresolved
 
-- **The bare word "you" is implemented as permitted, and unconfirmed.**
-  `evals.md` §4.3 bans second person, but its own model sentences read *"the
-  Levi's 501 you bought in March"*. `lib/content-rules.ts` therefore bans the
-  body phrases (`your size`, `fits you`, `your shape`) and lets the feature name
-  the garment its owner bought. Read literally the ban would require rewriting
-  every sentence without naming the owner, which removes the thing that makes
-  them land. **Arvind deferred this on 28 Aug — revisit before the deck.**
+- ~~**The bare word "you" is implemented as permitted, and unconfirmed.**~~
+  **Closed at P7** — confirmed as built. `evals.md` §4.3 carries the reading now.
 - **The L2 sweep is reviewed and passes — provisionally, 27 Aug.** Arvind was
   explicit that this is **not a final sign-off**: R1–R4 get re-run once the MVP
   is whole and again after friends have looked at it, because seeing the

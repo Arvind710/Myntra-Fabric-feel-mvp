@@ -317,7 +317,7 @@ Either way the deliberate no-verdict product isn't special-cased — it simply f
 
 ### 8.1 Tier 1 — the comparison line
 
-**Between `Select Size` and the size chips** — the exact slot the size recommendation occupies, verified in `reference-capture.md` §22. It mirrors that card's anatomy:
+**Below the size chips** — the exact slot Myntra's size *verdict* occupies, verified in `reference-capture.md` §22: the invitation sits above the chips (State A), the verdict below them (State B, `We Suggest Size XS`), and what we render is a verdict. This line read *between `Select Size` and the chips* until P7; it had drifted from `context.md` §2.1, which the build has always followed. It mirrors that card's anatomy:
 
 ```
 ┌──────────────────────────────────────────────────────┐
@@ -489,7 +489,15 @@ Myntra's own catalogue images, per decision of 27 Aug. Downloaded to `/public` a
 | < 640px | Full-bleed. The app |
 | ≥ 640px | 390×844 device frame, centred, soft shadow, neutral ground |
 
-Tap targets stay ≥ 44px so trackpad-at-distance clicking works. Optional: a QR beside the frame so the room can pull it onto their own phones mid-presentation.
+Tap targets stay ≥ 44px so trackpad-at-distance clicking works.
+
+**The QR beside the frame — built at P7.** Not for the room mid-presentation,
+which is what this section originally imagined: a code big enough to scan from a
+seat is big enough to pull the room's eyes off the phone being driven. It is for
+the reader nobody is standing next to — the link travels in a deck and somebody
+opens it on a 27-inch monitor, which is a phone app being judged in the wrong
+medium. So it is **closed by default and labelled *Open on your phone***, one
+click from a 148px code, top-right of the ground, and absent below 640px.
 
 ---
 
@@ -619,4 +627,4 @@ Where one of these is reachable in the real app, the control is rendered but non
 - ~~Whether listing filters and sort are functional or visual-only~~ — **settled at P5.** Sort is functional (Myntra's own six options, in a bottom sheet); the filter chips beside it are marks. Sorting a catalogue of fifteen produces real orderings; filtering one empties the grid, and §5's rule then leaves nothing to render
 - Final axis-salience weights per garment type (§7.4)
 - `MEMORY_HORIZON_MONTHS` value (§7.2)
-- Whether the QR-beside-the-frame idea (§12) is wanted
+- ~~Whether the QR-beside-the-frame idea (§12) is wanted~~ — **settled at P7.** Built, but as a handoff for a solo desktop reader rather than as a room-scanning device; see §12

@@ -38,7 +38,7 @@ sweep diff attached.
 
 ## 1. Roadster — blue jeans
 
-`VERDICT_CONTRAST` · shopping as **Arvind** · compared with **Levis 511 jeans** · the anchor the engine picked
+`VERDICT_CONTRAST` · shopping as **Aryaan** · compared with **Levis 511 jeans** · the anchor the engine picked
 
 > **Tier 1** — on the page: 20% lighter than your Levis 511 jeans.
 > **Tier 2** — opening the sheet: 20% lighter than the Levis 511 jeans you've bought twice, with twice the stretch.
@@ -61,7 +61,7 @@ See it: https://myntra-fabric-mvp.vercel.app/p/jeans-roadster-slim
 
 ## 2. Roadster — blue jeans
 
-`VERDICT_CONTRAST` · shopping as **Arvind** · compared with **Flying Machine jeans** · anchor chosen by hand
+`VERDICT_CONTRAST` · shopping as **Aryaan** · compared with **Flying Machine jeans** · anchor chosen by hand
 
 > **Tier 1** — on the page: 20% lighter than your Flying Machine jeans.
 > **Tier 2** — opening the sheet: 20% lighter than the Flying Machine jeans you bought in June 2024, with 2.5 times the stretch.
@@ -84,7 +84,7 @@ See it: https://myntra-fabric-mvp.vercel.app/p/jeans-roadster-slim?anchor=o-009
 
 ## 3. Levis — blue jeans
 
-`OWNED` · shopping as **Arvind** · the anchor the engine picked
+`OWNED` · shopping as **Aryaan** · the anchor the engine picked
 
 > **Tier 1** — on the page: You already own this in 32, bought in April.
 > **Tier 2** — opening the sheet: You already own this in 32, bought in April.
@@ -97,7 +97,7 @@ See it: https://myntra-fabric-mvp.vercel.app/p/jeans-levis-511
 
 ## 4. HRX by Hrithik Roshan — blue jeans
 
-`VERDICT_SIMILAR` · shopping as **Arvind** · compared with **Levis 511 jeans** · the anchor the engine picked
+`VERDICT_SIMILAR` · shopping as **Aryaan** · compared with **Levis 511 jeans** · the anchor the engine picked
 
 > **Tier 1** — on the page: Almost exactly like your Levis 511 jeans.
 > **Tier 2** — opening the sheet: Almost exactly like the Levis 511 jeans you've bought twice.
@@ -120,7 +120,7 @@ See it: https://myntra-fabric-mvp.vercel.app/p/jeans-hrx-skinny
 
 ## 5. HRX by Hrithik Roshan — blue jeans
 
-`VERDICT_CONTRAST` · shopping as **Arvind** · compared with **Flying Machine jeans** · anchor chosen by hand
+`VERDICT_CONTRAST` · shopping as **Aryaan** · compared with **Flying Machine jeans** · anchor chosen by hand
 
 > **Tier 1** — on the page: Same cloth as your Flying Machine jeans, a shade paler.
 > **Tier 2** — opening the sheet: Same cloth as the Flying Machine jeans you bought in June 2024, a shade paler.
@@ -143,7 +143,7 @@ See it: https://myntra-fabric-mvp.vercel.app/p/jeans-hrx-skinny?anchor=o-009
 
 ## 6. Flying Machine — blue jeans
 
-`OWNED` · shopping as **Arvind** · the anchor the engine picked
+`OWNED` · shopping as **Aryaan** · the anchor the engine picked
 
 > **Tier 1** — on the page: You already own this in 32, bought in June 2024.
 > **Tier 2** — opening the sheet: You already own this in 32, bought in June 2024.
@@ -156,7 +156,7 @@ See it: https://myntra-fabric-mvp.vercel.app/p/jeans-flying-machine
 
 ## 7. HRX by Hrithik Roshan — white tshirt
 
-`VERDICT_CAUTION` · shopping as **Arvind** · compared with **HRX tee** · the anchor the engine picked
+`VERDICT_CAUTION` · shopping as **Aryaan** · compared with **HRX tee** · the anchor the engine picked
 
 > **Tier 1** — on the page: Noticeably thinner than your HRX tee.
 > **Tier 2** — opening the sheet: Noticeably thinner and more see-through than the HRX tee you bought in February.
@@ -179,7 +179,7 @@ See it: https://myntra-fabric-mvp.vercel.app/p/tshirt-hrx-oversized
 
 ## 8. HRX by Hrithik Roshan — navy blue tshirt
 
-`OWNED` · shopping as **Arvind** · the anchor the engine picked
+`OWNED` · shopping as **Aryaan** · the anchor the engine picked
 
 > **Tier 1** — on the page: You already own this in M, bought in February.
 > **Tier 2** — opening the sheet: You already own this in M, bought in February.
@@ -192,7 +192,7 @@ See it: https://myntra-fabric-mvp.vercel.app/p/tshirt-hrx-logo-navy
 
 ## 9. HRX by Hrithik Roshan — green tshirt
 
-`VERDICT_CONTRAST` · shopping as **Arvind** · compared with **HRX tee** · the anchor the engine picked
+`VERDICT_CONTRAST` · shopping as **Aryaan** · compared with **HRX tee** · the anchor the engine picked
 
 > **Tier 1** — on the page: Same cloth as your HRX tee, in green rather than navy blue.
 > **Tier 2** — opening the sheet: Same cloth as the HRX tee you bought in February, in green rather than navy blue.
@@ -215,7 +215,7 @@ See it: https://myntra-fabric-mvp.vercel.app/p/tshirt-hrx-logo-green
 
 ## 10. Puma — grey hoodie
 
-`VERDICT_CONTRAST` · shopping as **Arvind** · compared with **HRX sweatshirt** · the anchor the engine picked
+`VERDICT_CONTRAST` · shopping as **Aryaan** · compared with **HRX sweatshirt** · the anchor the engine picked
 
 > **Tier 1** — on the page: 25% heavier than your HRX sweatshirt.
 > **Tier 2** — opening the sheet: 25% heavier than the HRX sweatshirt you bought in November 2025, and 20% thicker.
@@ -234,7 +234,7 @@ See it: https://myntra-fabric-mvp.vercel.app/p/hoodie-puma
 
 ## 11. HRX by Hrithik Roshan — black sweatshirt
 
-`OWNED` · shopping as **Arvind** · the anchor the engine picked
+`OWNED` · shopping as **Aryaan** · the anchor the engine picked
 
 > **Tier 1** — on the page: You already own this in L, bought in November 2025.
 > **Tier 2** — opening the sheet: You already own this in L, bought in November 2025.
@@ -247,7 +247,7 @@ See it: https://myntra-fabric-mvp.vercel.app/p/sweatshirt-hrx-hooded
 
 ## 12. Arrow — blue shirt
 
-`OWNED` · shopping as **Arvind** · the anchor the engine picked
+`OWNED` · shopping as **Aryaan** · the anchor the engine picked
 
 > **Tier 1** — on the page: You already own this in 40, bought in December 2025.
 > **Tier 2** — opening the sheet: You already own this in 40, bought in December 2025.
@@ -260,7 +260,7 @@ See it: https://myntra-fabric-mvp.vercel.app/p/shirt-arrow-manhattan
 
 ## 13. Arrow — burgundy shirt
 
-`VERDICT_CONTRAST` · shopping as **Arvind** · compared with **Arrow shirt** · the anchor the engine picked
+`VERDICT_CONTRAST` · shopping as **Aryaan** · compared with **Arrow shirt** · the anchor the engine picked
 
 > **Tier 1** — on the page: Stiffer than your Arrow shirt.
 > **Tier 2** — opening the sheet: Stiffer than the Arrow shirt you bought in December 2025, and more textured.
@@ -283,7 +283,7 @@ See it: https://myntra-fabric-mvp.vercel.app/p/shirt-arrow-textured
 
 ## 14. ADIDAS — black trackpants
 
-`INVITE_NO_TYPE` · shopping as **Arvind** · the anchor the engine picked · *(these same words are reached 2 ways)*
+`INVITE_NO_TYPE` · shopping as **Aryaan** · the anchor the engine picked · *(these same words are reached 2 ways)*
 
 > **Tier 1** — on the page: Own a pair of track pants? Tap it and we'll compare.
 > **Tier 2** — opening the sheet: Own a pair of track pants? Tap it and we'll compare.
@@ -296,7 +296,7 @@ See it: https://myntra-fabric-mvp.vercel.app/p/trackpants-adidas
 
 ## 15. Libas — off white kurta
 
-`INVITE_NO_TYPE` · shopping as **Arvind** · the anchor the engine picked
+`INVITE_NO_TYPE` · shopping as **Aryaan** · the anchor the engine picked
 
 > **Tier 1** — on the page: Own a kurta? Tap it and we'll compare.
 > **Tier 2** — opening the sheet: Own a kurta? Tap it and we'll compare.

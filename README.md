@@ -36,9 +36,8 @@ EVAL_BASE_URL=https://myntra-fabric-mvp.vercel.app npm run test:e2e
 ## Shape
 
 ```
-app/            routes — the eleven screens
+app/            routes — the twelve screens
   tokens.css    the palette. One file. Every colour goes through it
-  %5Fspecimen/  /_specimen — dev-only token proof surface, deleted at P7
 components/     shell/ (Myntra chrome) · feature/ (the engine's UI) · primitives/
 lib/engine/     the feature. Pure, no React import, unit-testable in isolation
 lib/store/      session state

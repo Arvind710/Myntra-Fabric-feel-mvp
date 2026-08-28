@@ -38,5 +38,5 @@
     "typescript": "^5",
     "vitest": "^4.1.11"
   },
-  "description": "Feels Like \u2014 a Myntra PDP prototype for the fabric-feel prediction layer"
+  "description": "Feels Like — a Myntra PDP prototype for the fabric-feel prediction layer"
 }

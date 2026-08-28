@@ -1,5 +1,6 @@
 import { expect, test } from "@playwright/test";
 import { COLOUR_TOKENS, VERIFIED_PALETTE } from "../../lib/tokens";
+import { QR_URL } from "../../components/shell/qr-code";
 
 /**
  * Eval E0 — pipeline and tokens (`implementationplan.md` §3).
@@ -63,19 +64,31 @@ function sameColour(a: string, b: string): boolean {
 }
 
 test.describe("E0 · tokens reach the browser", () => {
+  /*
+   * These two used to run against `/_specimen`, a dev-only page that rendered
+   * every token and both type weights. P7 deletes it (`implementationplan.md`
+   * §10), so they run against `/` instead — which is the stronger claim anyway:
+   * a token that parses, and even renders on a proof surface, can still fail to
+   * reach a real screen.
+   */
   test("every colour token resolves, and verified ones match the palette", async ({
     page,
   }) => {
-    await page.goto("/_specimen");
-    await expect(page.getByRole("heading", { name: "Token specimen" })).toBeVisible();
+    await page.goto("/");
+
+    const resolved = await page.evaluate((names: string[]) => {
+      const style = getComputedStyle(document.documentElement);
+      const out: Record<string, string> = {};
+      for (const name of names) {
+        out[name] = style.getPropertyValue(`--${name}`).trim();
+      }
+      return out;
+    }, COLOUR_TOKENS.map((token) => token.name));
 
     for (const token of COLOUR_TOKENS) {
-      const value = (
-        await page.getByTestId(`value-${token.name}`).innerText()
-      ).trim();
+      const value = resolved[token.name];
 
       expect(value, `--${token.name} did not resolve`).not.toBe("");
-      expect(value, `--${token.name} did not resolve`).not.toBe("—");
 
       if (token.provenance === "verified") {
         expect(
@@ -89,15 +102,13 @@ test.describe("E0 · tokens reach the browser", () => {
   test("Figtree loads in both weights with Myntra's fallback stack", async ({
     page,
   }) => {
-    await page.goto("/_specimen");
+    await page.goto("/");
 
-    // `toContainText` rather than a bare `innerText`, because the specimen
-    // writes the resolved stack into the DOM from an effect — reading it the
-    // instant `goto` returns caught an empty span on roughly one run in three.
-    // A flaky eval is worse than no eval: it teaches you to re-run the suite.
-    const stack = page.getByTestId("resolved-font-family");
-    await expect(stack).toContainText("Figtree");
-    await expect(stack).toContainText("-apple-system");
+    const stack = await page.evaluate(
+      () => getComputedStyle(document.body).fontFamily,
+    );
+    expect(stack).toContain("Figtree");
+    expect(stack).toContain("-apple-system");
 
     // `document.fonts` is the only honest check that the faces actually loaded,
     // rather than the family name merely being declared. Wait for the font set
@@ -118,19 +129,31 @@ test.describe("E0 · tokens reach the browser", () => {
     }
 
     // Both weights must set at different widths, or the Bold face is being
-    // synthesised. Measured on the inline sample — the paragraph is a block and
-    // would report the container width in both cases.
-    const regular = await page
-      .getByTestId("type-regular")
-      .locator("[data-sample]")
-      .boundingBox();
-    const bold = await page
-      .getByTestId("type-bold")
-      .locator("[data-sample]")
-      .boundingBox();
-    expect(regular).not.toBeNull();
-    expect(bold).not.toBeNull();
-    expect(bold!.width).toBeGreaterThan(regular!.width);
+    // synthesised. The specimen used to carry two samples for this; the test
+    // now builds its own, off-screen and inheriting the body's type, and takes
+    // it away again — a probe belongs to the eval, not to the artefact.
+    const [regular, bold] = await page.evaluate(() => {
+      const probe = document.createElement("div");
+      probe.style.cssText =
+        "position:absolute;left:-9999px;top:0;white-space:nowrap;font-size:16px";
+      const sample = (weight: number) => {
+        const span = document.createElement("span");
+        span.style.fontWeight = String(weight);
+        span.textContent = "Feels Like — heavier than your Roadster jeans";
+        probe.appendChild(span);
+        return span;
+      };
+      const light = sample(400);
+      const heavy = sample(700);
+      document.body.appendChild(probe);
+      const widths: [number, number] = [
+        light.getBoundingClientRect().width,
+        heavy.getBoundingClientRect().width,
+      ];
+      probe.remove();
+      return widths;
+    });
+    expect(bold).toBeGreaterThan(regular);
   });
 
   test("the page paints Myntra's own colours, not the browser's", async ({
@@ -256,6 +279,82 @@ test.describe("E0 · rotation is refused, not reflowed", () => {
   });
 });
 
+test.describe("E0 · the QR handoff", () => {
+  /*
+   * `architectureplan.md` §12, settled at P7. It is on the ground beside the
+   * frame, not inside it, so none of this touches Myntra's own fidelity — but
+   * it is a live control, and §5 does not allow a control that only looks live.
+   */
+  const DESKTOP = { width: 1440, height: 900 };
+
+  test("closed by default, and it says what it is before it shows a code", async ({
+    page,
+  }) => {
+    await page.setViewportSize(DESKTOP);
+    await page.goto("/");
+
+    const toggle = page.getByTestId("qr-toggle");
+    await expect(toggle).toBeVisible();
+    await expect(toggle).toContainText("Open on your phone");
+    await expect(page.getByTestId("qr-card")).toHaveCount(0);
+
+    await toggle.click();
+    await expect(page.getByTestId("qr-card")).toBeVisible();
+    await expect(toggle).toContainText("Hide");
+
+    await toggle.click();
+    await expect(page.getByTestId("qr-card")).toHaveCount(0);
+  });
+
+  test("the code is the production URL, drawn on-palette", async ({ page }) => {
+    await page.setViewportSize(DESKTOP);
+    await page.goto("/");
+    await page.getByTestId("qr-toggle").click();
+
+    // The URL is printed under the code, so a reader who cannot scan can type
+    // it — and so this eval can check the two against each other.
+    await expect(page.getByTestId("qr-card")).toContainText(
+      QR_URL.replace(/^https:\/\//, ""),
+    );
+
+    const code = page.getByTestId("qr-code");
+    // 37 modules — 29 of code, 4 of quiet zone each side — at 4px each, so
+    // every module is a whole number of pixels wide.
+    const box = (await code.boundingBox())!;
+    expect(box.width).toBe(148);
+    expect(box.height).toBe(148);
+    expect(await code.getAttribute("viewBox")).toBe("-4 -4 37 37");
+
+    // Near-black from the grey ramp, not pure black. Verified to decode at this
+    // value when it was generated (components/shell/qr-code.ts).
+    const colour = await code.evaluate((el) => getComputedStyle(el).color);
+    expect(toHex(colour)).toBe("#0b021c");
+  });
+
+  test("absent on a phone, where it would be pointing at itself", async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.goto("/");
+    await expect(page.getByTestId("qr-toggle")).toBeHidden();
+  });
+
+  test("absent from the rotation refusal, which has one thing to say", async ({
+    browser,
+  }) => {
+    const context = await browser.newContext({
+      viewport: { width: 844, height: 390 },
+      hasTouch: true,
+      isMobile: true,
+    });
+    const page = await context.newPage();
+    await page.goto("/");
+    await expect(page.getByTestId("rotate-prompt")).toBeVisible();
+    await expect(page.getByTestId("qr-toggle")).toBeHidden();
+    await context.close();
+  });
+});
+
 test.describe("E0 · the guards", () => {
   test("robots.txt disallows everything", async ({ request }) => {
     const response = await request.get("/robots.txt");
@@ -273,10 +372,18 @@ test.describe("E0 · the guards", () => {
     expect(robots).toContain("noindex");
   });
 
-  test("nothing links to the specimen", async ({ page }) => {
-    // Dev-only means unreachable by tapping, not merely unlisted.
-    await page.goto("/");
-    const links = await page.locator('a[href*="_specimen"]').count();
-    expect(links).toBe(0);
+  test("the instrument is unreachable by tapping", async ({ page }) => {
+    // `?debug=1` is P7's last dev surface, now that `/_specimen` is deleted
+    // (`implementationplan.md` §10). It is typed, never tapped: the overlay's
+    // own anchor-switch links exist only once it is already open, so a PDP
+    // rendered normally must carry nothing that leads into it.
+    for (const route of ["/", "/p/jeans-roadster-slim"]) {
+      await page.goto(route);
+      expect(
+        await page.locator('a[href*="debug"]').count(),
+        `${route} links into the debug overlay`,
+      ).toBe(0);
+      await expect(page.getByTestId("debug-overlay")).toHaveCount(0);
+    }
   });
 });
