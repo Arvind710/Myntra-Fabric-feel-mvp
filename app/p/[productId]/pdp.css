@@ -616,7 +616,8 @@
  * deliberately a line rather than a sheet — see the note in Pdp.tsx.
  */
 .size-required {
-  margin: 14px 16px -6px;
+  /* Directly under the chips, inside the size block's own gutter. */
+  margin: 12px 0 0;
   font-size: 13px;
   font-weight: var(--weight-bold);
   color: var(--myntra-pink);

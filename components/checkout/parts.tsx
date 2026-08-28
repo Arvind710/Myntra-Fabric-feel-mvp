@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useRouter } from "next/navigation";
+import { useBack } from "@/lib/useBack";
 import { getProduct } from "@/data/products";
 import type { BagLine } from "@/lib/store/AppStore";
 import { PLATFORM_FEE } from "@/lib/store/pricing";
@@ -25,7 +25,7 @@ export function FlowHeader({
   /** 0-based index into Bag · Address · Payment, or -1 once the order exists. */
   step: number;
 }) {
-  const router = useRouter();
+  const goBack = useBack();
   return (
     <header className="flow-head">
       <div className="flow-head-row">
@@ -33,7 +33,7 @@ export function FlowHeader({
           type="button"
           className="flow-back"
           aria-label="Back"
-          onClick={() => router.back()}
+          onClick={goBack}
         >
           <ArrowLeft size={21} />
         </button>

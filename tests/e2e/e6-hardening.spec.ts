@@ -415,6 +415,108 @@ test.describe("E6 · 6 · opened cold a year later, it says the same thing", () 
  * §7.4 — the device matrix
  * ------------------------------------------------------------------ */
 
+/* ------------------------------------------------------------------ *
+ * A tap always answers — `architectureplan.md` §5
+ * ------------------------------------------------------------------ */
+
+test.describe("E6 · every control answers where the finger is", () => {
+  test("Add to Bag with no size brings the chips on screen, not just a line", async ({
+    page,
+  }) => {
+    /*
+     * The bug this was written for: the CTA pair is sticky, so it is on screen
+     * from the first pixel of the page while the size block is a long way
+     * below it. Tapping `Add to Bag` at the top of a PDP set `Please select a
+     * size` where nobody could see it, and the button read as dead.
+     *
+     * Asserting the message exists is what the old check did and is not
+     * enough — the claim is that the shopper can *see* what they are being
+     * asked for, so both the message and the chips have to be in the viewport.
+     */
+    await page.goto(`/p/${HERO}`);
+    await expect(page.getByTestId("tier1")).toBeVisible();
+    expect(await page.evaluate(() => window.scrollY)).toBe(0);
+
+    await page.getByTestId("add-to-bag").click();
+
+    await expect(page.getByTestId("size-required")).toBeInViewport();
+    await expect(page.locator(".size-chips")).toBeInViewport();
+    await expect(page.getByTestId("pdp-bag-count")).toHaveCount(0);
+
+    // And choosing one from where the page put you clears it and works.
+    await page.getByRole("button", { name: "32", exact: true }).click();
+    await expect(page.getByTestId("size-required")).toHaveCount(0);
+    await page.getByTestId("add-to-bag").click();
+    await expect(page.getByTestId("pdp-bag-count")).toHaveText("1");
+  });
+
+  test("Buy Now goes straight to the address, skipping the bag", async ({ page }) => {
+    // The other half of the same bug — `Buy Now` runs the same guard, so it was
+    // just as silent without a size — and the path it takes when it does fire
+    // was never asserted anywhere: E4's rehearsed run goes through the bag.
+    await page.goto(`/p/${HERO}`);
+    await page.getByTestId("buy-now").click();
+    await expect(page.getByTestId("size-required")).toBeInViewport();
+    expect(new URL(page.url()).pathname).toBe(`/p/${HERO}`);
+
+    await page.getByRole("button", { name: "32", exact: true }).click();
+    await page.getByTestId("buy-now").click();
+    await expect(page.getByTestId("address")).toBeVisible();
+    await page.getByTestId("continue-to-payment").click();
+    await expect(page.getByTestId("payment")).toBeVisible();
+  });
+
+  test("back goes back — to the wishlist, the listing, the search", async ({
+    page,
+  }) => {
+    // The PDP's arrow was a `Link` to `/`, so every garment opened from any
+    // list threw the shopper out to home (`lib/useBack.ts`).
+    for (const from of ["/wishlist", "/c/jeans"]) {
+      await page.goto(from);
+      await page.locator('a[href^="/p/"]').first().click();
+      await expect(page.getByTestId("size-block")).toBeVisible();
+
+      await page.getByRole("button", { name: "Back" }).click();
+      await expect.poll(() => new URL(page.url()).pathname).toBe(from);
+    }
+
+    // Search is a live field rather than a query string, so it is reached the
+    // way a shopper reaches it. The term itself is session state and does not
+    // survive the trip — the screen does, which is what the arrow promises.
+    await page.goto("/search");
+    await page.getByTestId("search-input").fill("roadster");
+    await page.locator('a[href^="/p/"]').first().click();
+    await expect(page.getByTestId("size-block")).toBeVisible();
+    await page.getByRole("button", { name: "Back" }).click();
+    await expect(page.getByTestId("search-input")).toBeVisible();
+  });
+
+  test("back on a route opened cold goes home rather than nowhere", async ({
+    browser,
+  }) => {
+    // A pasted deep link has nothing of ours behind it. `history.back()` there
+    // is either a dead tap or a way out of the artefact, and `history.length`
+    // cannot tell the two apart — a new-tab page counts as an entry.
+    const context = await browser.newContext();
+    const page = await context.newPage();
+    await page.goto(`/p/${HERO}`);
+
+    /*
+     * Tapping a chip first is not decoration: the arrow is a client handler on
+     * server-rendered markup, so a click that lands before React has hydrated
+     * does nothing and the test fails for a reason that has nothing to do with
+     * the claim. The size heading only changes once the page is live, which
+     * makes it the cheapest honest proof that it is.
+     */
+    await page.getByRole("button", { name: "32", exact: true }).click();
+    await expect(page.getByRole("heading", { name: "Size: 32" })).toBeVisible();
+
+    await page.getByRole("button", { name: "Back" }).click();
+    await expect(page.getByTestId("home")).toBeVisible();
+    await context.close();
+  });
+});
+
 /*
  * `evals.md` §7.4's six rows, less the two about rotation: **landscape on a
  * phone and landscape on a tablet are asserted in `e0-pipeline.spec.ts`**,

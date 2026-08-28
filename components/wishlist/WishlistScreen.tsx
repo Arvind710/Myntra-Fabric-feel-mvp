@@ -3,7 +3,7 @@
 import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
+import { useBack } from "@/lib/useBack";
 import { BottomNav } from "@/components/shell/BottomNav";
 import { WishlistLine } from "@/components/feature/WishlistLine";
 import { useStore } from "@/lib/store/AppStore";
@@ -52,7 +52,7 @@ import {
  */
 export function WishlistScreen() {
   const { wishlist, toggleWishlist, addToBag, inBag } = useStore();
-  const router = useRouter();
+  const goBack = useBack();
   const [category, setCategory] = useState<CategoryId | null>(null);
   const [oosOnly, setOosOnly] = useState(false);
 
@@ -77,7 +77,7 @@ export function WishlistScreen() {
           type="button"
           className="wl-back"
           aria-label="Back"
-          onClick={() => router.back()}
+          onClick={goBack}
         >
           <ArrowLeft size={21} />
         </button>

@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useRouter } from "next/navigation";
+import { useBack } from "@/lib/useBack";
 import { BottomNav } from "@/components/shell/BottomNav";
 import { useStore } from "@/lib/store/AppStore";
 import { PROFILES, DEFAULT_PROFILE_ID, SHIPPING_ADDRESS } from "@/data/user";
@@ -46,7 +46,7 @@ import {
  */
 export function ProfileScreen() {
   const { orders, wishlist } = useStore();
-  const router = useRouter();
+  const goBack = useBack();
 
   const delivered = orders.filter(
     (order) =>
@@ -60,7 +60,7 @@ export function ProfileScreen() {
           type="button"
           className="pf-back"
           aria-label="Back"
-          onClick={() => router.back()}
+          onClick={goBack}
         >
           <ArrowLeft size={21} />
         </button>

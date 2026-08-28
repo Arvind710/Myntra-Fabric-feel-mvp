@@ -558,6 +558,44 @@ bug is unrepresentable rather than merely tested for.
   eval walks the entries the app itself pushed. Three round trips, then the
   verdict is recomputed and the bag still holds what went into it.
 
+### Three UX bugs Arvind found after P6, and what they were
+
+Reported 28 Aug, on the deployed artefact. All three were controls that looked
+live and were not — the class `architectureplan.md` §5 exists to prevent, and
+none of them were reachable by the evals as they stood.
+
+- **`Add to Bag` and `Buy Now` read as dead on a PDP.** Both were working
+  perfectly: they set `Please select a size` and stopped, exactly as designed.
+  **The message rendered off-screen.** The CTA pair is `position: sticky`, so it
+  is on screen from the first pixel of the page, while the size block is a
+  thousand pixels below it — so a shopper who taps `Add to Bag` on the
+  photograph gets feedback they cannot see, and the button reads as broken. Two
+  changes: the line moved **under the chips**, where it points at the control it
+  is asking for, and the tap now **scrolls the chips into view**. That is the
+  honest equivalent of Myntra opening a size sheet, which we do not build
+  because it would be inventing a screen. The scroll is instant rather than
+  smooth on purpose — a smooth scroll is silently dropped in a background tab,
+  which is the same class of bug again. **The old eval asserted the message
+  existed; the new one asserts it and the chips are both in the viewport.**
+- **The PDP's back arrow went home, not back.** It was the one back control in
+  the app that was a `Link` to `/` rather than `router.back()` — so a garment
+  opened from the wishlist, a listing or a search threw the shopper out to the
+  home feed. Now `lib/useBack.ts`, shared by all seven screens that carry an
+  arrow.
+- **`useBack` also fixes the cold open**, which none of the six other screens
+  handled: a route pasted straight into an address bar has nothing of ours
+  behind it, and `history.back()` there either does nothing or leaves the
+  artefact. **`window.history.length` cannot tell that apart** — a new-tab page
+  counts as an entry, which I verified by trying it and watching the arrow exit
+  to `chrome://newtab`. What can tell it apart is the app's own memory of the
+  route this document opened at: if you are still on it, home is the only
+  honest answer.
+
+Four new E6 checks cover them, and one of those checks had to be gated on
+hydration — the arrow is a client handler on server-rendered markup, so a click
+that lands too early does nothing and fails for the wrong reason. Tapping a size
+chip first is the cheapest honest proof the page is live.
+
 ## Open, unresolved
 
 - **The bare word "you" is implemented as permitted, and unconfirmed.**

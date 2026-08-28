@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useRouter } from "next/navigation";
+import { useBack } from "@/lib/useBack";
 import { GridCard } from "@/components/shell/ProductCard";
 import type { Product } from "@/data/types";
 import { ArrowLeft, Bag, ChevronDown, Filter, Heart, Sort } from "@/components/pdp/icons";
@@ -24,7 +24,7 @@ export function ListingHeader({
   count: number;
   children?: React.ReactNode;
 }) {
-  const router = useRouter();
+  const goBack = useBack();
   return (
     <header className="ls-head">
       <div className="ls-head-row">
@@ -32,7 +32,7 @@ export function ListingHeader({
           type="button"
           className="ls-back"
           aria-label="Back"
-          onClick={() => router.back()}
+          onClick={goBack}
         >
           <ArrowLeft size={21} />
         </button>

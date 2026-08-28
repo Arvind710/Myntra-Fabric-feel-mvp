@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
+import { useBack } from "@/lib/useBack";
 import { BottomNav } from "@/components/shell/BottomNav";
 import { OverlayCard } from "@/components/shell/ProductCard";
 import { useStore } from "@/lib/store/AppStore";
@@ -53,7 +53,7 @@ import {
  */
 export function OrdersScreen() {
   const { orders } = useStore();
-  const router = useRouter();
+  const goBack = useBack();
 
   // Newest first, ties broken by id so the list is stable across renders and
   // identical on the server and the client.
@@ -71,7 +71,7 @@ export function OrdersScreen() {
           type="button"
           className="pf-back"
           aria-label="Back"
-          onClick={() => router.back()}
+          onClick={goBack}
         >
           <ArrowLeft size={21} />
         </button>

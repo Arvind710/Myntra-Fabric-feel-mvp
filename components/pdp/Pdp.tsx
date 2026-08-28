@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import Image from "next/image";
 import Link from "next/link";
@@ -8,6 +8,7 @@ import { FeelsLike } from "@/components/feature/FeelsLike";
 import { colourwaysOf, isOutOfStock, PRODUCTS, SHOPPABLE } from "@/data/products";
 import { listingName } from "@/lib/listing";
 import { suggestSize } from "@/lib/size";
+import { useBack } from "@/lib/useBack";
 import { useStore } from "@/lib/store/AppStore";
 import type { Product, ProfileId } from "@/data/types";
 import { MiniCard } from "./MiniCard";
@@ -105,6 +106,8 @@ export function Pdp({
    * chips that are already on screen.
    */
   const [needSize, setNeedSize] = useState(false);
+  const chips = useRef<HTMLDivElement>(null);
+  const goBack = useBack();
   const bagged = inBag(product.id);
   const gone = isOutOfStock(product);
 
@@ -112,6 +115,20 @@ export function Pdp({
   const addCurrent = (): boolean => {
     if (!size) {
       setNeedSize(true);
+      /*
+       * **And bring the chips to the shopper.** The CTA pair is sticky, so it
+       * is on screen from the first pixel of the page while the size block is a
+       * long way below it — which meant tapping `Add to Bag` at the top of a
+       * PDP set a message nobody could see, and read as a button that did
+       * nothing at all. Myntra answers this by opening a size sheet; inventing
+       * that sheet would be inventing a screen, so the honest equivalent is to
+       * scroll to the control being asked for.
+       *
+       * The jump is instant rather than smooth on purpose: a smooth scroll is
+       * silently dropped in a background tab, and a control whose feedback
+       * depends on the tab having focus is the bug this is fixing, again.
+       */
+      chips.current?.scrollIntoView({ block: "center" });
       return false;
     }
     addToBag({ productId: product.id, size, qty: 1, profileId: profile });
@@ -129,9 +146,19 @@ export function Pdp({
     <div className="pdp">
       {/* ── top bar · differs from home (`reference-capture.md` §21) ───── */}
       <header className="pdp-top">
-        <Link href="/" className="pdp-top-back" aria-label="Back">
+        {/*
+          Back to wherever the shopper came from — the wishlist, a listing, a
+          search — not to home. This was a `Link` to `/`, and it was the one
+          back arrow in the app that did not go back (`lib/useBack.ts`).
+        */}
+        <button
+          type="button"
+          className="pdp-top-back"
+          aria-label="Back"
+          onClick={goBack}
+        >
           <ArrowLeft size={22} />
-        </Link>
+        </button>
         <Link href="/search" className="pdp-search" aria-label="Search">
           <MyntraMark size={22} />
           <span className="pdp-search-placeholder">Search in Myntra</span>
@@ -283,7 +310,7 @@ export function Pdp({
           </span>
         </div>
 
-        <div className="size-chips">
+        <div className="size-chips" ref={chips}>
           {product.sizes.map((option) => (
             <div className="size-slot" key={option.label}>
               <button
@@ -307,6 +334,17 @@ export function Pdp({
             </div>
           ))}
         </div>
+
+        {/*
+          Under the chips, not up by the button: the line points at the control
+          it is asking for, and the two have to be on screen together for that
+          to mean anything.
+        */}
+        {needSize && !gone && (
+          <p className="size-required" data-testid="size-required">
+            Please select a size
+          </p>
+        )}
 
         {/*
          * ★ The recommendation slot.
@@ -352,11 +390,6 @@ export function Pdp({
       </section>
 
       {/* ── the CTA pair · sticky until its own place in the page ───────── */}
-      {needSize && !gone && (
-        <p className="size-required" data-testid="size-required">
-          Please select a size
-        </p>
-      )}
       {gone ? (
         /*
          * Nothing left to sell, so nothing to press. `edgecase.md` §8.2 gives

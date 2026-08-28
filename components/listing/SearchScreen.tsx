@@ -2,7 +2,7 @@
 
 import { useMemo, useState } from "react";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
+import { useBack } from "@/lib/useBack";
 import { BottomNav } from "@/components/shell/BottomNav";
 import { SHOPPABLE } from "@/data/products";
 import { listingName } from "@/lib/listing";
@@ -34,7 +34,7 @@ export function SearchScreen() {
   const [query, setQuery] = useState("");
   const [sort, setSort] = useState<SortId>("Recommended");
   const [sorting, setSorting] = useState(false);
-  const router = useRouter();
+  const goBack = useBack();
 
   const results = useMemo(() => applySort(search(query), sort), [query, sort]);
   const asked = query.trim();
@@ -47,7 +47,7 @@ export function SearchScreen() {
             type="button"
             className="ls-back"
             aria-label="Back"
-            onClick={() => router.back()}
+            onClick={goBack}
           >
             <ArrowLeft size={21} />
           </button>
