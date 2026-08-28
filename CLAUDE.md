@@ -130,10 +130,26 @@ bug is unrepresentable rather than merely tested for.
   `orientation: landscape` **and** `max-height: 600px` — all three matter, and
   it must not be simplified to a width or orientation check.
 - **The abstention product is Wrangler Men Relaxed Fit jeans, style 21895036.**
-  Myntra publishes no composition string at all for it — `Fabrics: Cotton` and
-  nothing else — so the feature staying silent is grounded in genuinely missing
+  Myntra publishes no composition string at all for it — `Material & Care` reads
+  `Cotton` and `Machine Wash`, where the Roadster's reads `79% Cotton, 19% Poly,
+  2% Spandex` — so the feature staying silent is grounded in genuinely missing
   data rather than staged. Do not swap in a different jeans SKU without checking
   the replacement also lacks a composition.
+
+  **The mechanism, so it never has to be re-derived** (asked again 28 Aug): a
+  fibre split supports confident guesses about weight, stretch and thickness;
+  the bare word *Cotton* supports one — that it is not see-through. So the
+  Wrangler's axes come out `opacity medium` and `weight · thickness · stretch ·
+  surface` all `low`, against the Roadster's four at high or medium.
+  `lib/engine/eligibility.ts:46` is the whole rule — `usableAxes(product).length
+  >= 2` — and one is not two. The state is `SILENT`, and `SILENT` renders
+  **nothing at all**: no card, no placeholder, no reserved gap. `?debug=1` on
+  that PDP prints the axis table and `usable axes 1`.
+
+  It is the answer to the question the room will ask — *what happens when you
+  are not sure?* — and being able to show the feature declining, on a garment
+  where the reason is Myntra's own missing data, is worth more than any sentence
+  that does render.
 
 ### From P2
 
@@ -732,10 +748,13 @@ propagate and some of it does.
 - **Home reorders after the rehearsed purchase.** Measured: the front rail opens
   `roadster · hrx-skinny · hrx-oversized · hrx-logo-green · puma · arrow-textured`,
   and after buying the Roadster it opens `hrx-skinny · …` — the bought garment
-  drops out, because `lib/feed.ts` ranks `OWNED` below every verdict. **This is
-  either the best unscripted moment in the demo or a surprise**, depending on
-  whether the script expects the first card to still be there. Worth deciding
-  before the room does.
+  drops out, because `lib/feed.ts` ranks `OWNED` below every verdict.
+  **Settled by Arvind, 28 Aug: leave it as it is.** So it is a line in the
+  walkthrough rather than a surprise — on the way back to home, *"notice it has
+  stopped showing me the jeans I just bought"*, which is the feature's own
+  argument happening on a screen that is not the feature. The alternative was
+  freezing the rail's order at first render; it was declined, and freezing it
+  would remove the moment along with the surprise.
 
 **Does not carry**
 
