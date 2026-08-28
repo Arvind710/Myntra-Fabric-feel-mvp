@@ -68,6 +68,25 @@ a different one each run, always `net::ERR_TIMED_OUT`, always green in
 isolation. It is the same contention the config comment describes, over a
 slower link. The local `npm test` is the gate; this is the spot check.
 
+**That is about the test runner, not about the site**, and the difference is
+worth stating because the sentence reads the other way round. Two Playwright
+workers are two headless browsers doing 129 tests back to back with no pauses,
+hitting **hundreds of distinct image URLs cold** — every surface asks the
+optimiser for a different width. Measured against production on 28 Aug:
+
+| | |
+|---|---|
+| An optimised image, first request | ~0.45s, `x-vercel-cache: MISS` |
+| The same image after that | **~0.15s, `HIT`** |
+| Home HTML | 0.17–0.42s |
+| **Two people browsing five screens each, at once** | zero errors |
+| **Eight people, four image-heavy screens each, no pauses** | ~3s per screen, **zero errors** |
+
+So a room opening the link together is fine, and `edgecase.md` §9's *"two people
+open the link at once → independent sessions"* holds. **The one practical
+consequence for P7: open the URL once before the meeting.** The first visitor
+per image size pays for the optimisation; everyone after them gets a CDN hit.
+
 ## The seam that matters
 
 `data/catalogue.generated.ts` (what Myntra publishes, fetched and frozen) is
