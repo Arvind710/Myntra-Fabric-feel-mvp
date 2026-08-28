@@ -24,7 +24,8 @@ import type { AnchorCandidate } from "./types";
  *
  * `architectureplan.md` §6.4 writes it as a three-line filter and every line is
  * load-bearing. The profile clause is DEMO-CRITICAL: without it the engine can
- * compare a man's jeans against a kurta bought for his mother (`edgecase.md` §4.2).
+ * compare the shopper's jeans against a kurta bought for their mother
+ * (`edgecase.md` §4.2).
  */
 export function wardrobe(
   orders: Order[],

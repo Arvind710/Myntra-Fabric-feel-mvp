@@ -95,14 +95,14 @@ function order(
     size: options.size ?? "32",
     orderedAt: monthsBeforeEpoch(options.months ?? 4),
     status: options.status ?? "delivered",
-    purchasedFor: options.purchasedFor ?? "arvind",
+    purchasedFor: options.purchasedFor ?? "aryaan",
     reviewed: options.reviewed ?? false,
     repeatPurchase: false,
   };
 }
 
 /** The seeded world, which most golden cases can be expressed against. */
-const seeded = (id: string, profileId: ProfileId = "arvind", anchorOverride?: string) =>
+const seeded = (id: string, profileId: ProfileId = "aryaan", anchorOverride?: string) =>
   evaluate({ viewed: getProduct(id)!, orders: ORDERS, profileId, anchorOverride });
 
 /* ------------------------------------------------------------------ *
@@ -123,7 +123,7 @@ describe("E2 §4.1 · anchor selection", () => {
     const result = evaluate({
       viewed: getProduct("jeans-roadster-slim")!,
       orders: [order("j", { status: "refund-credited" }), order("t")],
-      profileId: "arvind",
+      profileId: "aryaan",
       catalogue: [...PRODUCTS, jeans, tee],
     });
     expect(result.state).toBe("INVITE_NO_TYPE");
@@ -134,7 +134,7 @@ describe("E2 §4.1 · anchor selection", () => {
     const result = evaluate({
       viewed: getProduct("trackpants-adidas")!,
       orders: ORDERS,
-      profileId: "arvind",
+      profileId: "aryaan",
     });
     // o-007 is the cancelled pair of track pants, and it is the only pair he
     // ever ordered — so the state is an invitation, not a comparison.
@@ -150,11 +150,11 @@ describe("E2 §4.1 · anchor selection", () => {
   });
 
   it("A5 · another profile's garment is invisible — DEMO-CRITICAL", () => {
-    // The kurta belongs to Amma. Comparing a man's jeans to his mother's kurta
+    // The kurta belongs to Amma. Comparing the shopper's jeans to their mother's kurta
     // is the single most embarrassing output this feature could produce.
-    const asArvind = seeded("kurta-libas-cotton", "arvind");
-    expect(asArvind.state).toBe("INVITE_NO_TYPE");
-    expect(asArvind.candidates).toHaveLength(0);
+    const asAryaan = seeded("kurta-libas-cotton", "aryaan");
+    expect(asAryaan.state).toBe("INVITE_NO_TYPE");
+    expect(asAryaan.candidates).toHaveLength(0);
 
     const asAmma = seeded("kurta-libas-cotton", "amma");
     expect(asAmma.state).toBe("OWNED");
@@ -168,7 +168,7 @@ describe("E2 §4.1 · anchor selection", () => {
     const result = evaluate({
       viewed: getProduct("jeans-roadster-slim")!,
       orders: [order("trimmer-philips", { size: "Onesize" })],
-      profileId: "arvind",
+      profileId: "aryaan",
     });
     expect(result.state).toBe("INVITE_NO_HISTORY");
   });
@@ -185,7 +185,7 @@ describe("E2 §4.1 · anchor selection", () => {
       order("twin-new", { months: 3, id: "t-b" }),
     ];
     const run = () =>
-      evaluate({ viewed, orders, profileId: "arvind", catalogue: [older, newer, viewed] });
+      evaluate({ viewed, orders, profileId: "aryaan", catalogue: [older, newer, viewed] });
 
     // Identical fabric on both candidates, so similarity cannot decide it.
     expect(run().anchor?.product.id).toBe("twin-new");
@@ -198,7 +198,7 @@ describe("E2 §4.1 · anchor selection", () => {
       order("twin-new", { months: 3, id: "t-a" }),
     ];
     const tiedRun = () =>
-      evaluate({ viewed, orders: tied, profileId: "arvind", catalogue: [older, newer, viewed] });
+      evaluate({ viewed, orders: tied, profileId: "aryaan", catalogue: [older, newer, viewed] });
     expect(tiedRun().anchor?.order.id).toBe("t-a");
     expect(tiedRun().anchor?.order.id).toBe("t-a");
   });
@@ -221,7 +221,7 @@ describe("E2 §4.1 · anchor selection", () => {
     const result = evaluate({
       viewed: getProduct("jeans-levis-511")!,
       orders: [order("jeans-levis-511", { size: "36" })],
-      profileId: "arvind",
+      profileId: "aryaan",
     });
     expect(result.state).toBe("OWNED");
     expect(result.sentence).toContain("in 36");
@@ -244,7 +244,7 @@ describe("E2 §4.1 · anchor selection", () => {
     expect(result.anchor?.product.id).not.toBe("jeans-flying-machine");
 
     // Reachable by switching, and the sentence regenerates against it.
-    const switched = seeded("jeans-roadster-slim", "arvind", stale!.order.id);
+    const switched = seeded("jeans-roadster-slim", "aryaan", stale!.order.id);
     expect(switched.anchor?.product.id).toBe("jeans-flying-machine");
     expect(switched.sentence).toContain("Flying Machine");
   });
@@ -260,7 +260,7 @@ describe("E2 §4.1 · anchor selection", () => {
     const result = evaluate({
       viewed: getProduct("jeans-roadster-slim")!,
       orders: [order("tshirt-hrx-logo-navy", { size: "M" })],
-      profileId: "arvind",
+      profileId: "aryaan",
     });
     expect(result.state).toBe("INVITE_NO_TYPE");
   });
@@ -277,30 +277,30 @@ describe("E2 §4.2 · the invite-or-silence truth table", () => {
   const teeOrder = [order("tshirt-hrx-logo-navy", { size: "M" })];
 
   it("row 1 · fabric ✅ history ✅ type ✅ → a verdict", () => {
-    const result = evaluate({ viewed: withFabric, orders: jeansOrder, profileId: "arvind" });
+    const result = evaluate({ viewed: withFabric, orders: jeansOrder, profileId: "aryaan" });
     expect(result.state).toBe("VERDICT_CONTRAST");
   });
 
   it("row 2 · fabric ✅ history ✅ type ❌ → INVITE_NO_TYPE", () => {
-    const result = evaluate({ viewed: withFabric, orders: teeOrder, profileId: "arvind" });
+    const result = evaluate({ viewed: withFabric, orders: teeOrder, profileId: "aryaan" });
     expect(result.state).toBe("INVITE_NO_TYPE");
   });
 
   it("row 3 · fabric ✅ history ❌ → INVITE_NO_HISTORY", () => {
-    const result = evaluate({ viewed: withFabric, orders: [], profileId: "arvind" });
+    const result = evaluate({ viewed: withFabric, orders: [], profileId: "aryaan" });
     expect(result.state).toBe("INVITE_NO_HISTORY");
   });
 
   // The three silent rows are the ones that regress invisibly: nothing visibly
   // breaks when they start inviting instead (`evals.md` §4.2).
   it("row 4 · fabric ❌ history ✅ type ✅ → SILENT", () => {
-    const result = evaluate({ viewed: noFabric, orders: jeansOrder, profileId: "arvind" });
+    const result = evaluate({ viewed: noFabric, orders: jeansOrder, profileId: "aryaan" });
     expect(result.state).toBe("SILENT");
     expect(result.sentence).toBeNull();
   });
 
   it("row 5 · fabric ❌ history ✅ type ❌ → SILENT", () => {
-    const result = evaluate({ viewed: noFabric, orders: teeOrder, profileId: "arvind" });
+    const result = evaluate({ viewed: noFabric, orders: teeOrder, profileId: "aryaan" });
     expect(result.state).toBe("SILENT");
     expect(result.sentence).toBeNull();
   });
@@ -308,7 +308,7 @@ describe("E2 §4.2 · the invite-or-silence truth table", () => {
   it("row 6 · fabric ❌ history ❌ → SILENT, never an invitation", () => {
     // Inviting here would be theatre: work requested that cannot help, because
     // the missing piece is Myntra's and not the shopper's (`edgecase.md` §3).
-    const result = evaluate({ viewed: noFabric, orders: [], profileId: "arvind" });
+    const result = evaluate({ viewed: noFabric, orders: [], profileId: "aryaan" });
     expect(result.state).toBe("SILENT");
     expect(result.sentence).toBeNull();
   });
@@ -427,7 +427,7 @@ describe("E2 §4.4 · numbers", () => {
     const result = evaluate({
       viewed: absurd,
       orders: [order("anchor")],
-      profileId: "arvind",
+      profileId: "aryaan",
       catalogue: [absurd, anchor],
     });
     expect(result.deltas.find((d) => d.axis === "weight")?.exceedsCeiling).toBe(true);
@@ -457,7 +457,7 @@ describe("E2 §4.5 · determinism", () => {
   it("produces byte-identical output across 100 runs", () => {
     const once = () =>
       JSON.stringify(
-        PRODUCTS.map((viewed) => evaluate({ viewed, orders: ORDERS, profileId: "arvind" })),
+        PRODUCTS.map((viewed) => evaluate({ viewed, orders: ORDERS, profileId: "aryaan" })),
       );
     const first = once();
     for (let i = 0; i < 99; i += 1) expect(once()).toBe(first);
@@ -497,7 +497,7 @@ describe("E2 · switching the anchor regenerates the sentence", () => {
   it("never renders the old sentence against a new anchor name", () => {
     const base = seeded("jeans-roadster-slim");
     const other = base.candidates.find((c) => c.order.id !== base.anchor!.order.id)!;
-    const switched = seeded("jeans-roadster-slim", "arvind", other.order.id);
+    const switched = seeded("jeans-roadster-slim", "aryaan", other.order.id);
 
     expect(switched.anchor!.order.id).toBe(other.order.id);
     expect(switched.sentence).not.toBe(base.sentence);

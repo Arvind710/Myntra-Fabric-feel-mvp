@@ -272,3 +272,144 @@
   background: var(--myntra-pink);
   cursor: pointer;
 }
+
+/* ------------------------------------------------------------------ *
+ * The size sheet — `reference-capture.md` §26
+ *
+ * Myntra's own furniture, like everything else in this file: the sheet, the
+ * scrim and the pink full-width CTA are already here, and this adds only what
+ * the size variant puts inside them. The chips reuse `.size-chip` from pdp.css
+ * so the three states cannot drift between the page and the sheet.
+ * ------------------------------------------------------------------ */
+
+.picker-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.picker-title {
+  margin: 0;
+  font-size: 17px;
+  font-weight: var(--weight-bold);
+  color: var(--text-heading);
+}
+
+/* A mark: there is no size chart behind it (`architectureplan.md` §5). */
+.picker-chart {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  font-size: 14px;
+  font-weight: var(--weight-bold);
+  color: var(--myntra-pink);
+}
+
+.picker-chips {
+  display: flex;
+  gap: 10px;
+  margin: 0 -16px;
+  padding: 16px 16px 0;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.picker-chips::-webkit-scrollbar {
+  display: none;
+}
+
+.picker-slot {
+  display: flex;
+  flex: 0 0 auto;
+  flex-direction: column;
+  align-items: center;
+}
+
+/*
+ * Taller and wider than the page's chip, because it carries the price under the
+ * label (§26). The price is the garment's own on every chip — it does not vary
+ * by size in this catalogue, and printing what is true beats printing nothing.
+ */
+.picker-chip {
+  display: flex;
+  width: 64px;
+  height: 62px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+}
+
+.picker-chip-label {
+  font-size: 15px;
+  font-weight: var(--weight-bold);
+}
+
+.picker-chip-price {
+  font-size: 12px;
+  font-weight: var(--weight-regular);
+  color: var(--text-muted);
+}
+
+.picker-chip[data-state="on"] .picker-chip-price {
+  color: var(--surface);
+}
+
+.picker-chip[data-state="off"] .picker-chip-price {
+  color: var(--grey-300);
+}
+
+/* Seller · delivery on the left, MRP · price · discount on the right. It
+   appears only once a size is chosen, which is what the frames show. */
+.picker-summary {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 14px;
+  padding-top: 14px;
+  border-top: 1px solid var(--border);
+}
+
+.picker-summary-left,
+.picker-summary-right {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  font-size: 13px;
+  color: var(--text-secondary);
+}
+
+.picker-summary-right {
+  align-items: flex-end;
+  text-align: right;
+}
+
+.picker-summary-left b {
+  font-weight: var(--weight-bold);
+  color: var(--text-heading);
+}
+
+.picker-summary-right s {
+  color: var(--text-muted);
+}
+
+.picker-summary-right b {
+  font-size: 15px;
+  font-weight: var(--weight-bold);
+  color: var(--text-heading);
+}
+
+.picker-summary-right em {
+  font-style: normal;
+  font-weight: var(--weight-bold);
+  color: var(--accent-orange);
+}
+
+/* The pink CTA is `.sheet-dismiss`, Myntra's own; it only differs in being
+   unavailable until there is a size to confirm. */
+.picker-cta:disabled {
+  opacity: 0.45;
+  cursor: default;
+}

@@ -1,7 +1,8 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useCallback, useMemo, useState } from "react";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { useBack } from "@/lib/useBack";
 import { BottomNav } from "@/components/shell/BottomNav";
 import { SHOPPABLE } from "@/data/products";
@@ -29,12 +30,36 @@ import { ArrowLeft, Cross, MyntraMark, Search } from "@/components/pdp/icons";
  * category and colour, case-folded, substring. A catalogue of fifteen does not
  * need ranking, and inventing relevance weights would be inventing the one
  * thing this artefact is careful never to fake: a model.
+ *
+ * **The term lives in the URL, as `?q=`.** It used to be component state alone,
+ * which meant opening a garment from the results and pressing back returned you
+ * to an empty search field — the results you had just been reading, gone. The
+ * page reads `?q=` on the server and hands it down, so a search URL arrives
+ * with its results already in the HTML; the field is then driven by local state
+ * so typing has no round trip in it, and each keystroke `replace`s the URL so
+ * the history entry the back arrow returns to carries the term.
  */
-export function SearchScreen() {
-  const [query, setQuery] = useState("");
+export function SearchScreen({ initialQuery = "" }: { initialQuery?: string }) {
+  const router = useRouter();
+  /* Seeded from the URL by the server, then owned locally — a controlled input
+     reading straight from the router would put a navigation between each
+     keystroke and the character appearing. */
+  const [query, setQuery] = useState(initialQuery);
   const [sort, setSort] = useState<SortId>("Recommended");
   const [sorting, setSorting] = useState(false);
   const goBack = useBack();
+
+  const ask = useCallback(
+    (term: string) => {
+      setQuery(term);
+      // `replace`, not `push`: typing six characters must not put six entries
+      // behind the back arrow.
+      router.replace(term.trim() ? `/search?q=${encodeURIComponent(term)}` : "/search", {
+        scroll: false,
+      });
+    },
+    [router],
+  );
 
   const results = useMemo(() => applySort(search(query), sort), [query, sort]);
   const asked = query.trim();
@@ -61,14 +86,14 @@ export function SearchScreen() {
               placeholder="Search for brands and products"
               aria-label="Search for brands and products"
               data-testid="search-input"
-              onChange={(event) => setQuery(event.target.value)}
+              onChange={(event) => ask(event.target.value)}
             />
             {asked ? (
               <button
                 type="button"
                 className="ls-clear"
                 aria-label="Clear search"
-                onClick={() => setQuery("")}
+                onClick={() => ask("")}
               >
                 <Cross size={16} />
               </button>
@@ -83,7 +108,7 @@ export function SearchScreen() {
       </header>
 
       {!asked ? (
-        <Suggestions onPick={setQuery} />
+        <Suggestions onPick={ask} />
       ) : results.length === 0 ? (
         <NothingFound what={asked} />
       ) : (

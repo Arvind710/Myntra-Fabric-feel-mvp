@@ -272,6 +272,46 @@ The artefact is handled by executives who did not rehearse.
 
 ---
 
+## 11a. The size sheet and the Buy Now path — added 28 August
+
+Both were built from `reference-capture.md` §26–27 after the captures arrived,
+and both are **purchase paths**, which makes them the only screens in the
+artefact where a mistake costs the shopper money rather than credibility. They
+get their own table for that reason, and eval **E8** works through it row by
+row.
+
+### The size sheet
+
+| Case | Behaviour |
+|---|---|
+| **Add to Bag or Buy Now with no size** | The sheet opens. **This replaces the invented `Please select a size` line**, which is retired — the sheet is captured now, so rendering it invents nothing |
+| **`DONE` on the Add to Bag sheet** | **Adds to the bag** and closes. One tap, not two — you pressed Add to Bag, you were asked one question, the thing you asked for happens (confirmed by Arvind, 28 Aug) |
+| **`Buy Now` inside the sheet** | Opens `Review Order` for that one garment |
+| **A size chosen in the sheet** | Selects the chip on the PDP behind it. **There is one size on this screen**, the same rule as the one profile behind two cards (§4.2) |
+| **The sheet on a garment already sized** | Never opens. Both buttons act directly — the sheet answers a question that has an answer |
+| **Out of stock** | Unreachable: the OOS PDP renders `OUT OF STOCK` in place of the CTA pair (§8.2), so there is no button to open it |
+| **A sold-out size inside the sheet** | Greyed and struck, and not selectable — the same three chip states the PDP carries |
+| **Dismissing the sheet** | Scrim tap or back. Nothing is added, nothing is selected, the PDP is exactly as it was |
+| **Per-size price on the chips** | The garment's own price under every chip. It does not vary by size in this catalogue, and printing what is true beats printing nothing |
+| **The brand-sizing checkbox and the measurement line** | **Not built.** Both need data we do not have — a second size scale per brand, and a size chart. Inventing body measurements on a screen about fit is the one place this artefact cannot afford to be caught inventing |
+
+### Buy Now
+
+| Case | Behaviour |
+|---|---|
+| **The bag already has items** | **They are not in this order and not on this screen.** Buy Now is single-item; the bag is untouched and its count does not move. This is the bug the path was rebuilt to remove — it used to append to the bag and check out everything in it |
+| **Backing out of `Review Order`** | Nothing is committed and nothing was added. The old path left the garment silently in the bag |
+| **Buy Now on a garment that is already in the bag** | Buys one now. The bag keeps its line, unchanged |
+| **Profile attribution** | The order carries the PDP's active profile, exactly as a bag line does (§4.2). DEMO-CRITICAL, and it is a second way into `placeOrder` |
+| **Refresh on `Review Order`** | The session is in memory by design (§9), so there is nothing to review. Redirects home rather than rendering an empty screen |
+| **The coupon** | Derived from the price, like the MEGA DEAL bank offer: 10% capped at ₹150, rounded to ₹10, over a minimum the garment always clears. `Apply` really changes the total — it is arithmetic, not a model — and applies once |
+| **Delivery promise** | One date, from the fixed epoch, on all three screens. `Get it by Tomorrow` on the PDP and `Delivery by 2 days` on `Review Order` would be two answers about one garment — the tell the COD fee line was removed for (§9) |
+| **`Change Address`, `All Offers`, `Know More`** | Marks. Each leads to a screen this artefact does not build, and `architectureplan.md` §5 forbids an inert-but-clickable control |
+| **`Select` and `Confirm & Pay`** | Both open the payment screen, which is what the real app does (Arvind, 28 Aug). The order is placed from there |
+| **The stepper** | Absent. `Review Order` is not a step in Bag · Address · Payment, and drawing three steps on a screen that is one would be a lie about where the shopper is |
+
+---
+
 ## 12. Deliberately out of scope
 
 Named so they do not resurface as gaps.

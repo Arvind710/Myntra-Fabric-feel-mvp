@@ -78,3 +78,25 @@ function closesAt(orderedAt: string): string {
 
 /** Tomorrow, in the seeded world — every delivery promise on every screen. */
 export const DELIVERY_DATE = shortDate(daysAfterEpoch(1));
+
+/* Two formatters rather than one: `en-GB` drops the comma after the weekday
+   when there is no year in the pattern, and Myntra prints it. */
+const WEEKDAY = new Intl.DateTimeFormat("en-GB", {
+  weekday: "short",
+  timeZone: "UTC",
+});
+
+/**
+ * `Fri, 28 Aug` — the same promise as `DELIVERY_DATE`, in the longer form the
+ * size sheet and `Review Order` print (`reference-capture.md` §26–27).
+ *
+ * **It is the same day.** The PDP says *"Get it by Tomorrow"*, these two say the
+ * date it falls on, and all three are one number computed once. The captured
+ * `Review Order` says *"Delivery by 2 days"*; using that phrasing here would
+ * put two different answers about one garment on two screens, which is the tell
+ * the COD fee line was removed for (`edgecase.md` §9).
+ */
+export const DELIVERY_DAY = (() => {
+  const day = new Date(Date.parse(daysAfterEpoch(1)));
+  return `${WEEKDAY.format(day)}, ${SHORT.format(day)}`;
+})();

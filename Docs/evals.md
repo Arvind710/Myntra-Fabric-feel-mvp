@@ -264,6 +264,55 @@ Separately, the artefact should emit the **events a real deployment would read**
 
 ---
 
+## 9a. E8 — the two purchase paths
+
+Added 28 August, when `reference-capture.md` §26–27 arrived. It has its own
+section rather than a few more rows in E6 because these are the only screens in
+the artefact where being wrong costs the shopper **money** rather than
+credibility, and because the bug that prompted them — Buy Now checking out the
+whole bag — was invisible to every eval we had.
+
+Every row of `edgecase.md` §11a, and these in particular:
+
+### The size sheet
+
+- **Opens from both buttons, on any garment with no size chosen**, and is the
+  same component with a different CTA — `DONE` from Add to Bag, `Buy Now` from
+  Buy Now
+- **`DONE` adds to the bag.** The count moves, the sheet closes, the CTA becomes
+  `Go to Bag`. One tap
+- **The size chosen inside it is the size on the PDP.** Assert the chip behind
+  the sheet, not just the sheet's own state
+- **Never opens when a size is already chosen** — both buttons act directly
+- **Dismissing adds nothing and selects nothing**
+- A sold-out chip is struck and cannot be chosen
+- The retired `Please select a size` line **no longer exists anywhere**, and the
+  eval asserts its absence so it cannot come back alongside the sheet
+
+### Buy Now
+
+- **The bag is untouched.** Put a garment in the bag, Buy Now a different one,
+  and assert: the bag count is unchanged, `Review Order` shows one item, and the
+  placed order has exactly one line. **This is the regression check for the
+  original bug** and the single most important assertion in E8
+- **Backing out commits nothing and adds nothing**
+- `Review Order` carries every element of §27, in order
+- **Every number on it is derived and agrees with every other number**: total
+  MRP, discount, platform fee and total amount are one arithmetic; the header's
+  `You're saving` equals the price card's; applying the coupon moves the total
+  by exactly the coupon's amount, once
+- **The profile survives the path.** Buy Now while shopping for Amma and the
+  order is Amma's — the DEMO-CRITICAL attribution filter reached through a
+  second door
+- **One delivery date across the PDP, the sheet and `Review Order`**
+- `Change Address`, `All Offers` and `Know More` are marks; `Select` and
+  `Confirm & Pay` both reach the payment screen
+- A refresh on `Review Order` lands on home, not on an empty screen
+
+**E7 remains the release gate**, and now includes E8.
+
+---
+
 ## 10. Tooling — proportionate to eight days
 
 | Layer | Tool | Justification |

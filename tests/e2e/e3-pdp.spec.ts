@@ -19,7 +19,7 @@ import { DEFAULT_PROFILE_ID } from "../../data/user";
 const HERO = "jeans-roadster-slim";
 /** Myntra publishes no composition for this SKU, so the feature stays silent. */
 const ABSTENTION = "jeans-wrangler-relaxed";
-/** Arvind's own jeans, bought twice — the OWNED path. */
+/** Aryaan's own jeans, bought twice — the OWNED path. */
 const OWNED = "jeans-levis-511";
 
 const PINK = "rgb(255, 62, 108)";
@@ -158,7 +158,7 @@ test.describe("E3 · Tier 1 sits where the size recommendation sits", () => {
   });
 
   test("their size comes from the same wardrobe ours reads", async ({ page }) => {
-    // Arvind bought the Levi's 511 in 32, twice. Both cards are fed by that one
+    // Aryaan bought the Levi's 511 in 32, twice. Both cards are fed by that one
     // order — which is the point worth more than the pixels.
     await page.goto(`/p/${HERO}`);
     await expect(page.getByTestId("size-recommendation")).toContainText(
@@ -192,12 +192,12 @@ test.describe("E3 · Tier 1 sits where the size recommendation sits", () => {
     /*
      * DEMO-CRITICAL (`edgecase.md` §4.2). Two cards on one screen each carry a
      * profile switcher; if they kept separate copies of "who is this for", the
-     * page could show a size for Arvind beside a fabric verdict for Amma. There
+     * page could show a size for Aryaan beside a fabric verdict for Amma. There
      * is one piece of state, and this is what proves it.
      */
     await page.goto(`/p/${HERO}`);
     await page.getByTestId("why-size").click();
-    await page.getByTestId("size-sheet").getByRole("button", { name: /Arvind/ }).click();
+    await page.getByTestId("size-sheet").getByRole("button", { name: /Aryaan/ }).click();
     await page.getByText("Amma", { exact: true }).click();
     await page.getByTestId("size-sheet").getByRole("button", { name: "Okay, Got it" }).click();
 
@@ -421,7 +421,7 @@ test.describe("E3 · switching the anchor regenerates the sentence in place", ()
 
   test("switching profile re-answers, and never leaks a wardrobe across", async ({ page }) => {
     // The DEMO-CRITICAL one (`edgecase.md` §4.2). Amma owns a kurta and nothing
-    // else, so the same jeans that compare for Arvind must invite for her.
+    // else, so the same jeans that compare for Aryaan must invite for her.
     await openSheet(page);
     await page.getByTestId("anchor-switcher").click();
     await page.getByTestId("switcher-menu").getByText("Amma", { exact: true }).click();

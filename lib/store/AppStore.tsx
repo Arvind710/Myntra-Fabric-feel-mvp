@@ -42,7 +42,7 @@ import type { Order, ProductId, ProfileId, Size } from "@/data/types";
  * **A purchase carries the profile it was made under.** `purchasedFor` is the
  * DEMO-CRITICAL attribution filter (`edgecase.md` §4.2). If the bag dropped it
  * and defaulted to the account holder, buying a kurta while shopping for Amma
- * would put it in Arvind's wardrobe — the single most embarrassing output this
+ * would put it in Aryaan's wardrobe — the single most embarrassing output this
  * feature could produce, reintroduced through the checkout rather than through
  * the engine.
  */
@@ -57,6 +57,16 @@ export interface BagLine {
 
 interface AppStore {
   bag: BagLine[];
+  /**
+   * The garment being bought *now* — one line, and **never in the bag**.
+   *
+   * `reference-capture.md` §27 settles it: the captured bag badge reads 6
+   * throughout the Buy Now path and `Review Order` shows one garment. Before
+   * this existed, Buy Now appended to the bag and jumped to the address step,
+   * so a shopper who tapped it on a ₹679 pair of jeans with a tee already in
+   * the bag placed an order for both — and never saw a screen that said so.
+   */
+  buyNow: BagLine | null;
   wishlist: ProductId[];
   /** Orders placed in this session, newest first. */
   placed: Order[];
@@ -71,6 +81,12 @@ interface AppStore {
   toggleWishlist: (productId: ProductId) => void;
   /** Empties the bag into the wardrobe. Returns the new order's id. */
   placeOrder: () => string;
+  /** Starts a single-item purchase. Overwrites any earlier one; the bag is
+   *  not touched, now or when the order is placed. */
+  startBuyNow: (line: BagLine) => void;
+  /** Places the Buy Now line as a one-line order. Returns the new order's id,
+   *  or `null` if there is nothing to buy — which is what a refresh leaves. */
+  placeBuyNow: () => string | null;
   findOrder: (orderId: string) => Order[] | undefined;
 }
 
@@ -96,6 +112,7 @@ export function AppStoreProvider({ children }: { children: ReactNode }) {
   const [wishlist, setWishlist] = useState<ProductId[]>(WISHLIST);
   const [placed, setPlaced] = useState<Order[]>([]);
   const [sequence, setSequence] = useState(1);
+  const [buyNow, setBuyNow] = useState<BagLine | null>(null);
 
   const addToBag = useCallback((line: BagLine) => {
     setBag((lines) => {
@@ -143,36 +160,34 @@ export function AppStoreProvider({ children }: { children: ReactNode }) {
 
   const placeOrder = useCallback(() => {
     const orderId = `o-live-${sequence}`;
-    const orderedAt = daysBeforeEpoch(0);
-    setPlaced((existing) => [
-      ...bag.map((line, index) => ({
-        id: `${orderId}-${index + 1}`,
-        productId: line.productId,
-        size: line.size,
-        orderedAt,
-        status: DEMO_PURCHASE_STATUS,
-        purchasedFor: line.profileId,
-        reviewed: false,
-        // A repeat only if this shopper already owns one. Read off the seeded
-        // wardrobe rather than guessed, so the "you've bought twice" sentence
-        // stays true after a demo purchase.
-        repeatPurchase: ORDERS.some(
-          (order) =>
-            order.productId === line.productId &&
-            order.purchasedFor === line.profileId,
-        ),
-      })),
-      ...existing,
-    ]);
+    setPlaced((existing) => [...bag.map(toOrder(orderId)), ...existing]);
     setSequence((n) => n + 1);
     setBag([]);
     return orderId;
   }, [bag, sequence]);
 
+  const startBuyNow = useCallback((line: BagLine) => setBuyNow(line), []);
+
+  /*
+   * The same order-building as the bag, on one line, and **`setBag` is not
+   * called**. That absence is the whole feature: `edgecase.md` §11a's first row
+   * is that the bag is untouched, and the way to make it untouched is to have
+   * no code here that could touch it.
+   */
+  const placeBuyNow = useCallback(() => {
+    if (!buyNow) return null;
+    const orderId = `o-live-${sequence}`;
+    setPlaced((existing) => [...[buyNow].map(toOrder(orderId)), ...existing]);
+    setSequence((n) => n + 1);
+    setBuyNow(null);
+    return orderId;
+  }, [buyNow, sequence]);
+
   const value = useMemo<AppStore>(() => {
     const orders = [...ORDERS, ...placed];
     return {
       bag,
+      buyNow,
       wishlist,
       placed,
       orders,
@@ -184,6 +199,8 @@ export function AppStoreProvider({ children }: { children: ReactNode }) {
       setQty,
       toggleWishlist,
       placeOrder,
+      startBuyNow,
+      placeBuyNow,
       findOrder: (orderId) => {
         const lines = placed.filter((order) => order.id.startsWith(`${orderId}-`));
         return lines.length > 0 ? lines : undefined;
@@ -191,6 +208,7 @@ export function AppStoreProvider({ children }: { children: ReactNode }) {
     };
   }, [
     bag,
+    buyNow,
     wishlist,
     placed,
     addToBag,
@@ -198,6 +216,8 @@ export function AppStoreProvider({ children }: { children: ReactNode }) {
     setQty,
     toggleWishlist,
     placeOrder,
+    startBuyNow,
+    placeBuyNow,
   ]);
 
   return <StoreContext.Provider value={value}>{children}</StoreContext.Provider>;
@@ -221,10 +241,40 @@ export function useOrders(): Order[] {
   return useStore().orders;
 }
 
+/**
+ * One bag line into one order line, for both purchase paths.
+ *
+ * It exists so that a Buy Now order and a bag order cannot differ in how they
+ * are attributed. `purchasedFor` is the DEMO-CRITICAL filter, and Buy Now is a
+ * second door into the wardrobe — a second copy of this mapping is how one door
+ * ends up defaulting to the account holder.
+ */
+function toOrder(orderId: string) {
+  const orderedAt = daysBeforeEpoch(0);
+  return (line: BagLine, index: number): Order => ({
+    id: `${orderId}-${index + 1}`,
+    productId: line.productId,
+    size: line.size,
+    orderedAt,
+    status: DEMO_PURCHASE_STATUS,
+    purchasedFor: line.profileId,
+    reviewed: false,
+    // A repeat only if this shopper already owns one. Read off the seeded
+    // wardrobe rather than guessed, so the "you've bought twice" sentence stays
+    // true after a demo purchase.
+    repeatPurchase: ORDERS.some(
+      (order) =>
+        order.productId === line.productId &&
+        order.purchasedFor === line.profileId,
+    ),
+  });
+}
+
 const noop = () => {};
 
 const BASELINE: AppStore = {
   bag: [],
+  buyNow: null,
   wishlist: WISHLIST,
   placed: [],
   orders: ORDERS,
@@ -236,6 +286,8 @@ const BASELINE: AppStore = {
   setQty: noop,
   toggleWishlist: noop,
   placeOrder: () => `o-live-1`,
+  startBuyNow: noop,
+  placeBuyNow: () => null,
   findOrder: () => undefined,
 };
 

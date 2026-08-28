@@ -41,7 +41,7 @@ const BASE = process.env.EVAL_BASE_URL ?? "https://myntra-fabric-mvp.vercel.app"
 
 function routeFor(row: SweepRow): string {
   const query = new URLSearchParams();
-  if (row.profile.id !== "arvind") query.set("profile", row.profile.id);
+  if (row.profile.id !== "aryaan") query.set("profile", row.profile.id);
   if (row.overrideOrderId) query.set("anchor", row.overrideOrderId);
   const suffix = query.toString();
   return `${BASE}/p/${row.product.id}${suffix ? `?${suffix}` : ""}`;

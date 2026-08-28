@@ -230,7 +230,7 @@ describe("E1 · the wardrobe selector excludes by construction", () => {
   });
 
   it("contains nothing bought for another profile", () => {
-    for (const order of eligible) expect(order.purchasedFor).toBe("arvind");
+    for (const order of eligible) expect(order.purchasedFor).toBe("aryaan");
   });
 
   it("contains no non-apparel", () => {

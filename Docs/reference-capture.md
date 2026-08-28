@@ -521,3 +521,72 @@ Three options:
 - Second confirmation that composition is the only fabric data on the page (§21)
 
 **Nothing further is blocking the build.**
+
+---
+
+## 26. The size sheet — captured 28 August
+
+Five frames of the Buy Now path (`Docs/ss/Buy-now flow/`) and three of the Add
+to Bag path (`Docs/ss/Add to bag size flow/`). **This section supersedes
+`CLAUDE.md`'s P4 decision that the size sheet is "a screen we do not invent".**
+It is no longer invented. It is captured.
+
+**One component, two callers.** The sheet is identical for both buttons; only
+the pink CTA differs — `DONE` from Add to Bag, `Buy Now` from Buy Now.
+
+### Before a size is chosen
+
+- Scrim over the darkened PDP; the sheet rises from the bottom
+- `Select Size` bold left, `Size Chart ›` pink right
+- The chip row, horizontally scrollable. **Each chip carries the price for that
+  size underneath the label.** Unavailable sizes are greyed and struck
+- `7 left` in orange under a low-stock chip, exactly as on the PDP
+- Add to Bag only: a checkbox — *"Show sizing used by U.S. Polo Assn."* —
+  switching the chips between the numeric scale (38 · 40 · 42 · 44 · 46) and the
+  brand's own (S · M · L · XL · XXL). Prices follow the chip position
+- Full-width pink CTA
+
+### After a size is chosen
+
+- The heading becomes `Size: 34` / `Size: L`
+- A measurement line appears beneath it: `BODY: To Fit Waist 34.0in` on the
+  Buy Now frame, `GARMENT: Chest 45.0in` on the Add to Bag frame
+- The chosen chip fills dark, as on the PDP
+- A summary row appears above the CTA:
+  `Seller: <NAME>` over `Delivery by Sun, 30 Aug - <pincode>` on the left;
+  `MRP ₹2199` struck over `₹1473 (33% OFF)` in orange on the right
+
+---
+
+## 27. Buy Now is a single-item path, and it does not touch the bag
+
+The frame that settles it: the bag badge reads **6** throughout, and the
+`Review Order` screen shows **one garment** with `Total MRP ₹3,490` — the
+viewed jeans' MRP alone. Buy Now does not add to the bag, does not check out
+what is already in the bag, and does not pass through Bag → Address → Payment.
+
+### `Review Order` — one screen, top to bottom
+
+1. Back arrow · `Review Order` bold · **`You're saving ₹1,900` in green
+   underneath it**, in the header itself
+2. `Delivery Details` section label with a pin glyph
+3. Address card — name in bold then the full address, then `Change Address ›`
+   in pink
+4. Attached under it, on a grey ground: the garment thumbnail, `Delivery by
+   2 days` bold, `Size: 34` grey
+5. `Coupons & Bank Offers` section label with a coupon glyph
+6. Coupon card — `Save ₹150 with MISSEDYOU` bold, the terms in grey beneath
+   (*"10% off upto Rs. 150 on minimum purchase of Rs. 1199"*), a pink outline
+   `Apply` button at the right, and `All Offers ›` beneath
+7. `Price Details` section label with a tag glyph
+8. Price card — `Total MRP ⓘ` · `Discount on MRP` in green · `Platform Fee`
+   with a pink `Know More` · dashed rule · `Total Amount` in bold · then a mint
+   band reading `You're Saving ₹1,900` in green
+9. Sticky foot, two rows: `Choose payment method` with a wallet glyph and a pink
+   `Select` at the right, then the full-width pink `Confirm & Pay ₹1,613`
+
+**`Select` and `Confirm & Pay` lead to the same payment screen** — confirmed by
+Arvind, 28 Aug.
+
+There is **no Bag · Address · Payment stepper** on this screen. It is not part
+of that flow.

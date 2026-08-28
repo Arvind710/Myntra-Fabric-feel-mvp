@@ -243,8 +243,8 @@ describe("E3 · the listing title", () => {
 describe("E3 · Myntra's own size recommendation", () => {
   it("reads the size the shopper actually kept, per garment type", () => {
     const jeans = PRODUCTS.find((p) => p.id === "jeans-roadster-slim")!;
-    // Arvind bought the Levi's 511 in 32, twice, and kept both.
-    expect(suggestSize(jeans, ORDERS, "arvind", PRODUCTS)).toEqual({
+    // Aryaan bought the Levi's 511 in 32, twice, and kept both.
+    expect(suggestSize(jeans, ORDERS, "aryaan", PRODUCTS)).toEqual({
       size: "32",
       fromHistory: true,
     });
@@ -274,8 +274,8 @@ describe("E3 · Myntra's own size recommendation", () => {
 
   it("is deterministic", () => {
     const tee = PRODUCTS.find((p) => p.id === "tshirt-hrx-oversized")!;
-    expect(suggestSize(tee, ORDERS, "arvind", PRODUCTS)).toEqual(
-      suggestSize(tee, ORDERS, "arvind", PRODUCTS),
+    expect(suggestSize(tee, ORDERS, "aryaan", PRODUCTS)).toEqual(
+      suggestSize(tee, ORDERS, "aryaan", PRODUCTS),
     );
   });
 });

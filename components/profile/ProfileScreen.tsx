@@ -40,7 +40,7 @@ import {
  * nobody puts a version number at the bottom of a prototype.
  *
  * The profile row is the reason this screen matters to the pitch rather than to
- * the breadth count. `Arvind · Amma · Ananya` are the same three profiles the
+ * the breadth count. `Aryaan · Amma · Ananya` are the same three profiles the
  * anchor filter reads, and the household is visible here before anyone opens a
  * sheet on the PDP to switch between them (`reference-capture.md` §18).
  */

@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useState } from "react";
 import { useRouter } from "next/navigation";
 import Image from "next/image";
 import Link from "next/link";
@@ -8,12 +8,14 @@ import { FeelsLike } from "@/components/feature/FeelsLike";
 import { colourwaysOf, isOutOfStock, PRODUCTS, SHOPPABLE } from "@/data/products";
 import { listingName } from "@/lib/listing";
 import { suggestSize } from "@/lib/size";
+import { SHIPPING_ADDRESS } from "@/data/user";
 import { useBack } from "@/lib/useBack";
 import { useStore } from "@/lib/store/AppStore";
 import type { Product, ProfileId } from "@/data/types";
 import { MiniCard } from "./MiniCard";
 import { Reviews } from "./Reviews";
 import { SizeRecommendation } from "./SizeRecommendation";
+import { SizeSheet } from "./SizeSheet";
 import { StudioStrip } from "./StudioStrip";
 import { StyleThisLook } from "./StyleThisLook";
 import {
@@ -87,7 +89,8 @@ export function Pdp({
    * by the same live order list — buy a pair of jeans during the demo and both
    * cards know about it on the next PDP (`edgecase.md` §8.3).
    */
-  const { orders, bagCount, inBag, addToBag, isWishlisted, toggleWishlist } = useStore();
+  const { orders, bagCount, inBag, addToBag, startBuyNow, isWishlisted, toggleWishlist } =
+    useStore();
   /*
    * The heart is the wishlist's heart, not a local boolean. P4 left it as a
    * mark because `/wishlist` did not exist; P5 built the screen, so the rule
@@ -99,40 +102,45 @@ export function Pdp({
   const suggested = suggestSize(product, orders, profile, PRODUCTS);
   const router = useRouter();
   /*
-   * The one micro-state this screen invents. Myntra opens a size sheet when you
-   * tap Add to Bag without a chip selected; inventing that sheet would be
-   * inventing a screen, and this artefact does not do that (`CLAUDE.md`). A line
-   * asking for the size is the smallest honest stand-in, and it points at the
-   * chips that are already on screen.
+   * **The size sheet, and which button opened it.**
+   *
+   * This used to be an invented line — *"Please select a size"* — because
+   * Myntra's own answer here is a bottom sheet, and inventing a screen is the
+   * one thing this artefact does not do. `reference-capture.md` §26 captured
+   * the sheet on 28 August, so it is built and the line is retired.
+   *
+   * `null` means closed. The value is the CTA the sheet should carry, which is
+   * the only thing that differs between its two callers.
    */
-  const [needSize, setNeedSize] = useState(false);
-  const chips = useRef<HTMLDivElement>(null);
+  const [picker, setPicker] = useState<"DONE" | "Buy Now" | null>(null);
   const goBack = useBack();
   const bagged = inBag(product.id);
   const gone = isOutOfStock(product);
 
   /** Puts the viewed garment in the bag, attributed to the profile on screen. */
-  const addCurrent = (): boolean => {
+  const addCurrent = (chosen: string) => {
+    addToBag({ productId: product.id, size: chosen, qty: 1, profileId: profile });
+  };
+
+  /**
+   * Buy Now — **one garment, and the bag is not touched** (`edgecase.md` §11a).
+   * It carries the profile the PDP is being shopped for, exactly as a bag line
+   * does, because this is the second door into the wardrobe.
+   */
+  const buyCurrent = (chosen: string) => {
+    startBuyNow({ productId: product.id, size: chosen, qty: 1, profileId: profile });
+    router.push("/checkout/review");
+  };
+
+  /* Both buttons: act if there is a size, ask if there is not. The sheet never
+     opens over a question that already has an answer. */
+  const press = (cta: "DONE" | "Buy Now") => {
     if (!size) {
-      setNeedSize(true);
-      /*
-       * **And bring the chips to the shopper.** The CTA pair is sticky, so it
-       * is on screen from the first pixel of the page while the size block is a
-       * long way below it — which meant tapping `Add to Bag` at the top of a
-       * PDP set a message nobody could see, and read as a button that did
-       * nothing at all. Myntra answers this by opening a size sheet; inventing
-       * that sheet would be inventing a screen, so the honest equivalent is to
-       * scroll to the control being asked for.
-       *
-       * The jump is instant rather than smooth on purpose: a smooth scroll is
-       * silently dropped in a background tab, and a control whose feedback
-       * depends on the tab having focus is the bug this is fixing, again.
-       */
-      chips.current?.scrollIntoView({ block: "center" });
-      return false;
+      setPicker(cta);
+      return;
     }
-    addToBag({ productId: product.id, size, qty: 1, profileId: profile });
-    return true;
+    if (cta === "DONE") addCurrent(size);
+    else buyCurrent(size);
   };
 
   const colourways = [product, ...colourwaysOf(product)];
@@ -310,7 +318,7 @@ export function Pdp({
           </span>
         </div>
 
-        <div className="size-chips" ref={chips}>
+        <div className="size-chips">
           {product.sizes.map((option) => (
             <div className="size-slot" key={option.label}>
               <button
@@ -321,10 +329,7 @@ export function Pdp({
                 }
                 disabled={!option.available}
                 aria-pressed={option.label === size}
-                onClick={() => {
-                  setSize(option.label === size ? null : option.label);
-                  setNeedSize(false);
-                }}
+                onClick={() => setSize(option.label === size ? null : option.label)}
               >
                 {option.label}
               </button>
@@ -335,16 +340,6 @@ export function Pdp({
           ))}
         </div>
 
-        {/*
-          Under the chips, not up by the button: the line points at the control
-          it is asking for, and the two have to be on screen together for that
-          to mean anything.
-        */}
-        {needSize && !gone && (
-          <p className="size-required" data-testid="size-required">
-            Please select a size
-          </p>
-        )}
 
         {/*
          * ★ The recommendation slot.
@@ -410,9 +405,7 @@ export function Pdp({
           type="button"
           className="cta-buy"
           data-testid="buy-now"
-          onClick={() => {
-            if (addCurrent()) router.push("/checkout/address");
-          }}
+          onClick={() => press("Buy Now")}
         >
           <Bag size={18} /> Buy Now
         </button>
@@ -425,12 +418,31 @@ export function Pdp({
             type="button"
             className="cta-add"
             data-testid="add-to-bag"
-            onClick={addCurrent}
+            onClick={() => press("DONE")}
           >
             <Bag size={18} /> Add to Bag
           </button>
         )}
       </div>
+      )}
+
+      {picker && (
+        <SizeSheet
+          product={product}
+          size={size}
+          cta={picker}
+          onSize={setSize}
+          onConfirm={() => {
+            /* `DONE` adds — one tap, not two. You pressed Add to Bag, you were
+               asked one question, and the thing you asked for happens
+               (`edgecase.md` §11a, confirmed by Arvind 28 Aug). */
+            if (!size) return;
+            setPicker(null);
+            if (picker === "DONE") addCurrent(size);
+            else buyCurrent(size);
+          }}
+          onClose={() => setPicker(null)}
+        />
       )}
 
       {/* ── delivery & services ────────────────────────────────────────── */}
@@ -439,7 +451,10 @@ export function Pdp({
         <div className="address">
           <Pin size={17} />
           <span className="address-who">
-            <b>Arvind Chaudhary</b> - 3/736 Kala Kuan,…
+            {/* From `data/user.ts` like every other surface — this was the one
+                screen with the address typed into it, which is how a person's
+                address ends up different on one screen out of five. */}
+            <b>{SHIPPING_ADDRESS.name}</b> - {SHIPPING_ADDRESS.line}
           </span>
           <span className="address-change">Change</span>
         </div>

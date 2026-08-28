@@ -1,6 +1,11 @@
 import { readdirSync, readFileSync } from "node:fs";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
+import { evaluate } from "@/lib/engine";
+import { feedOrder } from "@/lib/feed";
+import { ORDERS } from "@/data/orders";
+import { SHOPPABLE } from "@/data/products";
+import { DEFAULT_PROFILE_ID, SHIPPING_ADDRESS } from "@/data/user";
 
 /**
  * Eval E6 — **demo integrity, the static half** (`implementationplan.md` §9,
@@ -132,5 +137,75 @@ describe("E6 · a missing image is Myntra's grey, not a broken glyph", () => {
     expect(fallback).toContain('addEventListener("error", onError, true)');
     // And mounted, or none of it runs.
     expect(read("app/layout.tsx")).toContain("<ImageFallback />");
+  });
+});
+
+
+describe("E6 · the feed leads with garments the feature can speak about", () => {
+  const order = feedOrder(ORDERS, DEFAULT_PROFILE_ID);
+  const stateOf = (id: string) =>
+    evaluate({
+      viewed: SHOPPABLE.find((product) => product.id === id)!,
+      orders: ORDERS,
+      profileId: DEFAULT_PROFILE_ID,
+    }).state;
+
+  it("puts every verdict ahead of every invitation, owned and silent garment", () => {
+    /*
+     * The bug this was written for did not look like a bug: the catalogue's own
+     * order put four garments the shopper already owns among the first seven,
+     * so somebody handed the artefact cold tapped three of them, read *"You
+     * already own this"* each time, and concluded the feature was broken.
+     */
+    const rank = order.map((product) => {
+      const state = stateOf(product.id);
+      if (state.startsWith("VERDICT_")) return 0;
+      if (state.startsWith("INVITE_")) return 1;
+      return state === "OWNED" ? 2 : 3;
+    });
+    expect(rank).toEqual([...rank].sort((a, b) => a - b));
+  });
+
+  it("opens on a full rail of verdicts — six cards, six comparisons", () => {
+    // The rails and the grid all take their first six from here, so this is
+    // literally the first screenful.
+    for (const product of order.slice(0, 6)) {
+      expect(stateOf(product.id), product.id).toMatch(/^VERDICT_/);
+    }
+  });
+
+  it("ranks rather than hides — the whole catalogue is still in it, once", () => {
+    // Including the abstention product, which simply sorts last. A feed that
+    // fixed the first impression by dropping garments would be a different and
+    // much worse answer.
+    expect([...order].map((p) => p.id).sort()).toEqual(
+      SHOPPABLE.map((p) => p.id).sort(),
+    );
+  });
+
+  it("is deterministic, and stable within a rank", () => {
+    expect(feedOrder(ORDERS, DEFAULT_PROFILE_ID).map((p) => p.id)).toEqual(
+      order.map((p) => p.id),
+    );
+    // Ties keep the catalogue's order, so the server and the client agree.
+    const verdicts = order.filter((p) => stateOf(p.id).startsWith("VERDICT_"));
+    const catalogue = SHOPPABLE.filter((p) => stateOf(p.id).startsWith("VERDICT_"));
+    expect(verdicts.map((p) => p.id)).toEqual(catalogue.map((p) => p.id));
+  });
+});
+
+
+describe("E8 · the address is one address", () => {
+  it("keeps the pincode and the line in agreement", () => {
+    // The size sheet and `Review Order` print the pincode on its own beside a
+    // delivery date (`reference-capture.md` §26), so it is a field of its own —
+    // and a field of its own is a second place for an address to be wrong.
+    expect(SHIPPING_ADDRESS.line.endsWith(SHIPPING_ADDRESS.pincode)).toBe(true);
+  });
+
+  it("carries no phone number", () => {
+    // None was supplied, and a contact field is the one part of an address that
+    // could be dialled. Ten consecutive digits would be a phone number.
+    expect(SHIPPING_ADDRESS.line).not.toMatch(/\d{10}/);
   });
 });

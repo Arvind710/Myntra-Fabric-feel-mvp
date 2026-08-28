@@ -16,23 +16,23 @@ this project exists to avoid (`evals.md` §5.2).
 
 | | Required state | Reached by |
 |---|---|---|
-| ✅ | VERDICT_CONTRAST | `jeans-roadster-slim` as Arvind |
-| ✅ | VERDICT_SIMILAR — near-identical | `jeans-hrx-skinny` as Arvind |
-| ✅ | VERDICT_CAUTION | `tshirt-hrx-oversized` as Arvind |
-| ✅ | OWNED | `jeans-levis-511` as Arvind |
+| ✅ | VERDICT_CONTRAST | `jeans-roadster-slim` as Aryaan |
+| ✅ | VERDICT_SIMILAR — near-identical | `jeans-hrx-skinny` as Aryaan |
+| ✅ | VERDICT_CAUTION | `tshirt-hrx-oversized` as Aryaan |
+| ✅ | OWNED | `jeans-levis-511` as Aryaan |
 | ✅ | INVITE_NO_HISTORY | `jeans-roadster-slim` as Ananya |
-| ✅ | INVITE_NO_TYPE | `trackpants-adidas` as Arvind |
-| ✅ | SILENT from thin catalogue data — the abstention product | `jeans-wrangler-relaxed` as Arvind |
-| ✅ | A colour-only verdict | `jeans-hrx-skinny` as Arvind, switched |
-| ✅ | A cross-type verdict (hoodie ↔ sweatshirt) | `hoodie-puma` as Arvind |
-| ✅ | A repeat-purchase anchor | `jeans-roadster-slim` as Arvind |
-| ✅ | An anchor past the memory horizon, reached by switching | `jeans-roadster-slim` as Arvind, switched |
+| ✅ | INVITE_NO_TYPE | `trackpants-adidas` as Aryaan |
+| ✅ | SILENT from thin catalogue data — the abstention product | `jeans-wrangler-relaxed` as Aryaan |
+| ✅ | A colour-only verdict | `jeans-hrx-skinny` as Aryaan, switched |
+| ✅ | A cross-type verdict (hoodie ↔ sweatshirt) | `hoodie-puma` as Aryaan |
+| ✅ | A repeat-purchase anchor | `jeans-roadster-slim` as Aryaan |
+| ✅ | An anchor past the memory horizon, reached by switching | `jeans-roadster-slim` as Aryaan, switched |
 
 ## Content rules — `evals.md` §4.3
 
 ✅ All 41 generated sentences pass every content rule.
 
-## Arvind — the shopper
+## Aryaan — the shopper
 
 Wardrobe: Arrow shirt (December 2025) · Flying Machine jeans (June 2024) · HRX sweatshirt (November 2025) · HRX tee (February) · Levis 511 jeans (April) · Levis 511 jeans (June 2025)
 

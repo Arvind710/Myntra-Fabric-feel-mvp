@@ -183,12 +183,19 @@ test.describe("E4 · home is the app, in the captured order", () => {
       await expect(page.getByTestId(id), `${id} is missing from home`).toBeVisible();
     }
 
-    // `Buy It Again` is a real Myntra chip, and ours is read off the wardrobe:
-    // Arvind's Levi's are in it because he bought them.
-    await expect(
-      page.getByTestId("myntra-recommends").getByText("Buy It Again"),
-    ).toBeVisible();
-    await expect(page.getByTestId("myntra-recommends")).toContainText("Levis");
+    /*
+     * `Buy It Again` is a real Myntra chip, and ours is read off the wardrobe:
+     * Aryaan's Levi's are in it because they bought them.
+     *
+     * It is no longer the chip the module lands on — a row of garments the
+     * shopper already owns is the wrong first impression of a feature that
+     * compares against garments the shopper already owns (`lib/feed.ts`) — so
+     * the check taps it, which also proves the chips switch the row.
+     */
+    const recommends = page.getByTestId("myntra-recommends");
+    await expect(recommends).not.toContainText("Levis");
+    await recommends.getByText("Buy It Again").click();
+    await expect(recommends).toContainText("Levis");
   });
 
   test("the discount renders orange on the grid", async ({ page }) => {
@@ -260,7 +267,7 @@ test.describe("E4 · the rehearsed run", () => {
     await expect(page.getByTestId("order")).toBeVisible();
     await expect(page.getByTestId("order-id")).toHaveText("o-live-1");
     // Myntra's own field, and the one the whole attribution filter turns on.
-    await expect(page.getByTestId("purchased-for")).toContainText("Arvind");
+    await expect(page.getByTestId("purchased-for")).toContainText("Aryaan");
 
     expect(errors).toEqual([]);
   });
@@ -323,13 +330,16 @@ test.describe("E4 · the rehearsed run", () => {
   test("Add to Bag without a size asks for one rather than guessing", async ({
     page,
   }) => {
+    /*
+     * It used to ask with an invented line. `reference-capture.md` §26 captured
+     * Myntra's own answer — a bottom sheet — so that is what opens now, and E8
+     * is where the sheet itself is examined. What matters here, on the spine, is
+     * unchanged: nothing is guessed and nothing reaches the bag.
+     */
     await page.goto(`/p/${HERO}`);
     await page.getByTestId("add-to-bag").click();
-    await expect(page.getByTestId("size-required")).toBeVisible();
+    await expect(page.getByTestId("size-picker")).toBeVisible();
     await expect(page.getByTestId("pdp-bag-count")).toHaveCount(0);
-
-    await page.getByRole("button", { name: "32", exact: true }).click();
-    await expect(page.getByTestId("size-required")).toHaveCount(0);
   });
 
   test("the bag is empty on a cold open, and says so in Myntra's words", async ({

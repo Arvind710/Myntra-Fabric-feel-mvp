@@ -20,10 +20,14 @@ const STEPS = ["Bag", "Address", "Payment"] as const;
 export function FlowHeader({
   title,
   step,
+  note,
 }: {
   title: string;
   /** 0-based index into Bag · Address · Payment, or -1 once the order exists. */
   step: number;
+  /** The green line under the title on `Review Order` — *"You're saving ₹X"*
+   *  (`reference-capture.md` §27). It sits in the header, not in the page. */
+  note?: string;
 }) {
   const goBack = useBack();
   return (
@@ -37,7 +41,14 @@ export function FlowHeader({
         >
           <ArrowLeft size={21} />
         </button>
-        <h1 className="flow-title">{title}</h1>
+        <span className="flow-title-stack">
+          <h1 className="flow-title">{title}</h1>
+          {note && (
+            <span className="flow-note" data-testid="flow-note">
+              {note}
+            </span>
+          )}
+        </span>
       </div>
       {step >= 0 && (
         <div className="steps" aria-hidden="true">
@@ -120,12 +131,20 @@ export function FlowCta({
   href,
   onClick,
   testId,
+  above,
+  plain = false,
 }: {
   label: string;
   amount?: number;
   href?: string;
   onClick?: () => void;
   testId?: string;
+  /** Pinned above the button, inside the same foot — `Review Order` puts its
+   *  payment-method row there (`reference-capture.md` §27). */
+  above?: React.ReactNode;
+  /** Title case rather than Myntra's usual upper. `Confirm & Pay ₹1,613` is
+   *  title case in the capture; `PLACE ORDER` is not. */
+  plain?: boolean;
 }) {
   const body = (
     <>
@@ -134,7 +153,8 @@ export function FlowCta({
     </>
   );
   return (
-    <div className="flow-foot">
+    <div className="flow-foot" data-plain={plain}>
+      {above}
       {href ? (
         <Link href={href} className="flow-cta" data-testid={testId}>
           {body}

@@ -54,7 +54,7 @@ function watchConsole(page: Page): string[] {
  *  piece of state and either sheet moves it (`CLAUDE.md`, P3). */
 async function shopAs(page: Page, name: string) {
   await page.getByTestId("why-size").click();
-  await page.getByTestId("size-sheet").getByRole("button", { name: /Arvind|Amma|Ananya/ }).click();
+  await page.getByTestId("size-sheet").getByRole("button", { name: /Aryaan|Amma|Ananya/ }).click();
   await page.getByText(name, { exact: true }).click();
   await page.getByTestId("size-sheet").getByRole("button", { name: "Okay, Got it" }).click();
   await expect(page.getByTestId("size-sheet")).toHaveCount(0);
@@ -103,7 +103,7 @@ test.describe("E6 · 1 · no comparison ever crosses a profile", () => {
     /*
      * The DEMO-CRITICAL bug reintroduced through the checkout rather than
      * through the engine (`lib/store/AppStore.tsx`). Buy the Roadster while
-     * shopping for Amma; it must be an anchor for Amma and invisible to Arvind.
+     * shopping for Amma; it must be an anchor for Amma and invisible to Aryaan.
      * Nothing in E4 covers this — its rehearsed run buys as the account holder,
      * which is the case that cannot fail.
      */
@@ -119,7 +119,7 @@ test.describe("E6 · 1 · no comparison ever crosses a profile", () => {
     // The confirmation says so out loud, which is how the room sees it happen.
     await expect(page.getByTestId("purchased-for")).toContainText("Amma");
 
-    // Arvind opens another pair of jeans: the Roadster is not on offer.
+    // Aryaan opens another pair of jeans: the Roadster is not on offer.
     await page.getByTestId("continue-shopping").click();
     await page.locator(`a[href="/p/${OTHER_JEANS}"]`).first().click();
     await page.getByTestId("why-this-feel").click();
@@ -416,54 +416,79 @@ test.describe("E6 · 6 · opened cold a year later, it says the same thing", () 
  * ------------------------------------------------------------------ */
 
 /* ------------------------------------------------------------------ *
+ * The first screenful — `lib/feed.ts`
+ * ------------------------------------------------------------------ */
+
+test.describe("E6 · home leads with garments the feature answers for", () => {
+  test("the first rail is comparisons, and every one of them opens on a verdict", async ({
+    page,
+  }) => {
+    /*
+     * The unit half asserts the ordering; this asserts the consequence, which
+     * is the thing that actually went wrong. Somebody handed the artefact cold
+     * tapped the top of the feed, got *"You already own this"* three times, and
+     * said the feature was not working.
+     */
+    await page.goto("/");
+    const rail = page.getByTestId("continue-browsing");
+    const hrefs = await rail
+      .locator('a[href^="/p/"]')
+      .evaluateAll((links) => links.map((link) => link.getAttribute("href")!));
+    expect(hrefs.length).toBeGreaterThanOrEqual(6);
+
+    for (const href of hrefs.slice(0, 6)) {
+      const id = href.replace("/p/", "");
+      expect(verdictFor(id).state, `${id} leads the feed and has no verdict`).toMatch(
+        /^VERDICT_/,
+      );
+    }
+  });
+
+  test("Buy It Again is still there, one tap away, still read off the wardrobe", async ({
+    page,
+  }) => {
+    // Ranking, not hiding. The owned garments are still in the app and the
+    // module Myntra actually ships still does what it says.
+    await page.goto("/");
+    const recommends = page.getByTestId("myntra-recommends");
+    await recommends.getByText("Buy It Again").click();
+    await expect(recommends).toContainText("Levis");
+  });
+});
+
+/* ------------------------------------------------------------------ *
  * A tap always answers — `architectureplan.md` §5
  * ------------------------------------------------------------------ */
 
 test.describe("E6 · every control answers where the finger is", () => {
-  test("Add to Bag with no size brings the chips on screen, not just a line", async ({
+  test("neither button ever guesses a size, and neither goes quiet", async ({
     page,
   }) => {
     /*
-     * The bug this was written for: the CTA pair is sticky, so it is on screen
-     * from the first pixel of the page while the size block is a long way
-     * below it. Tapping `Add to Bag` at the top of a PDP set `Please select a
-     * size` where nobody could see it, and the button read as dead.
+     * The bug this block was written for: the CTA pair is sticky, so it is on
+     * screen from the first pixel of the page while the size block is a long way
+     * below it, and tapping `Add to Bag` at the top of a PDP set a message
+     * nobody could see. The message is gone — `reference-capture.md` §26 gave us
+     * Myntra's own answer, a sheet — and **the sheet arrives where the finger
+     * is**, which is the property that was actually missing.
      *
-     * Asserting the message exists is what the old check did and is not
-     * enough — the claim is that the shopper can *see* what they are being
-     * asked for, so both the message and the chips have to be in the viewport.
+     * E8 examines the sheet. This asserts only the part that belongs to demo
+     * integrity: a tap on either button always visibly answers, and never puts
+     * a garment in the bag on a guess.
      */
-    await page.goto(`/p/${HERO}`);
-    await expect(page.getByTestId("tier1")).toBeVisible();
-    expect(await page.evaluate(() => window.scrollY)).toBe(0);
+    for (const id of ["add-to-bag", "buy-now"] as const) {
+      await page.goto(`/p/${HERO}`);
+      await expect(page.getByTestId("tier1")).toBeVisible();
+      expect(await page.evaluate(() => window.scrollY)).toBe(0);
 
-    await page.getByTestId("add-to-bag").click();
+      await page.getByTestId(id).click();
+      await expect(page.getByTestId("size-picker")).toBeInViewport();
+      await expect(page.getByTestId("pdp-bag-count")).toHaveCount(0);
+      expect(new URL(page.url()).pathname).toBe(`/p/${HERO}`);
+    }
 
-    await expect(page.getByTestId("size-required")).toBeInViewport();
-    await expect(page.locator(".size-chips")).toBeInViewport();
-    await expect(page.getByTestId("pdp-bag-count")).toHaveCount(0);
-
-    // And choosing one from where the page put you clears it and works.
-    await page.getByRole("button", { name: "32", exact: true }).click();
+    // And the invented line it replaced is gone, so the two cannot both exist.
     await expect(page.getByTestId("size-required")).toHaveCount(0);
-    await page.getByTestId("add-to-bag").click();
-    await expect(page.getByTestId("pdp-bag-count")).toHaveText("1");
-  });
-
-  test("Buy Now goes straight to the address, skipping the bag", async ({ page }) => {
-    // The other half of the same bug — `Buy Now` runs the same guard, so it was
-    // just as silent without a size — and the path it takes when it does fire
-    // was never asserted anywhere: E4's rehearsed run goes through the bag.
-    await page.goto(`/p/${HERO}`);
-    await page.getByTestId("buy-now").click();
-    await expect(page.getByTestId("size-required")).toBeInViewport();
-    expect(new URL(page.url()).pathname).toBe(`/p/${HERO}`);
-
-    await page.getByRole("button", { name: "32", exact: true }).click();
-    await page.getByTestId("buy-now").click();
-    await expect(page.getByTestId("address")).toBeVisible();
-    await page.getByTestId("continue-to-payment").click();
-    await expect(page.getByTestId("payment")).toBeVisible();
   });
 
   test("back goes back — to the wishlist, the listing, the search", async ({
@@ -480,15 +505,19 @@ test.describe("E6 · every control answers where the finger is", () => {
       await expect.poll(() => new URL(page.url()).pathname).toBe(from);
     }
 
-    // Search is a live field rather than a query string, so it is reached the
-    // way a shopper reaches it. The term itself is session state and does not
-    // survive the trip — the screen does, which is what the arrow promises.
+    // Search is a live field rather than a query string in the address bar, so
+    // it is reached the way a shopper reaches it — and **the term comes back
+    // with it**. It used to be component state alone, so backing out of a
+    // result landed on an empty field with the results gone.
     await page.goto("/search");
     await page.getByTestId("search-input").fill("roadster");
+    await expect.poll(() => new URL(page.url()).search).toBe("?q=roadster");
     await page.locator('a[href^="/p/"]').first().click();
     await expect(page.getByTestId("size-block")).toBeVisible();
+
     await page.getByRole("button", { name: "Back" }).click();
-    await expect(page.getByTestId("search-input")).toBeVisible();
+    await expect(page.getByTestId("search-input")).toHaveValue("roadster");
+    await expect(page.getByTestId("search-count")).toContainText("roadster");
   });
 
   test("back on a route opened cold goes home rather than nowhere", async ({

@@ -27,8 +27,23 @@
   display: flex;
   align-items: center;
   gap: 10px;
-  height: 52px;
+  min-height: 52px;
   padding: 0 12px;
+}
+
+/* `Review Order` stacks a green saving under the title (§27). */
+.flow-title-stack {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 1px;
+  padding: 6px 0;
+}
+
+.flow-note {
+  font-size: 14px;
+  font-weight: var(--weight-bold);
+  color: var(--success);
 }
 
 .flow-back {
@@ -284,6 +299,13 @@
  */
 .flow-tabbed .flow-foot {
   bottom: calc(56px + env(safe-area-inset-bottom, 0px));
+}
+
+.flow-foot[data-plain="true"] .flow-cta {
+  height: 50px;
+  font-size: 15px;
+  letter-spacing: 0;
+  text-transform: none;
 }
 
 .flow-foot {
@@ -563,4 +585,203 @@
   font-size: 13px;
   font-weight: var(--weight-bold);
   color: var(--text-heading);
+}
+
+
+/* ------------------------------------------------------------------ *
+ * Review Order — the whole of Buy Now (`reference-capture.md` §27)
+ * ------------------------------------------------------------------ */
+
+.rv-label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 16px 0 8px;
+  padding: 0 14px;
+  font-size: 14px;
+  font-weight: var(--weight-bold);
+  color: var(--text-secondary);
+}
+
+.rv-card {
+  margin: 0 14px;
+  border-radius: 10px;
+  background: var(--surface);
+  overflow: hidden;
+}
+
+.rv-address {
+  padding: 14px;
+}
+
+.rv-address-line {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.45;
+  color: var(--text-primary);
+}
+
+.rv-address-line b {
+  font-weight: var(--weight-bold);
+  color: var(--text-heading);
+}
+
+/* Marks, all three: each leads to a screen this artefact does not build. */
+.rv-change,
+.rv-all-offers,
+.rv-know {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  font-weight: var(--weight-bold);
+  color: var(--myntra-pink);
+}
+
+.rv-change {
+  margin-top: 12px;
+  font-size: 14px;
+}
+
+/* The item sits on a grey ground, attached under the address (§27). */
+.rv-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 14px;
+  background: var(--background-alt);
+}
+
+.rv-item img {
+  border-radius: 4px;
+  object-fit: cover;
+}
+
+.rv-item-body {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.rv-item-body b {
+  font-size: 15px;
+  font-weight: var(--weight-bold);
+  color: var(--text-heading);
+}
+
+.rv-item-body i {
+  font-style: normal;
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+.rv-coupon {
+  padding: 14px;
+}
+
+.rv-coupon-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.rv-coupon-body {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.rv-coupon-body b {
+  font-size: 15px;
+  font-weight: var(--weight-bold);
+  color: var(--text-heading);
+}
+
+.rv-coupon-body i {
+  font-style: normal;
+  font-size: 13px;
+  line-height: 1.4;
+  color: var(--text-muted);
+}
+
+.rv-apply {
+  flex: 0 0 auto;
+  padding: 9px 18px;
+  border: 1px solid var(--myntra-pink);
+  border-radius: 4px;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: var(--weight-bold);
+  color: var(--myntra-pink);
+  background: var(--surface);
+  cursor: pointer;
+}
+
+.rv-apply[data-on="true"] {
+  color: var(--surface);
+  background: var(--myntra-pink);
+}
+
+.rv-all-offers {
+  margin-top: 12px;
+  font-size: 14px;
+}
+
+.rv-know {
+  font-size: 13px;
+}
+
+.rv-card .prices-list {
+  padding: 14px 14px 0;
+}
+
+.rv-card .prices-total {
+  margin: 0 14px;
+}
+
+/* The mint band under the total (§27). */
+.rv-saving {
+  margin: 0;
+  padding: 12px 14px;
+  font-size: 15px;
+  font-weight: var(--weight-bold);
+  color: var(--success);
+  background: color-mix(in srgb, var(--success) 8%, var(--surface));
+}
+
+/* The payment row above the button, inside the sticky foot's shadow. */
+/* Inside the sticky foot, pinned above the button — both rows travel together
+   as the capture shows, rather than the button sliding over the row. */
+.rv-pay {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 10px;
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--surface);
+}
+
+.rv-pay-glyph {
+  display: inline-flex;
+  color: var(--text-secondary);
+}
+
+.rv-pay-label {
+  flex: 1 1 auto;
+  font-size: 15px;
+  font-weight: var(--weight-bold);
+  color: var(--text-heading);
+}
+
+.rv-select {
+  padding: 0;
+  border: 0;
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: var(--weight-bold);
+  color: var(--myntra-pink);
+  background: none;
+  cursor: pointer;
 }

@@ -11,6 +11,7 @@ import { getProduct, isShoppable, SHOPPABLE } from "@/data/products";
 import { ELIGIBLE_STATUSES } from "@/data/types";
 import { DEFAULT_PROFILE_ID } from "@/data/user";
 import { categoryLabel } from "@/lib/categories";
+import { feedOrder } from "@/lib/feed";
 import type { Product } from "@/data/types";
 import {
   ChevronDown,
@@ -178,7 +179,10 @@ function Banners() {
 /* ── 4 · Continue Browsing These Brands ──────────────────────────────── */
 
 function ContinueBrowsing() {
-  const brands = SHOPPABLE.slice(0, 6);
+  // The first product rail on the screen, so it is the one that decides what
+  // somebody handed the artefact taps first (`lib/feed.ts`).
+  const { orders } = useStore();
+  const brands = feedOrder(orders, DEFAULT_PROFILE_ID).slice(0, 6);
   return (
     <section className="module" data-testid="continue-browsing">
       <h2 className="module-title">Continue Browsing These Brands</h2>
@@ -211,7 +215,17 @@ type Chip = (typeof CHIPS)[number];
  */
 function MyntraRecommends() {
   const { orders } = useStore();
-  const [chip, setChip] = useState<Chip>("Buy It Again");
+  /*
+   * **`Styles You've Viewed` is the landing chip, not `Buy It Again`.**
+   *
+   * `Buy It Again` keeps its place first in the row, because it is Myntra's own
+   * first chip and it is the precedent worth pointing at when somebody asks
+   * whether comparing against past orders is a new idea. But every garment in
+   * it is, by definition, one the shopper already owns — so landing on it puts
+   * a row of `You already own this` directly under a heading that says
+   * *Recommends*. It is one tap away and still says what it always said.
+   */
+  const [chip, setChip] = useState<Chip>("Styles You've Viewed");
 
   const rows = useMemo<Record<Chip, Product[]>>(() => {
     const bought = orders
@@ -228,10 +242,11 @@ function MyntraRecommends() {
     const again = bought.filter((product) =>
       seen.has(product.id) ? false : (seen.add(product.id), true),
     );
+    const ranked = feedOrder(orders, DEFAULT_PROFILE_ID);
     return {
       "Buy It Again": again,
-      "Styles You've Viewed": SHOPPABLE.slice(0, 6),
-      "Similar Styles": SHOPPABLE.slice(6, 12),
+      "Styles You've Viewed": ranked.slice(0, 6),
+      "Similar Styles": ranked.slice(6, 12),
     };
   }, [orders]);
 
@@ -345,8 +360,13 @@ function FilterBar() {
 const MAX_PAGES = 4;
 
 function InfiniteGrid() {
+  const { orders } = useStore();
   const [pages, setPages] = useState(1);
   const sentinel = useRef<HTMLDivElement>(null);
+  // The screen people scroll without thinking, so it is ranked like the rails
+  // above it — and the rotation still runs over the ranked list, not the raw
+  // catalogue, or page two would undo page one.
+  const ranked = useMemo(() => feedOrder(orders, DEFAULT_PROFILE_ID), [orders]);
 
   useEffect(() => {
     const target = sentinel.current;
@@ -364,7 +384,7 @@ function InfiniteGrid() {
     <>
       <section className="grid-feed" data-testid="grid-feed">
         {Array.from({ length: pages }, (_, page) =>
-          SHOPPABLE.slice(page).concat(SHOPPABLE.slice(0, page)).map((product) => (
+          ranked.slice(page).concat(ranked.slice(0, page)).map((product) => (
             <GridCard product={product} key={`${page}-${product.id}`} />
           )),
         )}

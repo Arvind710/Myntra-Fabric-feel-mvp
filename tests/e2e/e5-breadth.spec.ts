@@ -268,7 +268,7 @@ test.describe("E5 · profile", () => {
   test("shows the household the anchor filter reads", async ({ page }) => {
     await page.goto("/profile");
     const switcher = page.getByTestId("profile-switcher");
-    for (const name of ["Arvind", "Amma", "Ananya"]) {
+    for (const name of ["Aryaan", "Amma", "Ananya"]) {
       await expect(switcher.getByText(name, { exact: true })).toBeVisible();
     }
   });

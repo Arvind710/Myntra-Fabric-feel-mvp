@@ -38,6 +38,7 @@ tagged.
 | P4 spine | done, tagged `p4-spine`, deployed. Eval E4 green — 12 browser checks: route crawl, `fwd`/`LUXE` inert, the cold open end to end, the loop closing |
 | P5 breadth | done, tagged `p5-breadth`, deployed. Eval E5 green — 25 browser checks across wishlist, orders, profile, listing and search, plus 4 unit checks on the wishlist sentence. All eleven routes in `architectureplan.md` §5 now exist |
 | P6 hardening | done, tagged `p6-hardened`, deployed. Eval E6 green — 14 browser checks (the six DEMO-CRITICAL items one block each, the device matrix, the third route crawl) plus 5 static checks on the safe area, the image fallback and the clock ban |
+| Post-P6 fixes | eval **E8** green — 17 browser checks on the size sheet and Buy Now (`evals.md` §9a). Plus the persona, `?q=` on search, and the feed ranked by what the feature can say |
 | P7 | not started — rehearsal and release is next |
 
 ## Stack and commands
@@ -596,6 +597,89 @@ hydration — the arrow is a client handler on server-rendered markup, so a clic
 that lands too early does nothing and fails for the wrong reason. Tapping a size
 chip first is the cheapest honest proof the page is live.
 
+### The captures that arrived on 28 August, and what they changed
+
+Arvind supplied `Docs/ss/Buy-now flow/` (five frames) and
+`Docs/ss/Add to bag size flow/` (three). They are recorded in
+`reference-capture.md` §26–27, and they **overturned two standing decisions**.
+
+- **The size sheet is no longer invented, so it is built.** P4's rule was that
+  Myntra opens a sheet when you tap Add to Bag with no size, that inventing it
+  would be inventing a screen, and that the honest stand-in was a line —
+  *"Please select a size"*. That line is **retired**. `components/pdp/SizeSheet.tsx`
+  is the captured sheet: one component, two callers, and the only difference is
+  the pink CTA — `DONE` from Add to Bag, `Buy Now` from Buy Now, exactly as the
+  two sets of frames show. **`DONE` adds to the bag** — one tap, confirmed by
+  Arvind rather than guessed from a still.
+
+  Three things in the frames are **not** built, and each is a data question
+  rather than a layout one: the `Show sizing used by <brand>` checkbox needs a
+  second size scale per brand, the `BODY: To Fit Waist 34.0in` line is size-chart
+  data, and the per-chip prices vary by size in the capture and do not in this
+  catalogue. The chips carry the garment's own price, which is true; the other
+  two would be invented body and fit measurements on the one screen a
+  fabric-feel pitch cannot afford to be caught inventing on.
+
+- **Buy Now is single-item, and the bag is untouched.** The frame that settles
+  it: the bag badge reads 6 throughout while `Review Order` shows one garment
+  and a `Total MRP` equal to that garment's MRP alone. What was there before
+  appended to the bag and jumped to the address step, so **tapping Buy Now on a
+  ₹729 pair of jeans with a ₹479 tee already in the bag placed an order for
+  both** — and no screen in between ever said so. Arvind found it; every eval in
+  the project passed throughout, which is why E8 exists.
+
+  `Review Order` (`/checkout/review`) is one screen, not a flow, and carries no
+  Bag · Address · Payment stepper because it is not one of those steps. The
+  store gained a `buyNow` line that `placeOrder` never sees and that never
+  touches `setBag` — the absence is the feature.
+
+- **The coupon is derived, like the MEGA DEAL bank offer.** The captured code is
+  a personalised campaign off a real account, so what is reproduced is the
+  shape: 10% capped at ₹150, rounded to ₹10, over a minimum the garment always
+  clears. `Apply` really moves the total, and the header's *"You're saving"*,
+  the price card and the button all move with it.
+
+- **One delivery date on all three screens.** The PDP says *"Get it by
+  Tomorrow"*, the sheet and `Review Order` print `Delivery by Fri, 28 Aug` — one
+  number from the fixed epoch. The capture's `Delivery by 2 days` was dropped on
+  purpose: it and *"tomorrow"* are two answers about one garment, which is the
+  tell the COD fee line was removed for.
+
+- **`Select` and `Confirm & Pay` both open the payment screen**, which is what
+  the real app does. `/checkout/payment?buy=now` says which basket is being paid
+  for; it is read on the server, because a Buy Now abandoned at `Review Order`
+  leaves its line in place and a screen that guessed would eventually charge for
+  the wrong thing.
+
+`edgecase.md` §11a and `evals.md` §9a were written for these two features before
+the code was, at Arvind's request, and E8 works through §11a row by row.
+
+### Three other things settled the same day
+
+- **The shopper is a persona now — Aryaan Rathore, NH 48, Sector 15 Part 2,
+  Gurugram, Haryana 122001.** The artefact carried the real account behind the
+  reference screenshots, and it is a public URL that goes in a deck. The profile
+  id changed with the name, so `purchasedFor` reads `aryaan` throughout. **The
+  address is complete now**, which closes the open item about the checkout's
+  address card — it is a made-up resident of a real place, which is the right way
+  round. Still no phone number: none was given, and a contact field is the one
+  part of an address that could be dialled. The PDP was the only screen printing
+  the address by hand; it reads `data/user.ts` like the other four.
+- **Search keeps its term in the URL** (`?q=`), read on the **server**. Backing
+  out of a result used to land on an empty field with the results gone. It is a
+  server prop rather than `useSearchParams()` because the latter needs a Suspense
+  boundary in a prerendered route, which makes the whole screen arrive blank —
+  the E5 crawl caught it as *"/search rendered blank"*.
+- **The home feed leads with garments the feature can speak about**
+  (`lib/feed.ts`). The catalogue's own order put four already-owned garments
+  among the first seven; somebody handed the artefact cold tapped three of them,
+  read *"You already own this"* each time, and concluded the feature was broken.
+  It was working. Verdicts now rank first, then invitations, then owned, then
+  silent — **ranking, not hiding**: every garment is still in the feed, still in
+  its listing, still findable, and the abstention product is still the abstention
+  product. `Myntra Recommends` lands on `Styles You've Viewed` rather than
+  `Buy It Again` for the same reason; the chip keeps its place, first in the row.
+
 ## Open, unresolved
 
 - **The bare word "you" is implemented as permitted, and unconfirmed.**
@@ -626,13 +710,11 @@ chip first is the cheapest honest proof the page is live.
   the open item below. `evals.md` §9's "L2 sweep fully reviewed" gate is met on
   this reading. Re-run `npm run review-sheet` and re-grade after any threshold or
   wording change, at the end of the MVP, and after the first outside opinion.
-- **The delivery address is deliberately incomplete.** `SHIPPING_ADDRESS` in
-  `data/user.ts` carries only what the repo already had — a name and
-  *"3/736 Kala Kuan,…"* — so the checkout's address card shows no pincode and no
-  phone. The reference screenshots hold the real ones and never leave this
-  machine; completing a real address with invented digits reads worse than
-  showing less of it. **If Arvind wants the full card, he supplies the missing
-  lines.** Raised 28 Aug.
+- ~~**The delivery address is deliberately incomplete.**~~ **Closed 28 Aug** —
+  Arvind supplied a persona and a full address, so `SHIPPING_ADDRESS` now carries
+  both and the checkout's card is complete. The one field still absent is the
+  phone number, and it stays absent: none was given, and a contact number is the
+  one part of an address that could be dialled.
 - **The four dead pills on the listing bar.** A category screen
   (`/c/jeans`, reached from home's `Shop By Category`) carries a row of pills:
   `Sort` works and opens Myntra's six sort options; `Filters`, `Size`, `Brand`
