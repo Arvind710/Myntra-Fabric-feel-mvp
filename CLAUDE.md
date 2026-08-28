@@ -41,7 +41,7 @@ tagged.
 | P5 breadth | done, tagged `p5-breadth`, deployed. Eval E5 green — 25 browser checks across wishlist, orders, profile, listing and search, plus 4 unit checks on the wishlist sentence. All eleven routes in `architectureplan.md` §5 now exist |
 | P6 hardening | done, tagged `p6-hardened`, deployed. Eval E6 green — 14 browser checks (the six DEMO-CRITICAL items one block each, the device matrix, the third route crawl) plus 5 static checks on the safe area, the image fallback and the clock ban |
 | Post-P6 fixes | eval **E8** green — 17 browser checks on the size sheet and Buy Now (`evals.md` §9a). Plus the persona, `?q=` on search, and the feed ranked by what the feature can say |
-| P7 | **in progress.** `/_specimen` deleted, the QR built, three decisions settled, `Docs/walkthrough.md` written. Eval E7 is the release gate and its human half — the rehearsal on the presentation hardware and the cold open on a phone — is Arvind's to run |
+| P7 | **build half done, deployed.** `/_specimen` deleted, the QR built, three decisions settled, `Docs/walkthrough.md` written. 135 unit + 133 browser green locally; against production 132/133, the one failure a cold-deploy image timeout that passes in 2.6s warm. Eval E7 is the release gate and **five of its items are human and still open** — see *What E7 still wants* |
 
 ## Stack and commands
 
@@ -97,6 +97,31 @@ So a room opening the link together is fine, and `edgecase.md` §9's *"two peopl
 open the link at once → independent sessions"* holds. **The one practical
 consequence for P7: open the URL once before the meeting.** The first visitor
 per image size pays for the optimisation; everyone after them gets a CDN hit.
+
+
+## What E7 still wants
+
+The release gate is `evals.md` §9. Everything machine-checkable is green; what
+is left is human, and none of it can be done from this machine. Written out
+because the list is longer than it looks and two of these had never been
+recorded anywhere.
+
+| Gate item | State |
+|---|---|
+| L1 automated, L4 route coverage, cold-open path | green, every push |
+| **L2 sweep re-graded — R1/R2 100%, R3 ≥ 90%, R4 ≥ 75%** | **open.** The 27 Aug reading was explicitly provisional. `npm run review-sheet` is current; only the persona rename moved, so R1–R4 stand — but items 1, 2 and 10 predate the floor-rounding change and want a re-read in the finished app |
+| **L3 per-screen fidelity, twelve screens + the size sheet** | **open, and never recorded at all.** `evals.md` §6.2. The PDP got its line-by-line at P3, provisionally; the other eleven screens and the size sheet never have. Largest unticked item on the gate |
+| **§7.5 projector + colour-blind pass** | **open, never run.** Specified since P6. The guarantee underneath is unit-tested — a colour swatch can never render without its tone words (`tier2.test.ts`, `data.test.ts`) — so the risk is low, but the check has not happened |
+| Six DEMO-CRITICAL items verified | green — E6 covers each in its own block |
+| **One rehearsed run on the presentation hardware** | **open.** `Docs/walkthrough.md` is the script |
+| **Opens cold on a phone that has never seen it, on mobile data** | **open** |
+| **A tagged release** | **open** — `v1.0-demo`, and it should come *last*, once the four above pass, so the tag marks a commit that is actually known-good |
+
+**Three things could be moved on without Arvind**, offered 28 Aug and not yet
+taken up: filling in the L3 checklist so only the squint judgement is left;
+running the projector and colour-blind pass programmatically (contrast ratios
+over every rendered pair, deuteranopia and protanopia simulation on the screens
+carrying swatches); and building the reach sensitivity table below.
 
 ## The seam that matters
 
@@ -902,6 +927,14 @@ by recording it in the root layout, where every screen mounts (`EntryRoute` in
   same-profile order within 18 months, and no document says what share of PDP
   views that covers. `problemstatement.md` quantifies reach everywhere else
   (14% / 34%), so the deck will look inconsistent without a figure here.
+
+  **Raised again at P7 and still open.** Note what it is *not*: the 14% / 34%
+  figures are demand-side, the share of shopper doubts this capability answers.
+  This is the supply-side question — of the PDP views where the feature would be
+  wanted, on how many does a usable anchor exist. It **cannot be computed
+  honestly from fifteen mock garments.** What it can have is a sensitivity table
+  against Myntra's own category repeat-purchase rate, with the assumptions on the
+  face of it, which is a defensible answer rather than a guess.
 
 ## Framing, when writing anything that reaches leadership
 
