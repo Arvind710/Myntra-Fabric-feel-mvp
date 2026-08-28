@@ -70,6 +70,15 @@ a different one each run, always `net::ERR_TIMED_OUT`, always green in
 isolation. It is the same contention the config comment describes, over a
 slower link. The local `npm test` is the gate; this is the spot check.
 
+**One worker is not enough on the first run after a deploy.** Seen at P7:
+`--workers=1` against a build pushed thirty seconds earlier still failed one
+garment with the same `net::ERR_TIMED_OUT`, fifteen of them, the test taking
+37.3s. Re-run alone it passed in **2.6s**. A fresh deploy invalidates the
+optimiser's cache, so the first pass over the suite is asking Vercel to resize
+several hundred images it has never resized. Nothing is wrong when this
+happens — **warm the URL first, or re-run the one test.** It is the same fact
+the walkthrough opens with, arriving from the other direction.
+
 **That is about the test runner, not about the site**, and the difference is
 worth stating because the sentence reads the other way round. Two Playwright
 workers are two headless browsers doing 129 tests back to back with no pauses,
