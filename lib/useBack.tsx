@@ -1,7 +1,7 @@
 "use client";
 
 import { usePathname, useRouter } from "next/navigation";
-import { useCallback, useEffect } from "react";
+import { useCallback, useRef } from "react";
 
 /**
  * The route this document opened at. Module scope on purpose: it survives every
@@ -9,6 +9,26 @@ import { useCallback, useEffect } from "react";
  * `lib/store/AppStore.tsx` behaves.
  */
 let entry: string | null = null;
+
+/**
+ * Records the landing route, once, from the root layout.
+ *
+ * **It has to mount on every screen, not only on screens with a back arrow.**
+ * Recording it inside `useBack` looked equivalent and was not: home has no back
+ * arrow, so on the demo's own path the first thing to call the hook was a PDP,
+ * and that PDP became "the landing route" for the rest of the session. Reaching
+ * the same garment again later — from the wishlist, which is a rehearsed move —
+ * then matched the landing route and sent the arrow home instead of back.
+ *
+ * Renders nothing. It is here rather than in `AppStoreProvider` so that a route
+ * change re-renders one empty component instead of everything under the store.
+ */
+export function EntryRoute() {
+  const pathname = usePathname();
+  const first = useRef(pathname);
+  entry ??= first.current;
+  return null;
+}
 
 /**
  * The back arrow every screen carries, in one place.
@@ -33,10 +53,6 @@ let entry: string | null = null;
 export function useBack(): () => void {
   const router = useRouter();
   const pathname = usePathname();
-
-  useEffect(() => {
-    entry ??= pathname;
-  }, [pathname]);
 
   return useCallback(() => {
     if (pathname !== entry) router.back();

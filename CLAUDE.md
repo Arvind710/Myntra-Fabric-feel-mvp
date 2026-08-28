@@ -705,6 +705,55 @@ the code was, at Arvind's request, and E8 works through §11a row by row.
   product. `Myntra Recommends` lands on `Styles You've Viewed` rather than
   `Buy It Again` for the same reason; the chip keeps its place, first in the row.
 
+### What 28 August leaves for P7
+
+Checked rather than assumed, because most of it looked like it would not
+propagate and some of it does.
+
+**Carries into the release gate**
+
+- **`E8` joins `E7`.** `evals.md` §9a says so; the gate is no longer six evals.
+- **Twelve screens, not eleven.** `/checkout/review` is new, so §6.2's per-screen
+  L3 checklist and §9's gate both grew — plus the **size sheet**, which is not a
+  route but is captured (§26) and sits on a purchase path. `evals.md` and
+  `implementationplan.md` are corrected; `architectureplan.md` §36 and §608 still
+  say eleven and are left alone, because they are period statements about why
+  Next.js was chosen rather than anything that gates a release.
+- **Two routes read the URL on the server now** — `/search?q=` and
+  `/checkout/payment?buy=now` — so they render per request rather than at build
+  time. §16's *"static prerender for all eleven routes"* is annotated.
+
+**Changes the rehearsal, in two places**
+
+- **`Add to Bag` with no size opens a sheet.** If the script taps the button
+  before the chip, there is now one more tap — and it is a good one: the sheet is
+  Myntra's own screen, and stopping on it for a beat shows the artefact matching
+  the app in a place nobody expects a mock to bother with.
+- **Home reorders after the rehearsed purchase.** Measured: the front rail opens
+  `roadster · hrx-skinny · hrx-oversized · hrx-logo-green · puma · arrow-textured`,
+  and after buying the Roadster it opens `hrx-skinny · …` — the bought garment
+  drops out, because `lib/feed.ts` ranks `OWNED` below every verdict. **This is
+  either the best unscripted moment in the demo or a surprise**, depending on
+  whether the script expects the first card to still be there. Worth deciding
+  before the room does.
+
+**Does not carry**
+
+- **The L2 sweep grading survives the rename.** Only the sweep's section heading
+  changed — no sentence names the shopper, they name the garment. R1–R4 stand on
+  their previous provisional reading, still stale by the two percentage sentences
+  and no more.
+- Coverage, the truth table, the anchor rule, the deck's reach figures: untouched.
+
+**And one bug the check found**
+
+`useBack` recorded the landing route at the first screen that carried a back
+arrow. Home carries none, so on the demo's own path the first PDP became "the
+route this document opened at" — and reaching that same garment again from the
+wishlist, which is a rehearsed move, sent the arrow home instead of back. Fixed
+by recording it in the root layout, where every screen mounts (`EntryRoute` in
+`lib/useBack.tsx`), with an E6 check for the second visit.
+
 ## Open, unresolved
 
 - **The bare word "you" is implemented as permitted, and unconfirmed.**

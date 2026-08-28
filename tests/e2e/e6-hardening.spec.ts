@@ -505,6 +505,26 @@ test.describe("E6 · every control answers where the finger is", () => {
       await expect.poll(() => new URL(page.url()).pathname).toBe(from);
     }
 
+    /*
+     * And the same garment reached a second time by a different route. This is
+     * where the first version of `useBack` was wrong: it recorded the landing
+     * route at the first screen that carried a back arrow, home carries none,
+     * so the first PDP became "the route this document opened at" and every
+     * later visit to it sent the arrow home (`lib/useBack.tsx`).
+     */
+    await page.goto("/");
+    await page.locator('a[href^="/p/"]').first().click();
+    await expect(page.getByTestId("size-block")).toBeVisible();
+    const revisit = new URL(page.url()).pathname;
+    await page.getByRole("button", { name: "Back" }).click();
+    await expect(page.getByTestId("home")).toBeVisible();
+
+    await page.goto("/wishlist");
+    await page.locator(`a[href="${revisit}"]`).first().click();
+    await expect(page.getByTestId("size-block")).toBeVisible();
+    await page.getByRole("button", { name: "Back" }).click();
+    await expect.poll(() => new URL(page.url()).pathname).toBe("/wishlist");
+
     // Search is a live field rather than a query string in the address bar, so
     // it is reached the way a shopper reaches it — and **the term comes back
     // with it**. It used to be component state alone, so backing out of a

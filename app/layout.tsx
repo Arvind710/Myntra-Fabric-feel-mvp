@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Figtree } from "next/font/google";
 import { DeviceFrame } from "@/components/shell/DeviceFrame";
 import { ImageFallback } from "@/components/shell/ImageFallback";
+import { EntryRoute } from "@/lib/useBack";
 import { AppStoreProvider } from "@/lib/store/AppStore";
 import "./globals.css";
 import "@/components/shell/device-frame.css";
@@ -50,6 +51,7 @@ export default function RootLayout({
     <html lang="en" className={figtree.variable}>
       <body>
         <ImageFallback />
+        <EntryRoute />
         <AppStoreProvider>
           <DeviceFrame>{children}</DeviceFrame>
         </AppStoreProvider>

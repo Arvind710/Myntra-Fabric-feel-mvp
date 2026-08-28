@@ -182,7 +182,7 @@ Human, checklist-driven, against `reference-capture.md`.
 
 ### 6.2 Per-screen checklist
 
-Side-by-side against the screenshots. For each of the eleven screens: section order · component presence · spacing rhythm · type scale · icon set · empty and loading states.
+Side-by-side against the screenshots. For each of the **twelve** screens — `Review Order` joined them on 28 Aug (`reference-capture.md` §27) — plus the **size sheet** (§26), which is not a route but is captured and is on the purchase path: section order · component presence · spacing rhythm · type scale · icon set · empty and loading states.
 
 **PDP gets its own line-by-line pass** against the captured order in §21 — it is the screen leadership will look at longest.
 
@@ -257,7 +257,7 @@ Separately, the artefact should emit the **events a real deployment would read**
 
 **Before the artefact is shown to anyone**
 - L2 sweep fully reviewed; R1 and R2 at 100%, R3 ≥ 90%, R4 ≥ 75%
-- L3 checklist complete for all eleven screens
+- L3 checklist complete for all **twelve** screens, and for the size sheet
 - All six DEMO-CRITICAL items from `edgecase.md` §11 verified
 - One rehearsed end-to-end run on the actual presentation hardware
 - A tagged release, so there is a known-good commit to roll back to

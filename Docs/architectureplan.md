@@ -339,7 +339,7 @@ Compared with your Levi's 501, bought March            ← grey sub-line
 
 ```
 ┌──────────────────────────────────────────────────────┐
-│ [Lighter & stretchier] than your Levi's   Arvind ⌄   │
+│ [Lighter & stretchier] than your Levi's   Aryaan ⌄   │
 │                                                       │
 │ Based on the Levi's 501 you bought in March and kept, │
 │ this denim is about 20% lighter with roughly twice    │
@@ -573,7 +573,7 @@ local commit ──▶ git push ──▶ GitHub ──▶ Vercel build ──�
 - Vercel's GitHub integration builds on push; no manual `vercel deploy` in the loop
 - Feature work on branches, each getting its own preview URL for review
 - The production URL is **stable from day one** and goes into the deck once. It never changes
-- Static prerender for all eleven routes; no environment variables, because there is nothing to configure
+- Static prerender for all eleven routes; no environment variables, because there is nothing to configure. **Twelve since 28 Aug**, and two of them now read the URL on the server — `/search?q=` and `/checkout/payment?buy=now` — so those two render per request rather than at build time
 
 **Guards**
 

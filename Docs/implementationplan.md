@@ -203,6 +203,8 @@ P0 scaffold ──▶ P1 data ──▶ P2 engine ──▶ P3 PDP + feature ★
 
 > ### ✅ Eval E5 — breadth and per-screen fidelity
 > - **`evals.md` §6.2** — per-screen checklist complete for **all eleven screens**
+>   *(twelve since 28 Aug — `Review Order` joined them, plus the size sheet, which
+>   is a sheet rather than a route but has a §26 capture to be checked against)*
 > - Route coverage crawl re-run and green
 > - `edgecase.md` §8.2 — wishlist suppression cases: out of stock suppresses; no verdict suppresses silently; no invite ever appears in a list
 > - Discount renders **green** in wishlist and **orange** on grids — the surface-dependent inconsistency reproduced deliberately
@@ -254,7 +256,8 @@ Plus: missing-image placeholder in Myntra grey · order referencing a missing pr
 > ### ✅ Eval E7 — the release gate
 > Every item under **"Before the artefact is shown to anyone"** in `evals.md` §9:
 > - L2 sweep fully reviewed — R1 and R2 at 100%, R3 ≥ 90%, R4 ≥ 75%
-> - L3 checklist complete for all eleven screens
+> - L3 checklist complete for all **twelve** screens — `Review Order` joined
+>   them on 28 Aug — and for the size sheet
 > - All six DEMO-CRITICAL items verified
 > - **One rehearsed end-to-end run on the presentation hardware**
 > - Tagged release exists
