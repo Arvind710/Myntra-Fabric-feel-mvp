@@ -60,7 +60,13 @@ Live at **https://myntra-fabric-mvp.vercel.app** (Vercel project
 The URL is fixed and goes into the deck once; do not rename the project.
 
 Run E2E against production with:
-`EVAL_BASE_URL=https://myntra-fabric-mvp.vercel.app npm run test:e2e`
+`EVAL_BASE_URL=https://myntra-fabric-mvp.vercel.app npx playwright test --workers=1`
+
+**`--workers=1` when the target is production**, not the local default of two.
+Two workers over the network make Vercel time out a resource on some test —
+a different one each run, always `net::ERR_TIMED_OUT`, always green in
+isolation. It is the same contention the config comment describes, over a
+slower link. The local `npm test` is the gate; this is the spot check.
 
 ## The seam that matters
 
