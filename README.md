@@ -1,80 +1,60 @@
-# Feels Like
+# Fabric Match: know how it feels before you buy
+
+**A Myntra prototype that tells shoppers how a garment's fabric compares with clothes they already bought and kept, so a wishlisted item stops waiting on one doubt.**
+
+[Try the live prototype](https://myntra-fabric-mvp.vercel.app) · [Watch the 1-minute demo](https://myntra-fabric-mvp.vercel.app/demo.mp4)
 
 [![Watch the 1-minute demo](Docs/demo/poster.jpg)](https://myntra-fabric-mvp.vercel.app/demo.mp4)
 
-A prototype of a fabric-feel prediction layer inside the Myntra app, built to be
-shown to leadership. The planning that governs it is in `Docs/` — read
-`Docs/implementationplan.md` first; everything here is executing that plan.
+Concept prototype for a product case study. Not affiliated with Myntra.
 
-Private repository. It uses Myntra's own catalogue imagery on the reasoning that
-this is an internal pitch of a Myntra feature to Myntra
-(`Docs/architectureplan.md` §16).
+## The problem
 
-## Running it
+Shoppers save clothes to their wishlist and then don't buy, and the gap is an estimated INR 504 Cr a year. In user research, the doubt that most often stopped a purchase was fabric: how thick, how stretchy, how it would feel. Shoppers who had this doubt spent a median of 40 minutes across 2.9 sources trying to settle it, and 74% said they would have bought once the main doubt cleared. The search usually ends in tiredness, not an answer, and the sale goes to a competitor rather than coming back as a return.
+
+## What Fabric Match does
+
+- **On the wishlist**, each saved item gets one line comparing it with something the shopper owns: "20% lighter than your Levis."
+- **On the product page**, a card sits under Myntra's size suggestion and uses the same layout: one sentence, plus *Why this feel?*
+- **The sheet** shows weight, stretch and colour as bars zeroed on the shopper's own garment, with the evidence for each, such as 2% spandex against 1%.
+- **Switching the comparison** to another owned garment, or to another family member's profile, recalculates the sentence instantly.
+- **When the data is too thin**, it stays silent. If Myntra lists only "Cotton", no fabric claim is shown.
+- **Every purchase becomes the next yardstick.** Jeans bought today are what tomorrow's jeans are compared against.
+
+## How success would be measured at launch
+
+| | Metric | Target |
+|---|---|---|
+| North Star | 30-day wishlist-to-purchase rate | est. ~6.7% relative lift |
+| Product outcome | View-to-cart on items with a comparison, against a holdout | +2 pp |
+| Guardrail | Quality-related returns | no more than +0.5 pp |
+| Guardrail | Claim accuracy, checked against the garment | at least 90% |
+
+## How it works
+
+- `data/catalogue.generated.ts`: what Myntra publishes, fetched once and never edited.
+- `data/fabric.ts`: what the feature predicts, authored and labelled as predictions.
+- `lib/engine/`: the comparison engine, pure TypeScript with no React. It picks the anchor garment, computes the difference on each axis with a confidence, and decides whether a sentence is allowed at all.
+- Every sentence is generated from those numbers. None are stored.
+- Session state is seeded, so a page refresh returns to the same starting world.
+
+## How it was tested
+
+- 135 unit tests (engine, sentences, tokens, data) and Playwright end-to-end suites for the product page, the purchase loop, breadth and hardening.
+- A coverage check confirms every render state the engine can produce is reachable from the seed data.
+
+## Limits
+
+- Fabric values are predicted from composition and construction, not measured. A launch would need measured data or a calibration study.
+- One shopper's seeded wardrobe, Indian rupees, and a jeans-heavy catalogue.
+- Survey and interview samples were small, so the targets above are estimates to test, not forecasts.
+
+## Run it
 
 ```bash
 npm install
 npm run dev        # http://localhost:3000
+npm test           # typecheck, unit tests, then end-to-end tests
 ```
 
-| Command | What it does |
-|---|---|
-| `npm run dev` | Dev server |
-| `npm run build` | Production build — every route prerenders |
-| `npm test` | Typecheck, then the unit evals, then the E2E evals |
-| `npm run test:unit` | Vitest — engine and token evals |
-| `npm run test:e2e` | Playwright — builds, serves on :3100, runs against it |
-| `npm run coverage` | Prints the coverage report — is every render state reachable from the seed data? |
-| `npm run fetch:catalogue` | Re-pulls the catalogue from Myntra. The only thing here that touches the network, run by hand |
-| `npm run lint` | ESLint |
-
-`npm run test:e2e` runs against a production build by default. To point it at the
-deployed URL instead:
-
-```bash
-EVAL_BASE_URL=https://myntra-fabric-mvp.vercel.app npm run test:e2e
-```
-
-## Shape
-
-```
-app/            routes — the twelve screens
-  tokens.css    the palette. One file. Every colour goes through it
-components/     shell/ (Myntra chrome) · feature/ (the engine's UI) · primitives/
-lib/engine/     the feature. Pure, no React import, unit-testable in isolation
-lib/store/      session state
-lib/coverage.ts is every render state reachable from the seed data?
-data/
-  catalogue.generated.ts  what Myntra publishes. Fetched, frozen, never edited
-  fabric.ts               what the feature predicts. Authored, and says so
-  products.ts             the join between them — the seam is the pitch
-  orders.ts               the wardrobe
-  epoch.ts                every date is an offset from one fixed instant
-scripts/        fetch-catalogue.mjs · coverage.ts
-tests/unit/     Vitest
-tests/e2e/      Playwright
-```
-
-## How it ships
-
-**Production: https://myntra-fabric-mvp.vercel.app** — stable from day one, goes
-into the deck once, never changes (`Docs/architectureplan.md` §16).
-
-Push to `main` → Vercel builds → that URL updates. Branches get
-preview URLs. `main` is always demo-able; if it does not run, it does not merge.
-
-Each phase ends deployed, ends with its eval green, and is tagged — `p0-scaffold`,
-`p1-data`, and so on — so there is always a known-good commit to roll back to.
-
-## Phase status
-
-| Phase | State |
-|---|---|
-| P0 Scaffold and deployment pipeline | done — eval E0 green |
-| P1 Data model and seed catalogue | done — eval E1 green, 23/23 states reachable |
-| P2 Engine and debug overlay | next |
-| P3 PDP · Tier 1 · Tier 2 ★ | |
-| P4 The spine | |
-| P5 Breadth | |
-| P6 Hardening | |
-| P7 Rehearsal and release | |
+The demo video is recorded by a script. See [`Docs/demo.md`](Docs/demo.md).
