@@ -58,3 +58,7 @@ npm test           # typecheck, unit tests, then end-to-end tests
 ```
 
 The demo video is recorded by a script. See [`Docs/demo.md`](Docs/demo.md).
+
+## License
+
+Code under the MIT License. Product images and catalogue data are Myntra's and are not covered by it. See [`LICENSE`](LICENSE) and [`SECURITY.md`](SECURITY.md).
