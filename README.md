@@ -1,5 +1,7 @@
 # Feels Like
 
+[![Watch the 1-minute demo](Docs/demo/poster.jpg)](https://myntra-fabric-mvp.vercel.app/demo.mp4)
+
 A prototype of a fabric-feel prediction layer inside the Myntra app, built to be
 shown to leadership. The planning that governs it is in `Docs/` — read
 `Docs/implementationplan.md` first; everything here is executing that plan.
